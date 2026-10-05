@@ -27,6 +27,15 @@ export default async function SettingsPage() {
             Timezone: {campaign.timezone}
           </p>
           <p className="subtle">Account: {user.email}</p>
+          <p>
+            <a className="button button-secondary" href="/export" download>
+              Download all data
+            </a>
+          </p>
+          <p className="subtle">
+            A complete JSON copy of every record. Keep one somewhere safe now
+            and then.
+          </p>
           <form action={signOut}>
             <button className="button button-gold">Sign out</button>
           </form>

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { requireCampaign } from "@/lib/data";
-import { shortDate, weightSituation } from "@/lib/domain";
+import { shortDate, weightProjection, weightSituation } from "@/lib/domain";
 import { ObjectiveNav } from "@/components/objective-nav";
 import { WeightChart } from "@/components/weight-chart";
 
@@ -21,6 +21,8 @@ export default async function WeightPage() {
     campaign.start_date,
     campaign.target_date,
   );
+  const projection = weightProjection(rows, today, campaign.target_date);
+  const signed = (n: number) => `${n > 0 ? "+" : ""}${n.toFixed(1)}`;
   return (
     <>
       <p className="eyebrow">Objective / current position</p>
@@ -59,6 +61,51 @@ export default async function WeightPage() {
           <p className="status-line">{situation.status}</p>
         </div>
       </div>
+      <div className="section-head">
+        <h2>PROJECTION</h2>
+      </div>
+      {projection.ready ? (
+        <div className="grid three">
+          <div className="panel">
+            <p className="eyebrow">Current pace</p>
+            <div className="stat-number">
+              {signed(projection.perWeek)}
+              <span className="stat-unit">lb/wk</span>
+            </div>
+            <p className="subtle">
+              Need {signed(projection.neededPerWeek)} lb/wk to reach 180
+            </p>
+          </div>
+          <div className="panel">
+            <p className="eyebrow">At this pace on October 4</p>
+            <div className="stat-number">
+              {projection.atTarget.toFixed(1)}
+              <span className="stat-unit">lb</span>
+            </div>
+            <p className="subtle">
+              Trend weight today {projection.trendNow.toFixed(1)} lb
+            </p>
+          </div>
+          <div className="panel panel-dark">
+            <p className="eyebrow">180 lb arrives</p>
+            <div className="stat-number" style={{ fontSize: "1.6rem" }}>
+              {projection.goalDate ? shortDate(projection.goalDate) : "—"}
+            </div>
+            <p className="subtle">
+              {projection.goalDate
+                ? projection.goalDate <= campaign.target_date
+                  ? "Ahead of the deadline at this pace"
+                  : "After the deadline at this pace"
+                : "Not on the current trend"}
+            </p>
+          </div>
+        </div>
+      ) : (
+        <p className="empty">
+          The projection starts once there are at least seven weigh-ins spread
+          over ten days in the last four weeks ({projection.count} so far).
+        </p>
+      )}
       <div className="callout">
         The course label compares your seven-day mean with the matching dates on
         a 200-to-180 lb reference line. It needs at least three recent weigh-ins

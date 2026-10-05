@@ -348,17 +348,64 @@ export async function saveWeeklyPlan(
       !title
     )
       throw new Error("Choose a day, type, and title.");
-    const result = await db
-      .from("weekly_plan_entries")
-      .insert({
-        id: String(form.get("new_id")),
-        campaign_id: campaign.id,
-        weekday,
-        kind,
-        title,
-        prescription: limited(form, "prescription", 2000),
-        effective_from: today,
-      });
+    const details = {
+      weekday,
+      kind,
+      title,
+      prescription: limited(form, "prescription", 2000),
+    };
+    const id = String(form.get("id") ?? "");
+    if (id) {
+      // Orders started today change in place. Older orders end today and a
+      // new version starts, so sessions already recorded keep their plan.
+      const existing = await db
+        .from("weekly_plan_entries")
+        .select("id,effective_from,effective_until")
+        .eq("id", id)
+        .eq("campaign_id", campaign.id)
+        .maybeSingle();
+      if (existing.error) throw new Error(existing.error.message);
+      if (!existing.data || existing.data.effective_until != null)
+        throw new Error("This weekly order has ended. Reload the schedule.");
+      if (existing.data.effective_from >= today) {
+        const result = await db
+          .from("weekly_plan_entries")
+          .update(details)
+          .eq("id", id)
+          .eq("campaign_id", campaign.id)
+          .is("effective_until", null)
+          .select("id");
+        if (result.error) throw new Error(result.error.message);
+        if (!result.data?.length)
+          throw new Error("This weekly order changed. Reload the schedule.");
+      } else {
+        const ended = await db
+          .from("weekly_plan_entries")
+          .update({ effective_until: today })
+          .eq("id", id)
+          .eq("campaign_id", campaign.id)
+          .is("effective_until", null)
+          .select("id");
+        if (ended.error) throw new Error(ended.error.message);
+        if (!ended.data?.length)
+          throw new Error("This weekly order changed. Reload the schedule.");
+        const result = await db.from("weekly_plan_entries").insert({
+          id: String(form.get("new_id")),
+          campaign_id: campaign.id,
+          ...details,
+          effective_from: today,
+        });
+        if (result.error) throw new Error(result.error.message);
+      }
+      refresh();
+      return { ok: true, message: "Weekly order updated. Reloading…" };
+    }
+    const result = await db.from("weekly_plan_entries").insert({
+      id: String(form.get("new_id")),
+      campaign_id: campaign.id,
+      ...details,
+      effective_from: today,
+    });
     if (result.error) throw new Error(result.error.message);
     refresh();
     return { ok: true, message: "Weekly order added. Reloading…" };
@@ -391,15 +438,13 @@ export async function saveJournal(
     const kind = String(form.get("kind") ?? "note");
     if (!body || !["note", "milestone"].includes(kind))
       throw new Error("Enter a note or milestone.");
-    const result = await db
-      .from("journal_entries")
-      .insert({
-        id: String(form.get("new_id")),
-        campaign_id: campaign.id,
-        local_date: date(form),
-        kind,
-        body,
-      });
+    const result = await db.from("journal_entries").insert({
+      id: String(form.get("new_id")),
+      campaign_id: campaign.id,
+      local_date: date(form),
+      kind,
+      body,
+    });
     if (result.error) throw new Error(result.error.message);
     refresh();
     return { ok: true, message: "Entry saved. Reloading…" };

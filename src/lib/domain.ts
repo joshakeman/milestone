@@ -236,7 +236,54 @@ export function weightSituation(
 }
 
 export function pace(seconds: number, meters: number) {
-  const secondsPerMile = seconds / (meters / M_PER_MILE);
+  const secondsPerMile = Math.round(seconds / (meters / M_PER_MILE));
   const minutes = Math.floor(secondsPerMile / 60);
-  return `${minutes}:${String(Math.round(secondsPerMile % 60)).padStart(2, "0")}/mi`;
+  return `${minutes}:${String(secondsPerMile % 60).padStart(2, "0")}/mi`;
+}
+
+// Least-squares trend over the last four weeks of weigh-ins, extended to the
+// target date. Needs enough spread that one heavy day can't swing it.
+export function weightProjection(
+  rows: Array<{ local_date: string; weight_lb: number | null }>,
+  today: string,
+  target = TARGET,
+  goal = 180,
+) {
+  const from = shiftDate(today, -27);
+  const points = rows
+    .filter(
+      (r): r is { local_date: string; weight_lb: number } =>
+        r.weight_lb != null && r.local_date >= from && r.local_date <= today,
+    )
+    .map((r) => ({
+      x: daysBetween(from, r.local_date),
+      y: Number(r.weight_lb),
+    }));
+  const span = points.length
+    ? Math.max(...points.map((p) => p.x)) - Math.min(...points.map((p) => p.x))
+    : 0;
+  if (points.length < 7 || span < 10)
+    return { ready: false as const, count: points.length, span };
+  const n = points.length;
+  const mx = points.reduce((s, p) => s + p.x, 0) / n;
+  const my = points.reduce((s, p) => s + p.y, 0) / n;
+  const slope =
+    points.reduce((s, p) => s + (p.x - mx) * (p.y - my), 0) /
+    points.reduce((s, p) => s + (p.x - mx) ** 2, 0);
+  const now = my + slope * (daysBetween(from, today) - mx);
+  const atTarget = now + slope * daysBetween(today, target);
+  const goalDate =
+    slope < 0 && now > goal
+      ? shiftDate(today, Math.ceil((goal - now) / slope))
+      : null;
+  return {
+    ready: true as const,
+    count: n,
+    span,
+    perWeek: slope * 7,
+    trendNow: now,
+    atTarget,
+    goalDate,
+    neededPerWeek: ((goal - now) / Math.max(1, daysBetween(today, target))) * 7,
+  };
 }

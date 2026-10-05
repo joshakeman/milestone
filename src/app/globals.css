@@ -450,6 +450,11 @@ main {
   margin: 4px 0 0;
   color: var(--muted);
 }
+.row-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
 .progress {
   height: 10px;
   background: #d5d1c4;
@@ -687,6 +692,9 @@ td {
   .log-list time {
     display: block;
     margin-bottom: 3px;
+  }
+  .row-actions {
+    margin-top: 10px;
   }
 }
 .exercise-row {

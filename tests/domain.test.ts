@@ -7,6 +7,7 @@ import {
   ordersForDate,
   pace,
   shiftDate,
+  weightProjection,
   weightSituation,
   type Checkin,
 } from "../src/lib/domain.ts";
@@ -82,4 +83,29 @@ test("weight course waits for sufficient current observations", () => {
 
 test("pace is derived from distance and time", () => {
   assert.equal(pace(1800, 3 * 1609.344), "10:00/mi");
+});
+
+test("pace never shows sixty seconds", () => {
+  assert.equal(pace(599.7, 1609.344), "10:00/mi");
+});
+
+test("weight projection waits for enough spread, then extends the trend", () => {
+  const today = "2026-02-01";
+  const few = [0, 1, 2].map((d) => ({
+    local_date: shiftDate(today, -d),
+    weight_lb: 220,
+  }));
+  assert.equal(weightProjection(few, today).ready, false);
+  // One pound per week down, weighed every other day for four weeks.
+  const rows = Array.from({ length: 14 }, (_, i) => ({
+    local_date: shiftDate(today, -2 * i),
+    weight_lb: 220 + (2 * i) / 7,
+  }));
+  const p = weightProjection(rows, today, "2026-10-04", 180);
+  assert.equal(p.ready, true);
+  if (!p.ready) return;
+  assert.ok(Math.abs(p.perWeek + 1) < 1e-9);
+  assert.ok(Math.abs(p.trendNow - 220) < 1e-9);
+  assert.ok(Math.abs(p.atTarget - (220 - 245 / 7)) < 1e-9);
+  assert.equal(p.goalDate, shiftDate(today, 280));
 });

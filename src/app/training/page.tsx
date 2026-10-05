@@ -9,7 +9,12 @@ import { DeleteEntry } from "@/components/delete-entry";
 export default async function TrainingPage({
   searchParams,
 }: {
-  searchParams: Promise<{ date?: string; edit?: string; plan?: string }>;
+  searchParams: Promise<{
+    date?: string;
+    edit?: string;
+    plan?: string;
+    editPlan?: string;
+  }>;
 }) {
   const { db, campaign, today } = await requireCampaign();
   const params = await searchParams;
@@ -49,6 +54,7 @@ export default async function TrainingPage({
     (p) => p.effective_until == null || p.effective_until > date,
   );
   const pickedPlan = activePlans.find((p) => p.id === params.plan);
+  const editedPlan = activePlans.find((p) => p.id === params.editPlan);
   const upcoming = Array.from({ length: 7 }, (_, offset) => {
     const day = shiftDate(date, offset);
     return {
@@ -175,7 +181,7 @@ export default async function TrainingPage({
         <h2>STANDING WEEKLY ORDERS</h2>
       </div>
       <div className="grid two" style={{ alignItems: "start" }}>
-        <WeeklyPlanForm />
+        <WeeklyPlanForm key={editedPlan?.id ?? "new"} plan={editedPlan} />
         <div className="panel">
           {activePlans.length ? (
             <ul className="log-list">
@@ -200,12 +206,20 @@ export default async function TrainingPage({
                       {p.kind} · {p.prescription}
                     </p>
                   </div>
-                  <form action={retireWeeklyPlan}>
-                    <input type="hidden" name="id" value={p.id} />
-                    <button className="button button-secondary">
-                      End order
-                    </button>
-                  </form>
+                  <div className="row-actions">
+                    <Link
+                      className="button button-secondary"
+                      href={`/training?editPlan=${p.id}#weekly-orders`}
+                    >
+                      Edit
+                    </Link>
+                    <form action={retireWeeklyPlan}>
+                      <input type="hidden" name="id" value={p.id} />
+                      <button className="button button-secondary">
+                        End order
+                      </button>
+                    </form>
+                  </div>
                 </li>
               ))}
             </ul>
