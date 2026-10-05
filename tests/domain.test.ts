@@ -109,3 +109,29 @@ test("weight projection waits for enough spread, then extends the trend", () => 
   assert.ok(Math.abs(p.atTarget - (220 - 245 / 7)) < 1e-9);
   assert.equal(p.goalDate, shiftDate(today, 280));
 });
+
+test("Strava runs map onto campaign runs; other sports are skipped", async () => {
+  const { activityToRun } = await import("../src/lib/strava-map.ts");
+  const base = {
+    id: 42,
+    name: "Morning Run ",
+    sport_type: "Run",
+    start_date_local: "2026-01-07T06:30:00Z",
+    distance: 5012.4,
+    moving_time: 1710,
+    elapsed_time: 1800,
+  };
+  assert.deepEqual(activityToRun({ ...base, workout_type: 1 }, "2026-01-05"), {
+    local_date: "2026-01-07",
+    distance_m: 5012.4,
+    duration_seconds: 1710,
+    kind: "race",
+    benchmark: "5k",
+    notes: "Morning Run (from Strava)",
+    source: "strava",
+    external_id: "42",
+  });
+  assert.equal(activityToRun({ ...base }, "2026-01-05")?.benchmark, null);
+  assert.equal(activityToRun({ ...base, sport_type: "Ride" }, "2026-01-05"), null);
+  assert.equal(activityToRun(base, "2026-01-08"), null);
+});

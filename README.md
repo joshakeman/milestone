@@ -23,7 +23,7 @@ If environment values are absent, the app shows a setup page. It does not simula
 
 ## Deploy privately
 
-Deploy the repo to Vercel and set the same two environment variables. Apply the migration to Supabase before first use. Restrict Supabase Auth to the owner account and confirm database row-level policies with a second test account before relying on production. Configure a separate, recurring database backup with at least 30 days of retention and verify restoration to a disposable database. Deployment and backup verification have not yet been performed.
+Deploy the repo to Vercel and set the same environment variables (Supabase, plus `STRAVA_CLIENT_ID` and `STRAVA_CLIENT_SECRET` for Strava sync). Apply the migration to Supabase before first use. Restrict Supabase Auth to the owner account and confirm database row-level policies with a second test account before relying on production. Configure a separate, recurring database backup with at least 30 days of retention and verify restoration to a disposable database. Deployment and backup verification have not yet been performed.
 
 Keep `.env.local`, database dumps, and personal data out of Git. A pre-migration backup is required for later schema changes.
 

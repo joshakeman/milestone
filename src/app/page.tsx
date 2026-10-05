@@ -1,3 +1,4 @@
+import { syncStravaQuietly } from "@/lib/strava";
 import Link from "next/link";
 import {
   requireCampaign,
@@ -20,6 +21,7 @@ import {
 
 export default async function Home() {
   const { db, campaign, today } = await requireCampaign();
+  await syncStravaQuietly(db, campaign);
   const [checkins, runs, lifts, sessions, weekly, versions, programmed, maxes] =
     await Promise.all([
       db

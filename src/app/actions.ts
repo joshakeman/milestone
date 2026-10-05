@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { requireCampaign } from "@/lib/data";
 import { M_PER_MILE } from "@/lib/domain";
 import { createClient } from "@/lib/supabase/server";
+import { disconnectStrava, syncStrava } from "@/lib/strava";
 import {
   parseAssistanceText,
   parseProgram,
@@ -698,4 +699,27 @@ export async function saveProgramSettings(
   } catch (error) {
     return withError(error);
   }
+}
+
+export async function syncStravaNow(): Promise<ActionResult> {
+  try {
+    const { db, campaign } = await requireCampaign();
+    const result = await syncStrava(db, campaign, { force: true });
+    if (!result) throw new Error("Strava isn't connected.");
+    refresh();
+    return {
+      ok: true,
+      message: result.added
+        ? `Imported ${result.added} new run${result.added === 1 ? "" : "s"} from Strava.`
+        : "Up to date with Strava.",
+    };
+  } catch (error) {
+    return withError(error);
+  }
+}
+
+export async function disconnectStravaAction() {
+  const { db, campaign } = await requireCampaign();
+  await disconnectStrava(db, campaign.id);
+  refresh();
 }

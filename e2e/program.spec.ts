@@ -105,7 +105,9 @@ test("a program previews, imports, shows today's workout, records and ends", asy
   await expect(form.getByLabel("Outcome")).toHaveValue("completed");
   await expect(form.getByLabel("Exercise").first()).toHaveValue("Bench press");
   await expect(form.getByLabel("Weight / lb").first()).toHaveValue("155");
-  await expect(form.locator("input[name=exercise]").last()).toHaveValue("Hammer curl");
+  await expect(form.locator("input[name=exercise]").last()).toHaveValue(
+    "Hammer curl",
+  );
   await form.getByRole("button", { name: "Add session" }).click();
   await expect(form.getByRole("status")).toContainText("saved");
 
