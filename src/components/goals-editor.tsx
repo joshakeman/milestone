@@ -1,12 +1,36 @@
 "use client";
 import { useActionState, useState } from "react";
-import { addGoal, retireGoal, updateGoal } from "@/app/actions";
+import {
+  addGoal,
+  retireGoal,
+  saveBuiltinGoal,
+  setBuiltinGoalActive,
+  updateGoal,
+} from "@/app/actions";
 import { initialActionState } from "@/lib/action-state";
 import { FormStatus } from "@/components/form-status";
-import type { Goal } from "@/lib/domain";
+import type { GoalKind } from "@/lib/domain";
 
-function GoalFields({ goal }: { goal?: Goal }) {
-  const [kind, setKind] = useState(goal?.kind ?? "check");
+export type EditableGoal = {
+  key: string;
+  builtin: boolean;
+  name: string;
+  label: string;
+  kind: GoalKind;
+  target: number | null;
+  unit: string;
+  active: boolean;
+};
+
+const MEASURE: Record<GoalKind, string> = {
+  check: "Yes / no",
+  at_least: "At least a number",
+  at_most: "At most a number",
+};
+
+function GoalFields({ goal }: { goal?: EditableGoal }) {
+  const [kind, setKind] = useState<GoalKind>(goal?.kind ?? "check");
+  const fixed = goal?.builtin;
   return (
     <div className="field-grid">
       <label className="field">
@@ -15,26 +39,32 @@ function GoalFields({ goal }: { goal?: Goal }) {
           name="label"
           required
           maxLength={80}
-          defaultValue={goal?.label}
+          defaultValue={goal?.name}
           placeholder="e.g. Water, Steps, Read"
         />
       </label>
       <label className="field">
         <span>Measured as</span>
-        <select
-          name="kind"
-          value={kind}
-          onChange={(event) => setKind(event.target.value as Goal["kind"])}
-        >
-          <option value="check">Yes / no</option>
-          <option value="at_least">At least a number</option>
-          <option value="at_most">At most a number</option>
-        </select>
+        {fixed ? (
+          <input value={MEASURE[kind]} disabled readOnly />
+        ) : (
+          <select
+            name="kind"
+            value={kind}
+            onChange={(event) => setKind(event.target.value as GoalKind)}
+          >
+            {Object.entries(MEASURE).map(([value, label]) => (
+              <option key={value} value={value}>
+                {label}
+              </option>
+            ))}
+          </select>
+        )}
       </label>
       {kind !== "check" && (
         <>
           <label className="field">
-            <span>Target</span>
+            <span>Target{goal?.unit ? ` / ${goal.unit}` : ""}</span>
             <input
               name="target"
               type="number"
@@ -45,63 +75,94 @@ function GoalFields({ goal }: { goal?: Goal }) {
               defaultValue={goal?.target ?? ""}
             />
           </label>
-          <label className="field">
-            <span>Unit / optional</span>
-            <input
-              name="unit"
-              maxLength={20}
-              defaultValue={goal?.unit}
-              placeholder="oz, steps, pages"
-            />
-          </label>
+          {!fixed && (
+            <label className="field">
+              <span>Unit / optional</span>
+              <input
+                name="unit"
+                maxLength={20}
+                defaultValue={goal?.unit}
+                placeholder="oz, steps, pages"
+              />
+            </label>
+          )}
         </>
       )}
     </div>
   );
 }
 
-function EditGoal({ goal, label }: { goal: Goal; label: string }) {
-  const [state, action] = useActionState(updateGoal, initialActionState);
+function GoalRow({ goal }: { goal: EditableGoal }) {
+  const [state, action] = useActionState(
+    goal.builtin ? saveBuiltinGoal : updateGoal,
+    initialActionState,
+  );
+  const confirmDrop = (event: React.FormEvent) => {
+    if (!window.confirm(`Drop "${goal.label}" from today? Past days keep it.`))
+      event.preventDefault();
+  };
   return (
     <details className="goal-row">
-      <summary>{label}</summary>
+      <summary>{goal.label}</summary>
       <form action={action}>
-        <input type="hidden" name="goal_key" value={goal.goal_key} />
+        <input
+          type="hidden"
+          name={goal.builtin ? "key" : "goal_key"}
+          value={goal.key}
+        />
         <GoalFields goal={goal} />
         <FormStatus state={state} label="Save goal" />
       </form>
-      <form
-        action={retireGoal}
-        onSubmit={(event) => {
-          if (!window.confirm(`Stop tracking "${goal.label}" from today?`))
-            event.preventDefault();
-        }}
-      >
-        <input type="hidden" name="goal_key" value={goal.goal_key} />
-        <button className="button button-secondary">Remove goal</button>
-      </form>
+      {goal.builtin ? (
+        <form action={setBuiltinGoalActive} onSubmit={confirmDrop}>
+          <input type="hidden" name="key" value={goal.key} />
+          <input type="hidden" name="active" value="false" />
+          <button className="button button-secondary">Drop goal</button>
+        </form>
+      ) : (
+        <form action={retireGoal} onSubmit={confirmDrop}>
+          <input type="hidden" name="goal_key" value={goal.key} />
+          <button className="button button-secondary">Drop goal</button>
+        </form>
+      )}
     </details>
   );
 }
 
 export function GoalsEditor({
   goals,
+  dropped,
 }: {
-  goals: Array<{ goal: Goal; label: string }>;
+  goals: EditableGoal[];
+  dropped: EditableGoal[];
 }) {
   const [state, action] = useActionState(addGoal, initialActionState);
   return (
-    <div className="panel">
+    <div className="panel panel-gold">
       <p className="deck">
-        Your own goals, tracked alongside the orders above. Changes count from
-        today; past days keep the goals that applied then.
+        Every goal counts toward the day on your grid. Tap one to rename,
+        re-target or drop it. Changes count from today; past days keep the goals
+        they had.
       </p>
-      {goals.length ? (
-        goals.map(({ goal, label }) => (
-          <EditGoal key={goal.goal_key} goal={goal} label={label} />
-        ))
-      ) : (
-        <p className="subtle">No custom goals yet.</p>
+      {goals.map((goal) => (
+        <GoalRow key={goal.key} goal={goal} />
+      ))}
+      {dropped.length > 0 && (
+        <div className="form-section">
+          <h3>Dropped</h3>
+          {dropped.map((goal) => (
+            <form
+              key={goal.key}
+              action={setBuiltinGoalActive}
+              className="goal-dropped"
+            >
+              <input type="hidden" name="key" value={goal.key} />
+              <input type="hidden" name="active" value="true" />
+              <span>{goal.label}</span>
+              <button className="button button-secondary">Restore</button>
+            </form>
+          ))}
+        </div>
       )}
       <form action={action} className="form-section">
         <h3>Add a goal</h3>

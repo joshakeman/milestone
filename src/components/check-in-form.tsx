@@ -33,11 +33,15 @@ export function CheckInForm({
   date,
   current,
   goals = [],
+  dropped = [],
 }: {
   date: string;
   current: Checkin | null;
   goals?: Order[];
+  dropped?: string[];
 }) {
+  // Weight and training stay: the weight trend and training log use them.
+  const show = (key: string) => !dropped.includes(key);
   const [state, action] = useActionState(saveCheckin, initialActionState);
   const dirty = useRef(false);
   useEffect(() => {
@@ -77,7 +81,7 @@ export function CheckInForm({
             placeholder="e.g. 184.2"
           />
         </label>
-        <label className="field">
+        <label className="field" hidden={!show("calories")}>
           <span>Calories</span>
           <input
             type="number"
@@ -89,7 +93,7 @@ export function CheckInForm({
             placeholder="Total today"
           />
         </label>
-        <label className="field">
+        <label className="field" hidden={!show("protein")}>
           <span>Protein / g</span>
           <input
             type="number"
@@ -100,7 +104,7 @@ export function CheckInForm({
             defaultValue={current?.protein_g ?? ""}
           />
         </label>
-        <label className="field">
+        <label className="field" hidden={!show("fiber")}>
           <span>Fiber / g</span>
           <input
             type="number"
@@ -115,7 +119,7 @@ export function CheckInForm({
       <div className="form-section">
         <h2>Conduct</h2>
         <div className="grid two">
-          <fieldset className="field">
+          <fieldset className="field" hidden={!show("sweets")}>
             <legend>Sweets consumed?</legend>
             <div className="choice-row">
               <Choice
@@ -138,7 +142,7 @@ export function CheckInForm({
               />
             </div>
           </fieldset>
-          <fieldset className="field">
+          <fieldset className="field" hidden={!show("soda")}>
             <legend>Soda consumed?</legend>
             <div className="choice-row">
               <Choice
@@ -161,7 +165,7 @@ export function CheckInForm({
               />
             </div>
           </fieldset>
-          <fieldset className="field">
+          <fieldset className="field" hidden={!show("reading")}>
             <legend>Reading done?</legend>
             <div className="choice-row">
               <Choice

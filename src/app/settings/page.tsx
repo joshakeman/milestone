@@ -11,10 +11,9 @@ import {
 import { getIntervals } from "@/lib/intervals";
 import { StravaSyncForm } from "@/components/strava-sync-form";
 import { getConnection, stravaConfigured } from "@/lib/strava";
-import { OrdersForm } from "@/components/orders-form";
 import { requireCampaign, getGoals, getOrders } from "@/lib/data";
-import { goalLabel, ordersForDate, shortDate } from "@/lib/domain";
-import { GoalsEditor } from "@/components/goals-editor";
+import { ordersForDate, shortDate } from "@/lib/domain";
+import { GoalsEditor, type EditableGoal } from "@/components/goals-editor";
 
 const STRAVA_MESSAGES: Record<string, string> = {
   connected:
@@ -50,22 +49,32 @@ export default async function SettingsPage({
     getOrders(campaign.id, db),
     getGoals(campaign.id, db),
   ]);
-  const currentGoals = allGoals
-    .filter((g) => g.effective_until == null)
-    .map((goal) => ({ goal, label: goalLabel(goal) }));
-  const active = ordersForDate(versions, today, true);
+  const all: EditableGoal[] = ordersForDate(
+    versions,
+    today,
+    true,
+    allGoals,
+  ).map((o) => ({
+    key: o.key,
+    builtin: Boolean(o.builtin),
+    name: o.name ?? o.label,
+    label: o.label,
+    kind: o.kind ?? "check",
+    target: o.threshold,
+    unit: o.unit ?? "",
+    active: o.active,
+  }));
   return (
     <>
       <p className="eyebrow">Standing instructions</p>
       <h1>CAMPAIGN SETTINGS</h1>
       <div className="grid two" style={{ alignItems: "start" }}>
         <section>
-          <h2>DAILY ORDERS</h2>
-          <OrdersForm orders={active} />
-          <h2 style={{ marginTop: 28 }} id="goals">
-            YOUR GOALS
-          </h2>
-          <GoalsEditor goals={currentGoals} />
+          <h2 id="goals">DAILY GOALS</h2>
+          <GoalsEditor
+            goals={all.filter((g) => g.active)}
+            dropped={all.filter((g) => !g.active)}
+          />
         </section>
         <section className="panel" id="intervals">
           <p className="eyebrow">Garmin via Intervals.icu</p>

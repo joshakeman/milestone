@@ -51,6 +51,56 @@ test("a custom goal can be added, checked in, scored on the grid, edited and rem
   page.on("dialog", (dialog) => dialog.accept());
   const again = page.locator(".goal-row", { hasText: name });
   await again.locator("summary").click();
-  await again.getByRole("button", { name: "Remove goal" }).click();
+  await again.getByRole("button", { name: "Drop goal" }).click();
   await expect(page.locator(".goal-row", { hasText: name })).toHaveCount(0);
+});
+
+test("built-in goals can be renamed, re-targeted, dropped and restored", async ({
+  page,
+}) => {
+  page.on("dialog", (dialog) => dialog.accept());
+  await page.goto("/settings#goals");
+  const protein = page.locator(".goal-row", { hasText: "Protein" });
+  await protein.locator("summary").click();
+  await protein.getByLabel("Goal").fill("Protein intake");
+  await protein.getByLabel("Target / g").fill("170");
+  await protein.getByRole("button", { name: "Save goal" }).click();
+  await expect(protein.getByRole("status")).toContainText("updated");
+  await page.reload();
+  await expect(
+    page.locator(".goal-row", { hasText: "Protein intake" }),
+  ).toContainText("Protein intake at least 170 g");
+
+  const soda = page.locator(".goal-row", { hasText: "No soda" });
+  await soda.locator("summary").click();
+  await soda.getByRole("button", { name: "Drop goal" }).click();
+  await expect(
+    page.locator(".goal-dropped", { hasText: "No soda" }),
+  ).toBeVisible();
+  await page.goto("/check-in");
+  await expect(page.getByText("Soda consumed?")).toBeHidden();
+  await expect(page.locator(".orders li", { hasText: "soda" })).toHaveCount(
+    0,
+  );
+
+  // Put both back the way they were.
+  await page.goto("/settings#goals");
+  await page
+    .locator(".goal-dropped", { hasText: "No soda" })
+    .getByRole("button", { name: "Restore" })
+    .click();
+  await expect(
+    page.locator(".goal-row", { hasText: "No soda" }),
+  ).toBeVisible();
+  // Matches before and after the name changes back.
+  const renamed = page.locator(".goal-row", { hasText: /Protein/ });
+  await renamed.locator("summary").click();
+  await renamed.getByLabel("Goal").fill("Protein");
+  await renamed.getByLabel("Target / g").fill("130");
+  await renamed.getByRole("button", { name: "Save goal" }).click();
+  await expect(renamed.getByRole("status")).toContainText("updated");
+  await page.reload();
+  await expect(
+    page.locator(".goal-row", { hasText: "Protein at least 130 g" }),
+  ).toBeVisible();
 });

@@ -252,7 +252,7 @@ export default async function Home() {
         </section>
         <section>
           <div className="section-head">
-            <h2>DAILY ORDERS</h2>
+            <h2>DAILY GOALS</h2>
             <Link href="/check-in">Open check-in →</Link>
           </div>
           <div className="panel">

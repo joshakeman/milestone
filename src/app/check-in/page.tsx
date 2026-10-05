@@ -31,7 +31,7 @@ export default async function CheckinPage({
     <>
       <div className="hero">
         <div>
-          <p className="eyebrow">Daily orders / field entry</p>
+          <p className="eyebrow">Daily goals / field entry</p>
           <h1>DAILY CHECK-IN</h1>
           <p className="deck">
             Record what happened. Blank answers stay unrecorded.
@@ -69,10 +69,13 @@ export default async function CheckinPage({
             date={date}
             current={current}
             goals={dayOrders.filter((o) => o.custom)}
+            dropped={ordersForDate(versions, date, true)
+              .filter((o) => !o.active)
+              .map((o) => o.key)}
           />
         </div>
         <aside className="panel panel-dark">
-          <p className="eyebrow">Status of orders</p>
+          <p className="eyebrow">Goals for the day</p>
           <h2>
             {orders.filter((o) => o.status === "met").length} / {orders.length}{" "}
             complete

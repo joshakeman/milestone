@@ -67,6 +67,28 @@ export type Order = {
   kind?: GoalKind;
   unit?: string;
   custom?: boolean;
+  // Editable base name ("Protein"); label adds the target.
+  name?: string;
+  builtin?: boolean;
+};
+
+// How each built-in goal is measured, for renaming and re-targeting.
+export const BUILTIN_GOALS: Record<
+  string,
+  { name: string; kind: GoalKind; unit: string }
+> = {
+  weight: { name: "Weight logged", kind: "check", unit: "" },
+  training: {
+    name: "Training / recovery plan followed",
+    kind: "check",
+    unit: "",
+  },
+  calories: { name: "Calories", kind: "at_most", unit: "" },
+  protein: { name: "Protein", kind: "at_least", unit: "g" },
+  fiber: { name: "Fiber", kind: "at_least", unit: "g" },
+  sweets: { name: "No sweets", kind: "check", unit: "" },
+  soda: { name: "No soda", kind: "check", unit: "" },
+  reading: { name: "Reading done", kind: "check", unit: "" },
 };
 export type GoalKind = "check" | "at_least" | "at_most";
 export type Goal = {
@@ -99,6 +121,7 @@ export function goalsForDate(goals: Goal[], date: string): Order[] {
     .map((g) => ({
       key: g.goal_key,
       label: goalLabel(g),
+      name: g.label,
       threshold: g.target == null ? null : Number(g.target),
       active: true,
       kind: g.kind,
@@ -138,6 +161,7 @@ export function ordersForDate(
     effective_from: string;
     threshold: number | null;
     active: boolean;
+    label?: string | null;
   }>,
   date: string,
   includeInactive = false,
@@ -155,6 +179,7 @@ function builtinOrdersForDate(
     effective_from: string;
     threshold: number | null;
     active: boolean;
+    label?: string | null;
   }>,
   date: string,
   includeInactive: boolean,
@@ -163,9 +188,18 @@ function builtinOrdersForDate(
     const version = versions
       .filter((v) => v.order_key === order.key && v.effective_from <= date)
       .sort((a, b) => b.effective_from.localeCompare(a.effective_from))[0];
-    const threshold = version?.threshold ?? order.threshold;
-    const label =
-      order.key === "calories"
+    const threshold =
+      version?.threshold != null ? Number(version.threshold) : order.threshold;
+    const spec = BUILTIN_GOALS[order.key];
+    const name = version?.label ?? spec.name;
+    const label = version?.label
+      ? goalLabel({
+          label: name,
+          kind: spec.kind,
+          target: threshold,
+          unit: spec.unit,
+        })
+      : order.key === "calories"
         ? `Calories at or below ${threshold?.toLocaleString()}`
         : order.key === "protein"
           ? `Protein at least ${threshold} g`
@@ -175,8 +209,12 @@ function builtinOrdersForDate(
     return {
       key: order.key,
       label,
+      name,
       threshold,
       active: version?.active ?? order.active,
+      kind: spec.kind,
+      unit: spec.unit,
+      builtin: true,
     };
   }).filter((order) => includeInactive || order.active);
 }

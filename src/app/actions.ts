@@ -2,8 +2,13 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { getGoals, requireCampaign } from "@/lib/data";
-import { goalsForDate, M_PER_MILE } from "@/lib/domain";
+import { getGoals, getOrders, requireCampaign } from "@/lib/data";
+import {
+  BUILTIN_GOALS,
+  goalsForDate,
+  M_PER_MILE,
+  ordersForDate,
+} from "@/lib/domain";
 import { createClient } from "@/lib/supabase/server";
 import { disconnectStrava, syncStrava } from "@/lib/strava";
 import {
@@ -509,41 +514,6 @@ export async function saveJournal(
   }
 }
 
-export async function saveOrders(
-  _state: ActionResult,
-  form: FormData,
-): Promise<ActionResult> {
-  try {
-    const { db, campaign, today } = await requireCampaign();
-    const rows = [
-      "weight",
-      "training",
-      "calories",
-      "protein",
-      "fiber",
-      "sweets",
-      "soda",
-      "reading",
-    ].map((key) => ({
-      campaign_id: campaign.id,
-      order_key: key,
-      effective_from: today,
-      active: form.get(`${key}_active`) === "on",
-      threshold: ["calories", "protein", "fiber"].includes(key)
-        ? requiredNumber(form, `${key}_threshold`, 1, 20000)
-        : null,
-    }));
-    const result = await db
-      .from("daily_order_versions")
-      .upsert(rows, { onConflict: "campaign_id,order_key,effective_from" });
-    if (result.error) throw new Error(result.error.message);
-    refresh();
-    return { ok: true, message: "Orders updated. Reloading…" };
-  } catch (error) {
-    return withError(error);
-  }
-}
-
 export async function deleteEntry(form: FormData) {
   const { db, campaign } = await requireCampaign();
   const table = String(form.get("table") ?? "");
@@ -1030,4 +1000,80 @@ export async function retireGoal(form: FormData) {
           .eq("id", current.id);
   if (result.error) throw new Error(result.error.message);
   refresh();
+}
+
+// Built-in goals change by writing a version dated today that carries the
+// current settings forward with the change applied.
+async function writeBuiltin(
+  key: string,
+  change: (current: {
+    label: string | null;
+    threshold: number | null;
+    active: boolean;
+  }) => {
+    label: string | null;
+    threshold: number | null;
+    active: boolean;
+  },
+) {
+  const { db, campaign, today } = await requireCampaign();
+  if (!BUILTIN_GOALS[key]) throw new Error("Unknown goal.");
+  const versions = await getOrders(campaign.id, db);
+  const current = ordersForDate(versions, today, true).find(
+    (o) => o.key === key,
+  )!;
+  const latest = versions
+    .filter((v) => v.order_key === key && v.effective_from <= today)
+    .sort((x, y) => y.effective_from.localeCompare(x.effective_from))[0];
+  const next = change({
+    label: latest?.label ?? null,
+    threshold: current.threshold,
+    active: current.active,
+  });
+  const result = await db.from("daily_order_versions").upsert(
+    {
+      campaign_id: campaign.id,
+      order_key: key,
+      effective_from: today,
+      label: next.label,
+      threshold: BUILTIN_GOALS[key].kind === "check" ? null : next.threshold,
+      active: next.active,
+    },
+    { onConflict: "campaign_id,order_key,effective_from" },
+  );
+  if (result.error) throw new Error(result.error.message);
+  refresh();
+}
+
+export async function saveBuiltinGoal(
+  _state: ActionResult,
+  form: FormData,
+): Promise<ActionResult> {
+  try {
+    const key = String(form.get("key") ?? "");
+    const spec = BUILTIN_GOALS[key];
+    if (!spec) throw new Error("Unknown goal.");
+    const name = limited(form, "label", 80);
+    if (!name) throw new Error("Give the goal a name.");
+    const threshold =
+      spec.kind === "check"
+        ? null
+        : requiredNumber(form, "target", 0.01, 1_000_000);
+    await writeBuiltin(key, (current) => ({
+      ...current,
+      label: name === spec.name ? null : name,
+      threshold,
+    }));
+    return { ok: true, message: "Goal updated from today." };
+  } catch (error) {
+    return withError(error);
+  }
+}
+
+export async function setBuiltinGoalActive(form: FormData) {
+  const active = form.get("active") === "true";
+  await writeBuiltin(String(form.get("key") ?? ""), (current) => ({
+    ...current,
+    active,
+  }));
 }

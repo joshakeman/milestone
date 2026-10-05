@@ -74,7 +74,7 @@ export async function getOrders(
 ) {
   const { data, error } = await db
     .from("daily_order_versions")
-    .select("order_key,effective_from,threshold,active")
+    .select("order_key,effective_from,threshold,active,label")
     .eq("campaign_id", campaignId);
   if (error) throw new Error(error.message);
   return data ?? [];
