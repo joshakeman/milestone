@@ -268,6 +268,10 @@ main {
 .button-secondary:hover {
   color: white;
 }
+.panel-dark .button-secondary {
+  color: var(--paper);
+  border-color: var(--gold);
+}
 .button-gold {
   background: var(--gold);
   color: var(--ink);

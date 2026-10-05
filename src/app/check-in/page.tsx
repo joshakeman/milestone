@@ -61,7 +61,9 @@ export default async function CheckinPage({
             </form>
           </details>
           <CheckInForm
-            key={`${date}:${current?.revision ?? 0}`}
+            // Keyed by date only: remounting on each revision would wipe the
+            // "saved" confirmation. The hidden id/revision inputs stay current.
+            key={date}
             date={date}
             current={current}
           />
