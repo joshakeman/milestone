@@ -78,9 +78,11 @@ export default async function RunningPage({
         <div className="panel">
           <p className="eyebrow">5K objective</p>
           <div className="stat-number">
-            {fastest5k
-              ? `${Math.floor(fastest5k.duration_seconds / 60)}:${String(fastest5k.duration_seconds % 60).padStart(2, "0")}`
-              : "—"}
+            {fastest5k ? (
+              `${Math.floor(fastest5k.duration_seconds / 60)}:${String(fastest5k.duration_seconds % 60).padStart(2, "0")}`
+            ) : (
+              <span className="stat-empty">—</span>
+            )}
           </div>
           <p className="subtle">
             Target: under 25:00. Only explicitly logged 5K efforts count.

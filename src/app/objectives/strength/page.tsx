@@ -50,8 +50,14 @@ export default async function StrengthPage({
             <div className="panel" key={lift.key}>
               <p className="eyebrow">{lift.name}</p>
               <div className="stat-number">
-                {best ? Number(best.benchmark_lb).toFixed(0) : "—"}
-                <span className="stat-unit">lb best</span>
+                {best ? (
+                  Number(best.benchmark_lb).toFixed(0)
+                ) : (
+                  <span className="stat-estimate">{lift.baseline}</span>
+                )}
+                <span className="stat-unit">
+                  {best ? "lb best" : "lb estimate"}
+                </span>
               </div>
               <div className="progress">
                 <span

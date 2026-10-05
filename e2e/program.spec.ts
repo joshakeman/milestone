@@ -79,11 +79,11 @@ test("a program previews, imports, shows today's workout, records and ends", asy
   await page.goto("/");
   const todays = page.locator(".todays-workout", { hasText: `${name} lift` });
   await expect(todays).toContainText("Bench press · 3 × 5 @ 155 lb");
-  await expect(todays).toContainText("Pull-up · 3 × 6 @ bodyweight · RPE 8");
+  await expect(todays).toContainText("Pull-up · 3 × 6 · bodyweight · RPE 8");
   // No squat benchmark on the test account, so 70% of the 185 lb estimate.
-  await expect(todays).toContainText("Squat · 4 × 6 @ 130 lb (70%)");
+  await expect(todays).toContainText("Squat · 4 × 6 @ 130 lb");
   // (200 training max + 10) × 85% = 178.5, rounded to 180.
-  await expect(todays).toContainText("Front squat · 1 × 5 @ 180 lb (85%)");
+  await expect(todays).toContainText("Front squat · 1 × 5 @ 180 lb");
   await expect(todays).toContainText("Dumbbell curl · 3 × 12");
 
   await page.goto("/training/program");
@@ -95,7 +95,7 @@ test("a program previews, imports, shows today's workout, records and ends", asy
   await expect(row.getByRole("status")).toContainText("saved");
   await page.goto("/");
   // (220 + 10) × 85% = 195.5, rounded to 195.
-  await expect(todays).toContainText("Front squat · 1 × 5 @ 195 lb (85%)");
+  await expect(todays).toContainText("Front squat · 1 × 5 @ 195 lb");
   await expect(todays).toContainText("Hammer curl · 3 × 10 · slow");
   await expect(todays).not.toContainText("Dumbbell curl");
   await todays.getByRole("link", { name: "Record" }).click();

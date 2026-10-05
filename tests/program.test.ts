@@ -5,6 +5,7 @@ import {
   formatAssistanceText,
   livePrescription,
   parseAssistanceText,
+  targetRows,
   mondayOf,
   parseProgram,
   resolveTargets,
@@ -294,4 +295,39 @@ test("run steps for the watch are kept with the run target", () => {
     "- Easy 3mi 12:00/mi-10:30/mi Pace",
   );
   assert.equal(result.program.workouts[1].run_target?.steps, "- Easy 20m");
+});
+
+test("5/3/1 sets collapse into one readable row", () => {
+  const rows = targetRows([
+    { exercise: "Squat", sets: 1, reps: 5, weight_lb: 145, note: "" },
+    { exercise: "Squat", sets: 1, reps: 5, weight_lb: 170, note: "" },
+    {
+      exercise: "Squat",
+      sets: 1,
+      reps: 5,
+      weight_lb: 190,
+      note: "AMRAP: as many good reps as possible",
+    },
+    {
+      exercise: "Squat",
+      sets: 5,
+      reps: 10,
+      weight_lb: 115,
+      note: "Boring But Big",
+    },
+    {
+      exercise: "Plank",
+      sets: 3,
+      reps: 1,
+      weight_lb: null,
+      note: "45 seconds",
+    },
+    { exercise: "Chin-up", sets: 3, reps: 6, weight_lb: 0, note: "" },
+  ]);
+  assert.deepEqual(rows, [
+    { exercise: "Squat", detail: "145×5, 170×5, 190×5+ lb", note: "" },
+    { exercise: "Squat", detail: "5 × 10 @ 115 lb", note: "Boring But Big" },
+    { exercise: "Plank", detail: "3 × 1", note: "45 seconds" },
+    { exercise: "Chin-up", detail: "3 × 6 · bodyweight", note: "" },
+  ]);
 });

@@ -32,9 +32,11 @@ export default async function WeightPage() {
         <div className="panel panel-dark">
           <p className="eyebrow">Latest observation</p>
           <div className="stat-number">
-            {situation.latest
-              ? Number(situation.latest.weight_lb).toFixed(1)
-              : "—"}
+            {situation.latest ? (
+              Number(situation.latest.weight_lb).toFixed(1)
+            ) : (
+              <span className="stat-empty">—</span>
+            )}
             <span className="stat-unit">lb</span>
           </div>
           <p className="subtle">
@@ -46,7 +48,9 @@ export default async function WeightPage() {
         <div className="panel">
           <p className="eyebrow">Seven-day mean</p>
           <div className="stat-number">
-            {situation.mean?.toFixed(1) ?? "—"}
+            {situation.mean?.toFixed(1) ?? (
+              <span className="stat-empty">—</span>
+            )}
             <span className="stat-unit">lb</span>
           </div>
           <p className="subtle">
@@ -89,7 +93,11 @@ export default async function WeightPage() {
           <div className="panel panel-dark">
             <p className="eyebrow">180 lb arrives</p>
             <div className="stat-number" style={{ fontSize: "1.6rem" }}>
-              {projection.goalDate ? shortDate(projection.goalDate) : "—"}
+              {projection.goalDate ? (
+                shortDate(projection.goalDate)
+              ) : (
+                <span className="stat-empty">—</span>
+              )}
             </div>
             <p className="subtle">
               {projection.goalDate

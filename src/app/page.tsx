@@ -9,6 +9,7 @@ import {
   workoutContext,
 } from "@/lib/data";
 import { workoutTargets } from "@/lib/program";
+import { WorkoutTargets } from "@/components/workout-targets";
 import {
   daysBetween,
   evaluateOrders,
@@ -118,100 +119,10 @@ export default async function Home() {
           <span className="stamp stamp-neutral">{remaining} DAYS REMAIN</span>
         </div>
       </div>
-      <div className="grid three" style={{ marginTop: 24 }}>
-        <section className="panel panel-dark">
-          <p className="eyebrow">Current position / weight</p>
-          <div>
-            <span className="stat-number">
-              {weight.latest ? Number(weight.latest.weight_lb).toFixed(1) : "—"}
-            </span>
-            <span className="stat-unit">lb</span>
-          </div>
-          <div className="rule" />
-          <p className="status-line">{weight.status}</p>
-          <p className="subtle">
-            {weight.mean != null
-              ? `7-day mean ${weight.mean.toFixed(1)} lb from ${weight.count} entries`
-              : "Actual weigh-ins will establish your trend."}
-          </p>
-          <Link href="/objectives/weight" className="mini-link">
-            Weight intelligence →
-          </Link>
-        </section>
-        <section className="panel panel-gold">
-          <p className="eyebrow">Running / 500-mile objective</p>
-          <div>
-            <span className="stat-number">{miles.toFixed(1)}</span>
-            <span className="stat-unit">miles</span>
-          </div>
-          <div className="progress">
-            <span style={{ width: `${Math.min(100, miles / 5)}%` }} />
-          </div>
-          <p className="subtle">{recent.toFixed(1)} miles in the last 7 days</p>
-          <Link href="/objectives/running" className="mini-link">
-            Running report →
-          </Link>
-        </section>
-        <section className="panel panel-gold">
-          <p className="eyebrow">Strength / four objectives</p>
-          <div className="stat-number">
-            {
-              LIFTS.filter((lift) =>
-                (lifts.data ?? []).some(
-                  (entry) =>
-                    entry.lift === lift.key &&
-                    Number(entry.benchmark_lb) >= lift.target,
-                ),
-              ).length
-            }
-            <span className="stat-unit">/ 4 at target</span>
-          </div>
-          <div className="rule" />
-          <p className="subtle">Bench · overhead press · squat · deadlift</p>
-          <Link href="/objectives/strength" className="mini-link">
-            Strength report →
-          </Link>
-        </section>
-      </div>
-      <div className="grid two">
+      <div className="grid two today-grid">
         <section>
           <div className="section-head">
-            <h2>DAILY ORDERS</h2>
-            <Link href="/check-in">Open check-in →</Link>
-          </div>
-          <div className="panel">
-            <p className="eyebrow">
-              {orders.filter((o) => o.status === "met").length} of{" "}
-              {orders.length} complete ·{" "}
-              {orders.filter((o) => o.status === "unrecorded").length}{" "}
-              unrecorded
-            </p>
-            <ul className="orders">
-              {orders.map((order) => (
-                <li key={order.key}>
-                  <span className={`order-mark order-${order.status}`}>
-                    {order.status === "met"
-                      ? "✓"
-                      : order.status === "missed"
-                        ? "×"
-                        : "·"}
-                  </span>
-                  {order.label}
-                </li>
-              ))}
-            </ul>
-            <div style={{ marginTop: 22 }}>
-              <Link className="button button-gold" href="/check-in">
-                {todayCheckin
-                  ? "Update today's check-in"
-                  : "Report today's check-in"}
-              </Link>
-            </div>
-          </div>
-        </section>
-        <section>
-          <div className="section-head">
-            <h2>TRAINING ORDERS</h2>
+            <h2>TODAY&apos;S TRAINING</h2>
             <Link href="/training">Open schedule →</Link>
           </div>
           <div className="panel">
@@ -232,22 +143,12 @@ export default async function Home() {
                         <strong>{w.title}</strong>
                         {workoutTargets(w, workoutContext(w, currentMaxes))
                           .length ? (
-                          <ul className="target-list">
-                            {workoutTargets(
+                          <WorkoutTargets
+                            targets={workoutTargets(
                               w,
                               workoutContext(w, currentMaxes),
-                            ).map((t, i) => (
-                              <li key={i}>
-                                {t.exercise} · {t.sets} × {t.reps}
-                                {t.weight_lb
-                                  ? ` @ ${t.weight_lb} lb${t.percent != null ? ` (${t.percent}%)` : ""}`
-                                  : t.weight_lb === 0
-                                    ? " @ bodyweight"
-                                    : ""}
-                                {t.note ? ` · ${t.note}` : ""}
-                              </li>
-                            ))}
-                          </ul>
+                            )}
+                          />
                         ) : (
                           <p>{w.prescription}</p>
                         )}
@@ -323,6 +224,93 @@ export default async function Home() {
               </Link>
             </div>
           </div>
+        </section>
+        <section>
+          <div className="section-head">
+            <h2>DAILY ORDERS</h2>
+            <Link href="/check-in">Open check-in →</Link>
+          </div>
+          <div className="panel">
+            <p className="eyebrow">
+              {orders.filter((o) => o.status === "met").length} of{" "}
+              {orders.length} complete ·{" "}
+              {orders.filter((o) => o.status === "unrecorded").length}{" "}
+              unrecorded
+            </p>
+            <ul className="orders">
+              {orders.map((order) => (
+                <li key={order.key}>
+                  <span className={`order-mark order-${order.status}`}>
+                    {order.status === "met"
+                      ? "✓"
+                      : order.status === "missed"
+                        ? "×"
+                        : "·"}
+                  </span>
+                  {order.label}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      </div>
+      <div className="grid three" style={{ marginTop: 32 }}>
+        <section className="panel panel-dark">
+          <p className="eyebrow">Current position / weight</p>
+          <div>
+            <span className="stat-number">
+              {weight.latest ? (
+                Number(weight.latest.weight_lb).toFixed(1)
+              ) : (
+                <span className="stat-empty">—</span>
+              )}
+            </span>
+            <span className="stat-unit">lb</span>
+          </div>
+          <div className="rule" />
+          <p className="status-line">{weight.status}</p>
+          <p className="subtle">
+            {weight.mean != null
+              ? `7-day mean ${weight.mean.toFixed(1)} lb from ${weight.count} entries`
+              : "Actual weigh-ins will establish your trend."}
+          </p>
+          <Link href="/objectives/weight" className="mini-link">
+            Weight intelligence →
+          </Link>
+        </section>
+        <section className="panel panel-gold">
+          <p className="eyebrow">Running / 500-mile objective</p>
+          <div>
+            <span className="stat-number">{miles.toFixed(1)}</span>
+            <span className="stat-unit">miles</span>
+          </div>
+          <div className="progress">
+            <span style={{ width: `${Math.min(100, miles / 5)}%` }} />
+          </div>
+          <p className="subtle">{recent.toFixed(1)} miles in the last 7 days</p>
+          <Link href="/objectives/running" className="mini-link">
+            Running report →
+          </Link>
+        </section>
+        <section className="panel panel-gold">
+          <p className="eyebrow">Strength / four objectives</p>
+          <div className="stat-number">
+            {
+              LIFTS.filter((lift) =>
+                (lifts.data ?? []).some(
+                  (entry) =>
+                    entry.lift === lift.key &&
+                    Number(entry.benchmark_lb) >= lift.target,
+                ),
+              ).length
+            }
+            <span className="stat-unit">/ 4 at target</span>
+          </div>
+          <div className="rule" />
+          <p className="subtle">Bench · overhead press · squat · deadlift</p>
+          <Link href="/objectives/strength" className="mini-link">
+            Strength report →
+          </Link>
         </section>
       </div>
       <div className="callout">

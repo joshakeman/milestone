@@ -10,7 +10,12 @@ import { SessionForm } from "@/components/record-forms";
 import { WeeklyPlanForm } from "@/components/weekly-plan-form";
 import { retireWeeklyPlan } from "@/app/actions";
 import { DeleteEntry } from "@/components/delete-entry";
-import { livePrescription, workoutTargets } from "@/lib/program";
+import {
+  livePrescription,
+  prescriptionNotes,
+  workoutTargets,
+} from "@/lib/program";
+import { WorkoutTargets } from "@/components/workout-targets";
 
 type PlannedRow = {
   targets: unknown;
@@ -215,10 +220,21 @@ export default async function TrainingPage({
                   >
                     {matching?.outcome ?? `week ${w.week}`}
                   </span>
-                  <p>
-                    {w.kind.toUpperCase()} ·{" "}
-                    {livePrescription(w, workoutContext(w, maxes))}
-                  </p>
+                  {workoutTargets(w, workoutContext(w, maxes)).length ? (
+                    <>
+                      <WorkoutTargets
+                        targets={workoutTargets(w, workoutContext(w, maxes))}
+                      />
+                      {prescriptionNotes(w) && (
+                        <p className="subtle">{prescriptionNotes(w)}</p>
+                      )}
+                    </>
+                  ) : (
+                    <p>
+                      {w.kind.toUpperCase()} ·{" "}
+                      {livePrescription(w, workoutContext(w, maxes))}
+                    </p>
+                  )}
                   <Link
                     className="mini-link"
                     href={

@@ -1,23 +1,27 @@
+"use client";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+const TABS = [
+  ["/objectives/weight", "Weight"],
+  ["/objectives/strength", "Strength"],
+  ["/objectives/running", "Running"],
+  ["/objectives/photos", "Photos"],
+] as const;
+
 export function ObjectiveNav() {
+  const pathname = usePathname();
   return (
-    <nav
-      className="button-row"
-      aria-label="Objectives"
-      style={{ margin: "18px 0 26px" }}
-    >
-      <Link className="button button-secondary" href="/objectives/weight">
-        Weight
-      </Link>
-      <Link className="button button-secondary" href="/objectives/strength">
-        Strength
-      </Link>
-      <Link className="button button-secondary" href="/objectives/running">
-        Running
-      </Link>
-      <Link className="button button-secondary" href="/objectives/photos">
-        Photos
-      </Link>
+    <nav className="tabs" aria-label="Objectives">
+      {TABS.map(([href, label]) => (
+        <Link
+          key={href}
+          href={href}
+          aria-current={pathname === href ? "page" : undefined}
+        >
+          {label}
+        </Link>
+      ))}
     </nav>
   );
 }

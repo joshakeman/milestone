@@ -486,3 +486,64 @@ export function formatAssistanceText(targets: LiftTarget[]) {
     )
     .join("\n");
 }
+
+// Display rows for a workout: consecutive single sets of one exercise are
+// joined ("Squat · 145×5, 170×5, 190×5+"), everything else is one row each.
+export type TargetRow = { exercise: string; detail: string; note: string };
+export function targetRows(targets: LiftTarget[]): TargetRow[] {
+  const rows: TargetRow[] = [];
+  const weight = (t: LiftTarget) =>
+    t.weight_lb == null
+      ? ""
+      : t.weight_lb === 0
+        ? "bodyweight"
+        : `${t.weight_lb}`;
+  for (let i = 0; i < targets.length; i++) {
+    const t = targets[i];
+    const run: LiftTarget[] = [t];
+    while (
+      t.sets === 1 &&
+      targets[i + 1]?.sets === 1 &&
+      targets[i + 1].exercise === t.exercise
+    )
+      run.push(targets[++i]);
+    if (run.length > 1) {
+      const amrap = (x: LiftTarget) => /amrap/i.test(x.note);
+      rows.push({
+        exercise: t.exercise,
+        detail:
+          run
+            .map((x) => `${weight(x) || "—"}×${x.reps}${amrap(x) ? "+" : ""}`)
+            .join(", ") +
+          (run.every((x) => x.weight_lb && x.weight_lb > 0) ? " lb" : ""),
+        note: run
+          .map((x) => x.note)
+          .filter((n) => n && !/^amrap/i.test(n))
+          .join("; "),
+      });
+      continue;
+    }
+    const w = weight(t);
+    rows.push({
+      exercise: t.exercise,
+      detail: `${t.sets} × ${t.reps}${w ? (w === "bodyweight" ? " · bodyweight" : ` @ ${w} lb`) : ""}`,
+      note: t.note,
+    });
+  }
+  return rows;
+}
+
+// The part of a stored prescription after the lift description (notes).
+export function prescriptionNotes(workout: {
+  prescription: string;
+  targets: unknown;
+}) {
+  const own = Array.isArray(workout.targets)
+    ? (workout.targets as LiftTarget[])
+    : [];
+  if (!own.length) return workout.prescription;
+  const original = describeLift(own);
+  return workout.prescription.startsWith(original)
+    ? workout.prescription.slice(original.length).replace(/^\.\s*/, "")
+    : "";
+}
