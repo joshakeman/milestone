@@ -14,11 +14,20 @@ export type LiftTarget = {
   sets: number;
   reps: number;
   weight_lb: number | null;
-  // Percentage of the current max for one of the four campaign lifts.
-  // The weight is worked out when shown, so updated maxes flow through.
+  // Percentage of one of the four campaign lifts, worked out when shown so
+  // updated maxes flow through. basis "training_max" uses the program's
+  // training max plus add_lb (that cycle's increase); otherwise the latest
+  // recorded max.
   lift?: string | null;
   percent?: number | null;
+  basis?: "max" | "training_max";
+  add_lb?: number;
   note: string;
+};
+export type ResolveContext = {
+  maxes: Record<string, number>;
+  trainingMaxes?: Record<string, number>;
+  assistance?: Record<string, LiftTarget[]>;
 };
 export const PROGRAM_LIFTS = ["bench", "ohp", "squat", "deadlift"];
 export type RunTarget = {
@@ -36,11 +45,14 @@ export type PlannedWorkout = {
   prescription: string;
   targets: LiftTarget[];
   run_target: RunTarget | null;
+  slot: string | null;
 };
 export type ParsedProgram = {
   name: string;
   description: string;
   start_date: string;
+  training_maxes: Record<string, number>;
+  assistance: Record<string, LiftTarget[]>;
   workouts: PlannedWorkout[];
 };
 export type ParseResult =
@@ -72,29 +84,47 @@ function formatWeight(weight: number | null) {
 export function roundToPlate(weight: number) {
   return Math.round(weight / 5) * 5;
 }
+export function trainingMaxFor(lift: string, ctx: ResolveContext) {
+  const set = ctx.trainingMaxes?.[lift];
+  if (set) return set;
+  const max = ctx.maxes[lift];
+  return max ? roundToPlate(max * 0.9) : null;
+}
 // Fills in weight_lb for percentage targets from the current maxes.
 export function resolveTargets(
   targets: LiftTarget[],
-  maxes: Record<string, number>,
+  ctxOrMaxes: ResolveContext | Record<string, number>,
 ): LiftTarget[] {
-  return targets.map((t) =>
-    t.percent != null && t.lift && maxes[t.lift]
-      ? {
-          ...t,
-          weight_lb: Math.max(
-            5,
-            roundToPlate((maxes[t.lift] * t.percent) / 100),
-          ),
-        }
-      : t,
-  );
+  const ctx: ResolveContext =
+    "maxes" in ctxOrMaxes && typeof ctxOrMaxes.maxes === "object"
+      ? (ctxOrMaxes as ResolveContext)
+      : { maxes: ctxOrMaxes as Record<string, number> };
+  return targets.map((t) => {
+    if (t.percent == null || !t.lift) return t;
+    const base =
+      t.basis === "training_max"
+        ? trainingMaxFor(t.lift, ctx)
+        : (ctx.maxes[t.lift] ?? null);
+    if (!base) return t;
+    return {
+      ...t,
+      weight_lb: Math.max(
+        5,
+        roundToPlate(((base + (t.add_lb ?? 0)) * t.percent) / 100),
+      ),
+    };
+  });
 }
 export function describeTarget(t: LiftTarget) {
+  const of =
+    t.basis === "training_max"
+      ? `training max${t.add_lb ? ` + ${t.add_lb} lb` : ""}`
+      : "max";
   const weight =
     t.percent != null
       ? t.weight_lb != null
         ? ` @ ${t.weight_lb} lb (${t.percent}%)`
-        : ` @ ${t.percent}% of ${t.lift} max`
+        : ` @ ${t.percent}% of ${t.lift} ${of}`
       : formatWeight(t.weight_lb);
   return `${t.exercise} ${t.sets} × ${t.reps}${weight}${t.note ? ` (${t.note})` : ""}`;
 }
@@ -109,6 +139,60 @@ export function describeRun(run: RunTarget) {
     run.pace ? `@ ${run.pace}/mi` : null,
   ].filter(Boolean);
   return parts.join(" ");
+}
+
+function parseExercise(
+  e: unknown,
+  at: string,
+  errors: string[],
+): LiftTarget | null {
+  if (!isObject(e)) {
+    errors.push(`${at} isn't an object.`);
+    return null;
+  }
+  const exercise = text(e.name);
+  const sets = num(e.sets);
+  const reps = num(e.reps);
+  const weight = e.weight_lb == null ? null : num(e.weight_lb);
+  if (!exercise || exercise.length > 100)
+    errors.push(`${at}: "name" is required.`);
+  if (sets == null || !Number.isInteger(sets) || sets < 1 || sets > 30)
+    errors.push(`${at}: "sets" must be a whole number from 1 to 30.`);
+  if (reps == null || !Number.isInteger(reps) || reps < 0 || reps > 100)
+    errors.push(`${at}: "reps" must be a whole number from 0 to 100.`);
+  if (e.weight_lb != null && (weight == null || weight < 0 || weight > 2000))
+    errors.push(`${at}: "weight_lb" must be a number from 0 to 2000.`);
+  const lift = e.lift == null ? null : text(e.lift).toLowerCase();
+  const percent = e.percent == null ? null : num(e.percent);
+  if (lift != null && !PROGRAM_LIFTS.includes(lift))
+    errors.push(`${at}: "lift" must be ${PROGRAM_LIFTS.join(", ")}.`);
+  if (e.percent != null) {
+    if (percent == null || percent < 20 || percent > 110)
+      errors.push(`${at}: "percent" must be from 20 to 110.`);
+    if (lift == null)
+      errors.push(`${at}: "percent" needs a "lift" to take it from.`);
+    if (e.weight_lb != null)
+      errors.push(`${at}: use "percent" or "weight_lb", not both.`);
+  }
+  const of = e.of == null ? "max" : text(e.of);
+  if (of !== "max" && of !== "training_max")
+    errors.push(`${at}: "of" must be "max" or "training_max".`);
+  const add = e.add_lb == null ? 0 : num(e.add_lb);
+  if (add == null || add < -500 || add > 500)
+    errors.push(`${at}: "add_lb" must be a number of pounds.`);
+  if ((e.of != null || e.add_lb != null) && e.percent == null)
+    errors.push(`${at}: "of" and "add_lb" only apply with "percent".`);
+  return {
+    exercise,
+    sets: sets ?? 0,
+    reps: reps ?? 0,
+    weight_lb: percent != null ? null : weight,
+    lift,
+    percent,
+    ...(of === "training_max" ? { basis: "training_max" as const } : {}),
+    ...(add ? { add_lb: add } : {}),
+    note: text(e.note).slice(0, 200),
+  };
 }
 
 export function parseProgram(
@@ -156,6 +240,44 @@ export function parseProgram(
   if (list.length > MAX_WORKOUTS)
     errors.push(`A program can hold at most ${MAX_WORKOUTS} workouts.`);
 
+  const training_maxes: Record<string, number> = {};
+  if (data.training_maxes != null) {
+    if (!isObject(data.training_maxes))
+      errors.push(`"training_maxes" must be an object.`);
+    else
+      for (const [lift, value] of Object.entries(data.training_maxes)) {
+        const n = num(value);
+        if (!PROGRAM_LIFTS.includes(lift))
+          errors.push(
+            `training_maxes: "${lift}" isn't one of ${PROGRAM_LIFTS.join(", ")}.`,
+          );
+        else if (n == null || n <= 0 || n > 2000)
+          errors.push(`training_maxes.${lift} must be a number of pounds.`);
+        else training_maxes[lift] = n;
+      }
+  }
+  const assistance: Record<string, LiftTarget[]> = {};
+  if (data.assistance != null) {
+    if (!isObject(data.assistance))
+      errors.push(`"assistance" must be an object of slot → exercises.`);
+    else
+      for (const [slotName, list] of Object.entries(data.assistance)) {
+        if (!slotName || slotName.length > 40 || !Array.isArray(list)) {
+          errors.push(`assistance.${slotName} must be a list of exercises.`);
+          continue;
+        }
+        assistance[slotName] = list
+          .map((e, i) =>
+            parseExercise(
+              e,
+              `assistance.${slotName}, exercise ${i + 1}`,
+              errors,
+            ),
+          )
+          .filter((t): t is LiftTarget => t !== null);
+      }
+  }
+
   const workouts: PlannedWorkout[] = [];
   const perDay = new Map<string, number>();
   list.slice(0, MAX_WORKOUTS).forEach((raw, index) => {
@@ -181,46 +303,17 @@ export function parseProgram(
         errors.push(`${where}: "exercises" must be a list.`);
       else
         raw.exercises.forEach((e, i) => {
-          const at = `${where}, exercise ${i + 1}`;
-          if (!isObject(e)) return errors.push(`${at} isn't an object.`);
-          const exercise = text(e.name);
-          const sets = num(e.sets);
-          const reps = num(e.reps);
-          const weight = e.weight_lb == null ? null : num(e.weight_lb);
-          if (!exercise || exercise.length > 100)
-            errors.push(`${at}: "name" is required.`);
-          if (sets == null || !Number.isInteger(sets) || sets < 1 || sets > 30)
-            errors.push(`${at}: "sets" must be a whole number from 1 to 30.`);
-          if (reps == null || !Number.isInteger(reps) || reps < 0 || reps > 100)
-            errors.push(`${at}: "reps" must be a whole number from 0 to 100.`);
-          if (
-            e.weight_lb != null &&
-            (weight == null || weight < 0 || weight > 2000)
-          )
-            errors.push(`${at}: "weight_lb" must be a number from 0 to 2000.`);
-          const lift = e.lift == null ? null : text(e.lift).toLowerCase();
-          const percent = e.percent == null ? null : num(e.percent);
-          if (lift != null && !PROGRAM_LIFTS.includes(lift))
-            errors.push(`${at}: "lift" must be ${PROGRAM_LIFTS.join(", ")}.`);
-          if (e.percent != null) {
-            if (percent == null || percent < 20 || percent > 110)
-              errors.push(`${at}: "percent" must be from 20 to 110.`);
-            if (lift == null)
-              errors.push(`${at}: "percent" needs a "lift" to take it from.`);
-            if (e.weight_lb != null)
-              errors.push(`${at}: use "percent" or "weight_lb", not both.`);
-          }
-          targets.push({
-            exercise,
-            sets: sets ?? 0,
-            reps: reps ?? 0,
-            weight_lb: percent != null ? null : weight,
-            lift,
-            percent,
-            note: text(e.note).slice(0, 200),
-          });
+          const target = parseExercise(
+            e,
+            `${where}, exercise ${i + 1}`,
+            errors,
+          );
+          if (target) targets.push(target);
         });
     }
+    const slot = raw.slot == null ? null : text(raw.slot);
+    if (slot != null && (!slot || slot.length > 40))
+      errors.push(`${where}: "slot" must be 1 to 40 characters.`);
 
     let run_target: RunTarget | null = null;
     if (raw.run != null) {
@@ -274,6 +367,7 @@ export function parseProgram(
       prescription: pieces.join(". ").slice(0, 2000),
       targets,
       run_target,
+      slot,
     });
   });
 
@@ -289,25 +383,91 @@ export function parseProgram(
     );
   return {
     ok: true,
-    program: { name, description, start_date: start, workouts },
+    program: {
+      name,
+      description,
+      start_date: start,
+      training_maxes,
+      assistance,
+      workouts,
+    },
     warnings,
   };
 }
 
-// The stored prescription text with percentage weights worked out from the
-// current maxes. Stored text begins with describeLift(targets).
-export function livePrescription(
-  workout: { prescription: string; targets: unknown },
-  maxes: Record<string, number>,
+// Every target for a workout: its own, then its slot's assistance.
+export function workoutTargets(
+  workout: { targets: unknown; slot?: string | null },
+  ctx: ResolveContext,
 ) {
-  const targets = Array.isArray(workout.targets)
+  const own = Array.isArray(workout.targets)
     ? (workout.targets as LiftTarget[])
     : [];
-  if (!targets.some((t) => t.percent != null)) return workout.prescription;
-  const original = describeLift(targets);
+  const extra = (workout.slot && ctx.assistance?.[workout.slot]) || [];
+  return resolveTargets([...own, ...extra], ctx);
+}
+
+// The stored prescription text with weights worked out and assistance added.
+// Stored text begins with describeLift(targets); the rest is run and notes.
+export function livePrescription(
+  workout: { prescription: string; targets: unknown; slot?: string | null },
+  ctxOrMaxes: ResolveContext | Record<string, number>,
+) {
+  const ctx: ResolveContext =
+    "maxes" in ctxOrMaxes && typeof ctxOrMaxes.maxes === "object"
+      ? (ctxOrMaxes as ResolveContext)
+      : { maxes: ctxOrMaxes as Record<string, number> };
+  const own = Array.isArray(workout.targets)
+    ? (workout.targets as LiftTarget[])
+    : [];
+  const all = workoutTargets(workout, ctx);
+  if (!all.length) return workout.prescription;
+  if (!own.length)
+    return [describeLift(all), workout.prescription].filter(Boolean).join(". ");
+  const original = describeLift(own);
   if (!workout.prescription.startsWith(original)) return workout.prescription;
-  return (
-    describeLift(resolveTargets(targets, maxes)) +
-    workout.prescription.slice(original.length)
-  );
+  return describeLift(all) + workout.prescription.slice(original.length);
+}
+
+// Assistance is edited as text, one exercise per line:
+//   Dumbbell row 4 x 12 @ 40 lb (each arm)
+const LINE =
+  /^(.+?)\s+(\d+)\s*[x×]\s*(\d+)(?:\s*@\s*(\d+(?:\.\d+)?)\s*(?:lb|lbs)?)?\s*(?:\((.*)\))?$/i;
+export function parseAssistanceText(input: string) {
+  const errors: string[] = [];
+  const targets: LiftTarget[] = [];
+  input
+    .split("\n")
+    .map((line) => line.trim())
+    .filter(Boolean)
+    .forEach((line, i) => {
+      const match = LINE.exec(line);
+      if (!match) {
+        errors.push(`Line ${i + 1} should look like "Dumbbell row 4 x 12".`);
+        return;
+      }
+      const [, name, sets, reps, weight, note] = match;
+      const target = parseExercise(
+        {
+          name,
+          sets: Number(sets),
+          reps: Number(reps),
+          weight_lb: weight == null ? undefined : Number(weight),
+          note: note ?? "",
+        },
+        `Line ${i + 1}`,
+        errors,
+      );
+      if (target) targets.push(target);
+    });
+  if (targets.length > 20) errors.push("Keep it to 20 exercises or fewer.");
+  return { targets, errors };
+}
+export function formatAssistanceText(targets: LiftTarget[]) {
+  return targets
+    .map(
+      (t) =>
+        `${t.exercise} ${t.sets} x ${t.reps}${t.weight_lb != null ? ` @ ${t.weight_lb} lb` : ""}${t.note ? ` (${t.note})` : ""}`,
+    )
+    .join("\n");
 }

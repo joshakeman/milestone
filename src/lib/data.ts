@@ -9,6 +9,7 @@ import {
   ZONE,
   todayInZone,
 } from "@/lib/domain";
+import type { LiftTarget } from "@/lib/program";
 
 export async function requireCampaign() {
   await connection();
@@ -103,4 +104,21 @@ export async function getMaxes(
 }
 export function maxesByLift(maxes: Awaited<ReturnType<typeof getMaxes>>) {
   return Object.fromEntries(maxes.map((m) => [m.key, m.value]));
+}
+
+// Resolution context for a planned workout fetched with its program embedded
+// (select "*, programs(training_maxes,assistance)").
+export function workoutContext(
+  workout: { programs?: unknown },
+  maxes: Record<string, number>,
+) {
+  const program = (workout.programs ?? {}) as {
+    training_maxes?: Record<string, number>;
+    assistance?: Record<string, LiftTarget[]>;
+  };
+  return {
+    maxes,
+    trainingMaxes: program.training_maxes ?? {},
+    assistance: program.assistance ?? {},
+  };
 }

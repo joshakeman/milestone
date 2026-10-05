@@ -45,14 +45,16 @@ A full example is served at `/program-example.json`.
 
 ## Fields
 
-| Field         | Required | Rules                                                                                        |
-| ------------- | -------- | -------------------------------------------------------------------------------------------- |
-| `format`      | yes      | Always `"campaign-hq-program"`.                                                              |
-| `version`     | yes      | Always `1`.                                                                                  |
-| `name`        | yes      | Up to 200 characters.                                                                        |
-| `description` | no       | Up to 5,000 characters.                                                                      |
-| `start_date`  | no       | `YYYY-MM-DD`. Week 1 begins on the Monday of this date's week. Defaults to the current week. |
-| `workouts`    | yes      | 1 to 1,500 workouts, in any order.                                                           |
+| Field            | Required | Rules                                                                                                                                                                                                                              |
+| ---------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `format`         | yes      | Always `"campaign-hq-program"`.                                                                                                                                                                                                    |
+| `version`        | yes      | Always `1`.                                                                                                                                                                                                                        |
+| `name`           | yes      | Up to 200 characters.                                                                                                                                                                                                              |
+| `description`    | no       | Up to 5,000 characters.                                                                                                                                                                                                            |
+| `start_date`     | no       | `YYYY-MM-DD`. Week 1 begins on the Monday of this date's week. Defaults to the current week.                                                                                                                                       |
+| `workouts`       | yes      | 1 to 1,500 workouts, in any order.                                                                                                                                                                                                 |
+| `training_maxes` | no       | `{ "squat": 165, "bench": 120, "deadlift": 205, "ohp": 75 }` in pounds. Starting training maxes for targets with `"of": "training_max"`. Editable later on the Programs page. A missing lift falls back to 90% of its current max. |
+| `assistance`     | no       | `{ "<slot>": [exercises] }`. Assistance lists appended to every workout with that `slot`. Editable later on the Programs page as text, so the user can swap movements without re-importing.                                        |
 
 Each workout:
 
@@ -64,10 +66,14 @@ Each workout:
 | `title`                        | yes               | Up to 100 characters.                                                                                                                                                                                                                                                                                                                                           |
 | `exercises`                    | no                | Lifting targets, each `{ name, sets, reps, weight_lb?, note? }`. `sets` 1–30 and `reps` 0–100 are whole numbers. `weight_lb` is pounds, `0` means bodyweight, omit it if unspecified. `note` (up to 200 characters) holds RPE, tempo, rest or "AMRAP". Use separate entries for different weights or rep schemes, e.g. a top set and back-off sets.             |
 | `exercises[].lift` + `percent` | no                | Instead of `weight_lb`, give `lift` (`bench`, `ohp`, `squat`, `deadlift`) and `percent` (20–110) of that lift's current max. The weight is worked out when the workout is shown, rounded to 5 lb, from the latest benchmark on the Strength page (or the plan estimate). Recording a new max updates every future workout. Prefer this for the four main lifts. |
+| `exercises[].of` + `add_lb`    | no                | With `percent`: `"of": "training_max"` takes the percentage of the program's training max instead of the current max, and `add_lb` adds that cycle's increase first (5/3/1 adds 5 or 10 lb per cycle).                                                                                                                                                          |
+| `slot`                         | no                | Names the `assistance` list to append to this workout, e.g. `"press"`.                                                                                                                                                                                                                                                                                          |
 | `run`                          | for `kind: "run"` | `{ type, distance_miles?, minutes?, pace? }`. `type` is `easy`, `long`, `tempo`, `interval`, `race` or `other`. Give `distance_miles` or `minutes` (or both). `pace` is per mile, `"m:ss"`. Describe intervals in `notes`.                                                                                                                                      |
 | `notes`                        | no                | Up to 1,500 characters. Shown with the workout.                                                                                                                                                                                                                                                                                                                 |
 
 Several workouts may share a day; they keep file order.
+
+The current campaign programs are generated by `scripts/build-programs.ts` (5/3/1 Boring But Big lifting and a 5K-focused running plan); edit and rerun it to produce revised files.
 
 ## Campaign context for program design
 

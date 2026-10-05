@@ -752,3 +752,11 @@ fieldset.field {
 .program-preview h3 {
   margin: 4px 0;
 }
+
+.program-settings {
+  margin-top: 12px;
+}
+.program-settings summary {
+  cursor: pointer;
+  font-weight: 700;
+}

@@ -1,6 +1,12 @@
 import Link from "next/link";
-import { requireCampaign, getMaxes, getOrders, maxesByLift } from "@/lib/data";
-import { resolveTargets, type LiftTarget } from "@/lib/program";
+import {
+  requireCampaign,
+  getMaxes,
+  getOrders,
+  maxesByLift,
+  workoutContext,
+} from "@/lib/data";
+import { workoutTargets } from "@/lib/program";
 import {
   daysBetween,
   evaluateOrders,
@@ -50,7 +56,7 @@ export default async function Home() {
       getOrders(campaign.id, db),
       db
         .from("planned_workouts")
-        .select("*")
+        .select("*, programs(training_maxes,assistance)")
         .eq("campaign_id", campaign.id)
         .eq("local_date", today)
         .order("position"),
@@ -218,11 +224,12 @@ export default async function Home() {
                           Today&apos;s workout · week {w.week}
                         </span>
                         <strong>{w.title}</strong>
-                        {Array.isArray(w.targets) && w.targets.length ? (
+                        {workoutTargets(w, workoutContext(w, currentMaxes))
+                          .length ? (
                           <ul className="target-list">
-                            {resolveTargets(
-                              w.targets as LiftTarget[],
-                              currentMaxes,
+                            {workoutTargets(
+                              w,
+                              workoutContext(w, currentMaxes),
                             ).map((t, i) => (
                               <li key={i}>
                                 {t.exercise} · {t.sets} × {t.reps}

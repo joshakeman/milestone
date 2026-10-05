@@ -5,7 +5,7 @@ import { parseProgram } from "../src/lib/program.ts";
 
 const START = "2026-01-05"; // Monday, campaign day one
 const WEEKS = 39; // through Sunday October 4, 2026
-const TEST_WEEKS = [13, 26, 39];
+const TEST_WEEKS = [13, 26, 39]; // running 5K time trials
 
 type Exercise = {
   name: string;
@@ -14,9 +14,12 @@ type Exercise = {
   lift?: string;
   percent?: number;
   weight_lb?: number;
+  of?: string;
+  add_lb?: number;
   note?: string;
 };
 type Workout = {
+  slot?: string;
   week: number;
   day: string;
   kind: "lift" | "run" | "recovery";
@@ -31,209 +34,162 @@ type Workout = {
   notes?: string;
 };
 
-// ---------- Lifting: 3 x 13-week blocks (three 4-week waves + test week) ----------
+// ---------- Lifting: 5/3/1 Boring But Big, rolling over Tue/Thu/Sat ----------
+// Each 5/3/1 "week" is four sessions (press, deadlift, bench, squat) rolled
+// across three lifting days. Two 3-wave cycles, then a 7th-week deload and
+// training-max test; the training max rises after every cycle.
 
-function wave(week: number) {
-  const inBlock = (week - 1) % 13; // 0..12
-  return {
-    cycle: Math.floor(inBlock / 4),
-    step: inBlock % 4,
-    block: Math.floor((week - 1) / 13),
-  };
-}
-
-const MAIN = [
-  { sets: 4, reps: 6, percent: 70 },
-  { sets: 4, reps: 5, percent: 75 },
-  { sets: 4, reps: 3, percent: 82.5 },
-  { sets: 3, reps: 5, percent: 60 }, // deload
+const LIFT_DAYS = ["tue", "thu", "sat"];
+const ORDER = [
+  { lift: "ohp", name: "Overhead press", slot: "press", inc: 5 },
+  { lift: "deadlift", name: "Deadlift", slot: "deadlift", inc: 10 },
+  { lift: "bench", name: "Bench press", slot: "bench", inc: 5 },
+  { lift: "squat", name: "Squat", slot: "squat", inc: 10 },
 ];
+const WAVES = [
+  {
+    label: "5s",
+    sets: [
+      [65, 5],
+      [75, 5],
+      [85, 5],
+    ],
+  },
+  {
+    label: "3s",
+    sets: [
+      [70, 3],
+      [80, 3],
+      [90, 3],
+    ],
+  },
+  {
+    label: "5/3/1",
+    sets: [
+      [75, 5],
+      [85, 3],
+      [95, 1],
+    ],
+  },
+];
+const SESSIONS_PER_BLOCK = 28; // 7 waves × 4 lifts
+const BLOCKS = 4;
 
-function main(
-  name: string,
-  lift: string,
-  week: number,
-  sets?: number,
-): Exercise {
-  const { cycle, step } = wave(week);
-  const base = MAIN[step];
-  return {
-    name,
-    lift,
-    sets: sets ?? base.sets,
-    reps: base.reps,
-    percent: step === 3 ? base.percent : base.percent + 2.5 * cycle,
-    note:
-      step === 3
-        ? "deload, crisp and easy"
-        : step === 2
-          ? "last set 1–2 reps in reserve"
-          : "",
-  };
-}
+const TRAINING_MAXES = { squat: 165, bench: 120, deadlift: 205, ohp: 75 };
+const ASSISTANCE: Record<string, Exercise[]> = {
+  press: [
+    { name: "Dumbbell row", sets: 4, reps: 12, note: "each arm" },
+    { name: "Dumbbell lateral raise", sets: 3, reps: 15 },
+    { name: "Dumbbell curl", sets: 3, reps: 12 },
+  ],
+  deadlift: [
+    { name: "Inverted row", sets: 4, reps: 10, note: "bar in the rack" },
+    { name: "Bulgarian split squat", sets: 3, reps: 10, note: "each leg" },
+    { name: "Plank", sets: 3, reps: 1, note: "45 seconds" },
+  ],
+  bench: [
+    { name: "Inverted row", sets: 4, reps: 10, note: "bar in the rack" },
+    { name: "Dumbbell incline press", sets: 3, reps: 12 },
+    { name: "Dumbbell triceps extension", sets: 3, reps: 12 },
+  ],
+  squat: [
+    { name: "Dumbbell row", sets: 4, reps: 12, note: "each arm" },
+    { name: "Dumbbell rear delt fly", sets: 3, reps: 15 },
+    { name: "Dead bug", sets: 3, reps: 10, note: "each side" },
+  ],
+};
 
-function volume(
-  name: string,
-  lift: string,
-  week: number,
-  sets: number,
-  percent: number,
-): Exercise {
-  const { cycle, step } = wave(week);
-  return step === 3
-    ? { name, lift, sets: 2, reps: 8, percent: percent - 10, note: "deload" }
-    : { name, lift, sets, reps: 8, percent: percent + 2.5 * cycle };
-}
+const bbbPercent = (cycle: number) => (cycle < 2 ? 50 : cycle < 4 ? 55 : 60);
 
-function liftingWeek(week: number): Workout[] {
-  if (TEST_WEEKS.includes(week)) {
-    const note =
-      "Warm up, then work up in small jumps to a heavy single you could repeat once more. Record it on the Strength page as a tested max so the next block uses it.";
-    const final = week === 39;
-    return [
-      {
+function liftingSession(k: number): Workout {
+  const week = Math.floor(k / 3) + 1;
+  const day = LIFT_DAYS[k % 3];
+  const main = ORDER[k % 4];
+  const tm = (
+    add: number,
+    percent: number,
+    sets: number,
+    reps: number,
+    note = "",
+  ): Exercise =>
+    ({
+      name: main.name,
+      lift: main.lift,
+      of: "training_max",
+      add_lb: add,
+      percent,
+      sets,
+      reps,
+      note,
+    }) as Exercise;
+
+  const block = Math.floor(k / SESSIONS_PER_BLOCK);
+  if (block >= BLOCKS) {
+    // Final sessions: test real maxes, then rest before the October 4 5K.
+    if (k - BLOCKS * SESSIONS_PER_BLOCK >= 4)
+      return {
         week,
-        day: "mon",
-        kind: "lift",
-        title: final
-          ? "Final test: squat and bench"
-          : "Test day: squat and bench",
-        exercises: [
-          {
-            name: "Squat",
-            lift: "squat",
-            sets: 1,
-            reps: 3,
-            percent: 85,
-            note: "then work up to a heavy single",
-          },
-          {
-            name: "Bench press",
-            lift: "bench",
-            sets: 1,
-            reps: 3,
-            percent: 85,
-            note: "then work up to a heavy single",
-          },
-        ],
-        notes: note,
-      },
-      {
-        week,
-        day: "wed",
-        kind: "lift",
-        title: final
-          ? "Final test: deadlift and press"
-          : "Test day: deadlift and press",
-        exercises: [
-          {
-            name: "Deadlift",
-            lift: "deadlift",
-            sets: 1,
-            reps: 3,
-            percent: 85,
-            note: "then work up to a heavy single",
-          },
-          {
-            name: "Overhead press",
-            lift: "ohp",
-            sets: 1,
-            reps: 3,
-            percent: 85,
-            note: "then work up to a heavy single",
-          },
-        ],
-        notes: note,
-      },
-      final
-        ? {
-            week,
-            day: "fri",
-            kind: "recovery",
-            title: "Mobility and a walk",
-            notes:
-              "Campaign lifting is done. Easy movement only before the final 5K.",
-          }
-        : {
-            week,
-            day: "fri",
-            kind: "lift",
-            title: "Light full body",
-            exercises: [
-              { name: "Squat", lift: "squat", sets: 2, reps: 5, percent: 60 },
-              {
-                name: "Bench press",
-                lift: "bench",
-                sets: 2,
-                reps: 5,
-                percent: 60,
-              },
-              { name: "Chin-up", sets: 2, reps: 6, weight_lb: 0 },
-            ],
-            notes:
-              "Easy session. Next week starts a new block from your new maxes.",
-          },
-    ];
+        day,
+        kind: "recovery",
+        title: "Rest before the final 5K",
+        notes:
+          "Campaign lifting is done. Walk, stretch, and rest for tomorrow.",
+      };
+    const add = BLOCKS * 2 * main.inc;
+    return {
+      week,
+      day,
+      kind: "lift",
+      title: `Final test: ${main.name.toLowerCase()}`,
+      exercises: [tm(add, 70, 1, 3), tm(add, 80, 1, 2), tm(add, 90, 1, 1)],
+      notes:
+        "Then work up in small jumps to a heavy single with good form. Record it on the Strength page as a tested max.",
+    };
   }
-  const { step } = wave(week);
-  const deload = step === 3;
-  return [
-    {
+  const wave = Math.floor((k % SESSIONS_PER_BLOCK) / 4); // 0..6
+  if (wave === 6) {
+    const add = (block * 2 + 2) * main.inc;
+    return {
       week,
-      day: "mon",
+      day,
       kind: "lift",
-      title: deload ? "Squat and bench (deload)" : "Squat and bench",
+      title: `${main.name}: deload and training max test`,
       exercises: [
-        main("Squat", "squat", week),
-        main("Bench press", "bench", week),
-        {
-          name: "One-arm dumbbell row",
-          sets: deload ? 2 : 3,
-          reps: 10,
-          note: "each arm",
-        },
-        { name: "Plank", sets: 3, reps: 1, note: "30–45 seconds" },
+        tm(add, 70, 1, 5),
+        tm(add, 80, 1, 5),
+        tm(add, 90, 1, 1),
+        tm(add, 100, 1, 3, "training max test: 3–5 solid reps"),
       ],
-    },
-    {
-      week,
-      day: "wed",
-      kind: "lift",
-      title: deload ? "Deadlift and press (deload)" : "Deadlift and press",
-      exercises: [
-        main("Deadlift", "deadlift", week, deload ? 2 : 3),
-        main("Overhead press", "ohp", week),
-        {
-          name: "Chin-up",
-          sets: 3,
-          reps: 6,
-          weight_lb: 0,
-          note: "add reps before weight",
-        },
-        {
-          name: "Bulgarian split squat",
-          sets: deload ? 2 : 3,
-          reps: 8,
-          note: "each leg, dumbbells",
-        },
-      ],
-    },
-    {
-      week,
-      day: "fri",
-      kind: "lift",
-      title: deload ? "Volume day (deload)" : "Volume day",
-      exercises: [
-        volume("Squat", "squat", week, 3, 62.5),
-        volume("Bench press", "bench", week, 4, 65),
-        volume("Overhead press", "ohp", week, 3, 65),
-        volume("Romanian deadlift", "deadlift", week, 3, 50),
-      ],
-    },
-  ];
+      notes:
+        "No BBB this session. If the training-max set isn't 3 clean reps, lower that training max about 10% on the Programs page.",
+    };
+  }
+  const cycle = block * 2 + (wave < 3 ? 0 : 1);
+  const add = cycle * main.inc;
+  const { label, sets } = WAVES[wave % 3];
+  const bbb = bbbPercent(cycle);
+  return {
+    week,
+    day,
+    kind: "lift",
+    slot: main.slot,
+    title: `${main.name} ${label}`,
+    exercises: [
+      ...sets.map(([percent, reps], i) =>
+        tm(
+          add,
+          percent,
+          1,
+          reps,
+          i === 2 ? "AMRAP: as many good reps as possible" : "",
+        ),
+      ),
+      tm(add, bbb, 5, 10, "Boring But Big"),
+    ],
+  } as Workout;
 }
 
-// ---------- Running: 3 required runs + optional Sunday, 5K focus ----------
+// ---------- Running: Mon easy, Wed quality, Sun long, optional Fri ----------
 
 const round = (n: number) => Math.round(n * 2) / 2;
 
@@ -246,34 +202,35 @@ function runningWeek(week: number): Workout[] {
   const factor = deload ? 0.75 : 1;
   const easy = round(Math.min(4.5, 2.5 + (week - 1) * 0.06) * factor);
   const long = round(Math.min(8, 3.5 + (week - 1) * 0.15) * factor);
-  const sunday = round(Math.min(3.5, 2 + (week - 1) * 0.05));
+  const optional = round(Math.min(3.5, 2 + (week - 1) * 0.05));
   const pace = easyPace(week);
   const workouts: Workout[] = [];
 
-  // Tuesday: the week's quality run.
+  // Wednesday: the week's quality run (the baseline 5K in week 1).
   if (week === 1) {
     workouts.push({
       week,
-      day: "tue",
+      day: "wed",
       kind: "run",
-      title: "Easy run",
-      run: { type: "easy", distance_miles: easy, pace },
-      notes: "Conversational pace. Walk breaks are fine.",
+      title: "Baseline 5K",
+      run: { type: "race", distance_miles: 3.1 },
+      notes:
+        "Steady, honest effort to see where you start. Log it on Running as a measured 5K.",
     });
   } else if (TEST_WEEKS.includes(week)) {
     workouts.push({
       week,
-      day: "tue",
+      day: "wed",
       kind: "run",
       title: "Easy run with strides",
       run: { type: "easy", distance_miles: easy, pace },
       notes:
-        "Finish with 4 × 20-second relaxed strides. Saturday is a 5K time trial.",
+        "Finish with 4 × 20-second relaxed strides. Sunday is a 5K time trial.",
     });
   } else if (week <= 12) {
     workouts.push({
       week,
-      day: "tue",
+      day: "wed",
       kind: "run",
       title: "Easy run with strides",
       run: { type: "easy", distance_miles: easy, pace },
@@ -284,7 +241,7 @@ function runningWeek(week: number): Workout[] {
     const tempo = week <= 19 ? "9:10" : "8:50";
     workouts.push({
       week,
-      day: "tue",
+      day: "wed",
       kind: "run",
       title: "Tempo intervals",
       run: { type: "tempo", distance_miles: round(easy + 1), pace: tempo },
@@ -303,7 +260,7 @@ function runningWeek(week: number): Workout[] {
       : plans[(week - 27) % plans.length];
     workouts.push({
       week,
-      day: "tue",
+      day: "wed",
       kind: "run",
       title: "5K-pace intervals",
       run: {
@@ -315,34 +272,25 @@ function runningWeek(week: number): Workout[] {
     });
   }
 
-  // Thursday: easy, or the baseline 5K in week 1.
-  workouts.push(
-    week === 1
-      ? {
-          week,
-          day: "thu",
-          kind: "run",
-          title: "Baseline 5K",
-          run: { type: "race", distance_miles: 3.1 },
-          notes:
-            "Steady, honest effort to see where you start. Log it on Running as a measured 5K.",
-        }
-      : {
-          week,
-          day: "thu",
-          kind: "run",
-          title: "Easy run",
-          run: { type: "easy", distance_miles: easy, pace },
-          notes: "Conversational pace.",
-        },
-  );
+  // Monday: easy.
+  workouts.push({
+    week,
+    day: "mon",
+    kind: "run",
+    title: "Easy run",
+    run: { type: "easy", distance_miles: easy, pace },
+    notes:
+      week === 1
+        ? "Conversational pace. Walk breaks are fine."
+        : "Conversational pace.",
+  });
 
-  // Saturday: long run, or a 5K time trial in test weeks.
+  // Sunday: long run, or a 5K time trial in test weeks (October 4 is the goal race).
   if (TEST_WEEKS.includes(week)) {
     const final = week === 39;
     workouts.push({
       week,
-      day: "sat",
+      day: "sun",
       kind: "run",
       title: final ? "Final 5K: sub-25 attempt" : "5K time trial",
       run: {
@@ -357,7 +305,7 @@ function runningWeek(week: number): Workout[] {
   } else {
     workouts.push({
       week,
-      day: "sat",
+      day: "sun",
       kind: "run",
       title: deload ? "Long run (lighter week)" : "Long run",
       run: { type: "long", distance_miles: long, pace },
@@ -365,14 +313,14 @@ function runningWeek(week: number): Workout[] {
     });
   }
 
-  // Sunday: optional easy miles toward the 500.
+  // Friday: optional easy miles toward the 500.
   if (week !== 39)
     workouts.push({
       week,
-      day: "sun",
+      day: "fri",
       kind: "run",
       title: "Optional easy run",
-      run: { type: "easy", distance_miles: sunday, pace },
+      run: { type: "easy", distance_miles: optional, pace },
       notes:
         "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
     });
@@ -393,14 +341,18 @@ function build(name: string, description: string, workouts: Workout[]) {
 }
 
 const weeks = Array.from({ length: WEEKS }, (_, i) => i + 1);
-const lifting = build(
-  "Campaign strength: 39 weeks",
-  "Three full-body days a week (Mon, Wed, Fri) in three 13-week blocks. Each block is three 4-week waves (6s, 5s, 3s, deload) that climb 2.5% per wave, then a test week. Weights are percentages of your current maxes; record new maxes in test weeks (13, 26, 39) and the next block follows them. Home gym: rack, barbell, dumbbells, chin-up bar.",
-  weeks.flatMap(liftingWeek),
-);
+const lifting = {
+  ...build(
+    "5/3/1 Boring But Big",
+    "Wendler's 5/3/1 with Boring But Big 5×10, rolling press, deadlift, bench, squat across Tue/Thu/Sat. Two 3-week cycles (5s, 3s, 5/3/1, with an AMRAP last set), then a 7th-week deload and training-max test. Training maxes rise 5 lb (press, bench) or 10 lb (squat, deadlift) each cycle. BBB climbs from 50% to 60% of training max. Assistance is volume work you can edit on the Programs page. Final max tests in the last week.",
+    Array.from({ length: WEEKS * 3 }, (_, k) => liftingSession(k)),
+  ),
+  training_maxes: TRAINING_MAXES,
+  assistance: ASSISTANCE,
+};
 const running = build(
   "Campaign running: sub-25 5K and 500 miles",
-  "Tue quality, Thu easy, Sat long, optional Sun easy. Weeks 1–12 build an aerobic base with strides; 13–26 add tempo work; 27–39 sharpen with 5K-pace intervals. Every fourth week is lighter. 5K time trials in weeks 1, 13, 26 and the goal attempt on Saturday October 3, 2026.",
+  "Mon easy, Wed quality, Sun long, optional Fri easy. Weeks 1–12 build an aerobic base with strides; 13–26 add tempo work; 27–39 sharpen with 5K-pace intervals. Every fourth week is lighter. Baseline 5K on Wednesday of week 1, time trials in weeks 13 and 26, and the goal attempt on Sunday October 4, 2026.",
   weeks.flatMap(runningWeek),
 );
 
@@ -423,12 +375,12 @@ for (const [file, program] of [
 }
 const miles = (optional: boolean) =>
   running.workouts
-    .filter((w) => optional || w.day !== "sun")
+    .filter((w) => optional || w.day !== "fri")
     .reduce((sum, w) => sum + (w.run?.distance_miles ?? 0), 0);
 console.log(
-  `Running: ${miles(false).toFixed(1)} mi required, ${miles(true).toFixed(1)} mi with optional Sundays`,
+  `Running: ${miles(false).toFixed(1)} mi required, ${miles(true).toFixed(1)} mi with optional Fridays`,
 );
-for (const w of [1, 4, 12, 20, 30, 38])
+for (const w of [1, 4, 12, 20, 30, 39])
   console.log(
     `  week ${w}:`,
     running.workouts

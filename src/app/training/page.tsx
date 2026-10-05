@@ -1,25 +1,32 @@
 import Link from "next/link";
-import { requireCampaign, getMaxes, maxesByLift } from "@/lib/data";
+import {
+  requireCampaign,
+  getMaxes,
+  maxesByLift,
+  workoutContext,
+} from "@/lib/data";
 import { shiftDate, shortDate } from "@/lib/domain";
 import { SessionForm } from "@/components/record-forms";
 import { WeeklyPlanForm } from "@/components/weekly-plan-form";
 import { retireWeeklyPlan } from "@/app/actions";
 import { DeleteEntry } from "@/components/delete-entry";
-import {
-  livePrescription,
-  resolveTargets,
-  type LiftTarget,
-} from "@/lib/program";
+import { livePrescription, workoutTargets } from "@/lib/program";
 
-function targetsToExercises(targets: unknown, maxes: Record<string, number>) {
-  return Array.isArray(targets)
-    ? resolveTargets(targets as LiftTarget[], maxes).map((t) => ({
-        exercise: t.exercise,
-        sets: t.sets,
-        reps: t.reps,
-        weight_lb: t.weight_lb ?? 0,
-      }))
-    : [];
+type PlannedRow = {
+  targets: unknown;
+  slot?: string | null;
+  programs?: unknown;
+};
+function targetsToExercises(
+  workout: PlannedRow,
+  maxes: Record<string, number>,
+) {
+  return workoutTargets(workout, workoutContext(workout, maxes)).map((t) => ({
+    exercise: t.exercise,
+    sets: t.sets,
+    reps: t.reps,
+    weight_lb: t.weight_lb ?? 0,
+  }));
 }
 
 export default async function TrainingPage({
@@ -63,7 +70,7 @@ export default async function TrainingPage({
       .order("weekday"),
     db
       .from("planned_workouts")
-      .select("*")
+      .select("*, programs(training_maxes,assistance)")
       .eq("campaign_id", campaign.id)
       .gte("local_date", date)
       .lte("local_date", shiftDate(date, 6))
@@ -83,7 +90,7 @@ export default async function TrainingPage({
   if (params.workout && !pickedWorkout) {
     const lookup = await db
       .from("planned_workouts")
-      .select("*")
+      .select("*, programs(training_maxes,assistance)")
       .eq("campaign_id", campaign.id)
       .eq("id", params.workout)
       .maybeSingle();
@@ -209,7 +216,8 @@ export default async function TrainingPage({
                     {matching?.outcome ?? `week ${w.week}`}
                   </span>
                   <p>
-                    {w.kind.toUpperCase()} · {livePrescription(w, maxes)}
+                    {w.kind.toUpperCase()} ·{" "}
+                    {livePrescription(w, workoutContext(w, maxes))}
                   </p>
                   <Link
                     className="mini-link"
@@ -335,14 +343,17 @@ export default async function TrainingPage({
             workout={
               pickedWorkout && {
                 ...pickedWorkout,
-                prescription: livePrescription(pickedWorkout, maxes),
+                prescription: livePrescription(
+                  pickedWorkout,
+                  workoutContext(pickedWorkout, maxes),
+                ),
               }
             }
             exercises={
               Array.isArray(edited.data?.performed_exercises)
                 ? edited.data.performed_exercises
                 : pickedWorkout
-                  ? targetsToExercises(pickedWorkout.targets, maxes)
+                  ? targetsToExercises(pickedWorkout, maxes)
                   : []
             }
           />

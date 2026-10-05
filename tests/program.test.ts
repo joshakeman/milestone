@@ -2,6 +2,9 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   describeLift,
+  formatAssistanceText,
+  livePrescription,
+  parseAssistanceText,
   mondayOf,
   parseProgram,
   resolveTargets,
@@ -186,4 +189,75 @@ test("a percentage needs a lift and can't be mixed with a weight", () => {
   assert.match(all, /exercise 1: "percent" needs a "lift"/);
   assert.match(all, /exercise 2: "lift" must be/);
   assert.match(all, /exercise 3: use "percent" or "weight_lb"/);
+});
+
+test("training max targets add the cycle increase, and slots pull in assistance", () => {
+  const result = parseProgram(
+    {
+      ...base,
+      training_maxes: { squat: 225 },
+      assistance: {
+        squat: [{ name: "Leg press", sets: 4, reps: 12 }],
+      },
+      workouts: [
+        {
+          week: 1,
+          day: "sat",
+          kind: "lift",
+          title: "Squat",
+          slot: "squat",
+          exercises: [
+            {
+              name: "Squat",
+              sets: 1,
+              reps: 5,
+              lift: "squat",
+              percent: 85,
+              of: "training_max",
+              add_lb: 10,
+              note: "AMRAP",
+            },
+          ],
+        },
+      ],
+    },
+    options,
+  );
+  assert.equal(result.ok, true);
+  if (!result.ok) return;
+  const { program } = result;
+  assert.deepEqual(program.training_maxes, { squat: 225 });
+  const [workout] = program.workouts;
+  assert.equal(workout.slot, "squat");
+  assert.equal(
+    workout.prescription,
+    "Squat 1 × 5 @ 85% of squat training max + 10 lb (AMRAP)",
+  );
+  const ctx = {
+    maxes: { squat: 250 },
+    trainingMaxes: program.training_maxes,
+    assistance: program.assistance,
+  };
+  // (225 + 10) × 85% = 199.75 → 200
+  assert.equal(
+    livePrescription(workout, ctx),
+    "Squat 1 × 5 @ 200 lb (85%) (AMRAP); Leg press 4 × 12",
+  );
+  // Without a program training max, 90% of the recorded max is used.
+  assert.equal(
+    resolveTargets(workout.targets, { maxes: { squat: 250 } })[0].weight_lb,
+    200,
+  );
+});
+
+test("assistance text round-trips and reports bad lines", () => {
+  const { targets, errors } = parseAssistanceText(
+    "Dumbbell row 4 x 12 @ 40 lb (each arm)\n\nLateral raise 3×15\nnonsense",
+  );
+  assert.deepEqual(errors, ['Line 3 should look like "Dumbbell row 4 x 12".']);
+  assert.equal(targets.length, 2);
+  assert.equal(
+    formatAssistanceText(targets),
+    "Dumbbell row 4 x 12 @ 40 lb (each arm)\nLateral raise 3 x 15",
+  );
 });

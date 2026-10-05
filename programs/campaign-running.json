@@ -2,12 +2,23 @@
   "format": "campaign-hq-program",
   "version": 1,
   "name": "Campaign running: sub-25 5K and 500 miles",
-  "description": "Tue quality, Thu easy, Sat long, optional Sun easy. Weeks 1–12 build an aerobic base with strides; 13–26 add tempo work; 27–39 sharpen with 5K-pace intervals. Every fourth week is lighter. 5K time trials in weeks 1, 13, 26 and the goal attempt on Saturday October 3, 2026.",
+  "description": "Mon easy, Wed quality, Sun long, optional Fri easy. Weeks 1–12 build an aerobic base with strides; 13–26 add tempo work; 27–39 sharpen with 5K-pace intervals. Every fourth week is lighter. Baseline 5K on Wednesday of week 1, time trials in weeks 13 and 26, and the goal attempt on Sunday October 4, 2026.",
   "start_date": "2026-01-05",
   "workouts": [
     {
       "week": 1,
-      "day": "tue",
+      "day": "wed",
+      "kind": "run",
+      "title": "Baseline 5K",
+      "run": {
+        "type": "race",
+        "distance_miles": 3.1
+      },
+      "notes": "Steady, honest effort to see where you start. Log it on Running as a measured 5K."
+    },
+    {
+      "week": 1,
+      "day": "mon",
       "kind": "run",
       "title": "Easy run",
       "run": {
@@ -19,18 +30,7 @@
     },
     {
       "week": 1,
-      "day": "thu",
-      "kind": "run",
-      "title": "Baseline 5K",
-      "run": {
-        "type": "race",
-        "distance_miles": 3.1
-      },
-      "notes": "Steady, honest effort to see where you start. Log it on Running as a measured 5K."
-    },
-    {
-      "week": 1,
-      "day": "sat",
+      "day": "sun",
       "kind": "run",
       "title": "Long run",
       "run": {
@@ -42,7 +42,7 @@
     },
     {
       "week": 1,
-      "day": "sun",
+      "day": "fri",
       "kind": "run",
       "title": "Optional easy run",
       "run": {
@@ -54,7 +54,7 @@
     },
     {
       "week": 2,
-      "day": "tue",
+      "day": "wed",
       "kind": "run",
       "title": "Easy run with strides",
       "run": {
@@ -66,7 +66,7 @@
     },
     {
       "week": 2,
-      "day": "thu",
+      "day": "mon",
       "kind": "run",
       "title": "Easy run",
       "run": {
@@ -78,7 +78,7 @@
     },
     {
       "week": 2,
-      "day": "sat",
+      "day": "sun",
       "kind": "run",
       "title": "Long run",
       "run": {
@@ -90,7 +90,7 @@
     },
     {
       "week": 2,
-      "day": "sun",
+      "day": "fri",
       "kind": "run",
       "title": "Optional easy run",
       "run": {
@@ -102,7 +102,7 @@
     },
     {
       "week": 3,
-      "day": "tue",
+      "day": "wed",
       "kind": "run",
       "title": "Easy run with strides",
       "run": {
@@ -114,7 +114,7 @@
     },
     {
       "week": 3,
-      "day": "thu",
+      "day": "mon",
       "kind": "run",
       "title": "Easy run",
       "run": {
@@ -126,7 +126,7 @@
     },
     {
       "week": 3,
-      "day": "sat",
+      "day": "sun",
       "kind": "run",
       "title": "Long run",
       "run": {
@@ -138,7 +138,7 @@
     },
     {
       "week": 3,
-      "day": "sun",
+      "day": "fri",
       "kind": "run",
       "title": "Optional easy run",
       "run": {
@@ -150,7 +150,7 @@
     },
     {
       "week": 4,
-      "day": "tue",
+      "day": "wed",
       "kind": "run",
       "title": "Easy run with strides",
       "run": {
@@ -162,7 +162,7 @@
     },
     {
       "week": 4,
-      "day": "thu",
+      "day": "mon",
       "kind": "run",
       "title": "Easy run",
       "run": {
@@ -174,7 +174,7 @@
     },
     {
       "week": 4,
-      "day": "sat",
+      "day": "sun",
       "kind": "run",
       "title": "Long run (lighter week)",
       "run": {
@@ -186,7 +186,7 @@
     },
     {
       "week": 4,
-      "day": "sun",
+      "day": "fri",
       "kind": "run",
       "title": "Optional easy run",
       "run": {
@@ -198,7 +198,7 @@
     },
     {
       "week": 5,
-      "day": "tue",
+      "day": "wed",
       "kind": "run",
       "title": "Easy run with strides",
       "run": {
@@ -210,7 +210,7 @@
     },
     {
       "week": 5,
-      "day": "thu",
+      "day": "mon",
       "kind": "run",
       "title": "Easy run",
       "run": {
@@ -222,7 +222,7 @@
     },
     {
       "week": 5,
-      "day": "sat",
+      "day": "sun",
       "kind": "run",
       "title": "Long run",
       "run": {
@@ -234,7 +234,7 @@
     },
     {
       "week": 5,
-      "day": "sun",
+      "day": "fri",
       "kind": "run",
       "title": "Optional easy run",
       "run": {
@@ -246,7 +246,7 @@
     },
     {
       "week": 6,
-      "day": "tue",
+      "day": "wed",
       "kind": "run",
       "title": "Easy run with strides",
       "run": {
@@ -258,7 +258,7 @@
     },
     {
       "week": 6,
-      "day": "thu",
+      "day": "mon",
       "kind": "run",
       "title": "Easy run",
       "run": {
@@ -270,7 +270,7 @@
     },
     {
       "week": 6,
-      "day": "sat",
+      "day": "sun",
       "kind": "run",
       "title": "Long run",
       "run": {
@@ -282,7 +282,7 @@
     },
     {
       "week": 6,
-      "day": "sun",
+      "day": "fri",
       "kind": "run",
       "title": "Optional easy run",
       "run": {
@@ -294,7 +294,7 @@
     },
     {
       "week": 7,
-      "day": "tue",
+      "day": "wed",
       "kind": "run",
       "title": "Easy run with strides",
       "run": {
@@ -306,7 +306,7 @@
     },
     {
       "week": 7,
-      "day": "thu",
+      "day": "mon",
       "kind": "run",
       "title": "Easy run",
       "run": {
@@ -318,7 +318,7 @@
     },
     {
       "week": 7,
-      "day": "sat",
+      "day": "sun",
       "kind": "run",
       "title": "Long run",
       "run": {
@@ -330,7 +330,7 @@
     },
     {
       "week": 7,
-      "day": "sun",
+      "day": "fri",
       "kind": "run",
       "title": "Optional easy run",
       "run": {
@@ -342,7 +342,7 @@
     },
     {
       "week": 8,
-      "day": "tue",
+      "day": "wed",
       "kind": "run",
       "title": "Easy run with strides",
       "run": {
@@ -354,7 +354,7 @@
     },
     {
       "week": 8,
-      "day": "thu",
+      "day": "mon",
       "kind": "run",
       "title": "Easy run",
       "run": {
@@ -366,7 +366,7 @@
     },
     {
       "week": 8,
-      "day": "sat",
+      "day": "sun",
       "kind": "run",
       "title": "Long run (lighter week)",
       "run": {
@@ -378,7 +378,7 @@
     },
     {
       "week": 8,
-      "day": "sun",
+      "day": "fri",
       "kind": "run",
       "title": "Optional easy run",
       "run": {
@@ -390,7 +390,7 @@
     },
     {
       "week": 9,
-      "day": "tue",
+      "day": "wed",
       "kind": "run",
       "title": "Easy run with strides",
       "run": {
@@ -402,7 +402,7 @@
     },
     {
       "week": 9,
-      "day": "thu",
+      "day": "mon",
       "kind": "run",
       "title": "Easy run",
       "run": {
@@ -414,7 +414,7 @@
     },
     {
       "week": 9,
-      "day": "sat",
+      "day": "sun",
       "kind": "run",
       "title": "Long run",
       "run": {
@@ -426,7 +426,7 @@
     },
     {
       "week": 9,
-      "day": "sun",
+      "day": "fri",
       "kind": "run",
       "title": "Optional easy run",
       "run": {
@@ -438,7 +438,7 @@
     },
     {
       "week": 10,
-      "day": "tue",
+      "day": "wed",
       "kind": "run",
       "title": "Easy run with strides",
       "run": {
@@ -450,7 +450,7 @@
     },
     {
       "week": 10,
-      "day": "thu",
+      "day": "mon",
       "kind": "run",
       "title": "Easy run",
       "run": {
@@ -462,7 +462,7 @@
     },
     {
       "week": 10,
-      "day": "sat",
+      "day": "sun",
       "kind": "run",
       "title": "Long run",
       "run": {
@@ -474,7 +474,7 @@
     },
     {
       "week": 10,
-      "day": "sun",
+      "day": "fri",
       "kind": "run",
       "title": "Optional easy run",
       "run": {
@@ -486,7 +486,7 @@
     },
     {
       "week": 11,
-      "day": "tue",
+      "day": "wed",
       "kind": "run",
       "title": "Easy run with strides",
       "run": {
@@ -498,7 +498,7 @@
     },
     {
       "week": 11,
-      "day": "thu",
+      "day": "mon",
       "kind": "run",
       "title": "Easy run",
       "run": {
@@ -510,7 +510,7 @@
     },
     {
       "week": 11,
-      "day": "sat",
+      "day": "sun",
       "kind": "run",
       "title": "Long run",
       "run": {
@@ -522,7 +522,7 @@
     },
     {
       "week": 11,
-      "day": "sun",
+      "day": "fri",
       "kind": "run",
       "title": "Optional easy run",
       "run": {
@@ -534,7 +534,7 @@
     },
     {
       "week": 12,
-      "day": "tue",
+      "day": "wed",
       "kind": "run",
       "title": "Easy run with strides",
       "run": {
@@ -546,7 +546,7 @@
     },
     {
       "week": 12,
-      "day": "thu",
+      "day": "mon",
       "kind": "run",
       "title": "Easy run",
       "run": {
@@ -558,7 +558,7 @@
     },
     {
       "week": 12,
-      "day": "sat",
+      "day": "sun",
       "kind": "run",
       "title": "Long run (lighter week)",
       "run": {
@@ -570,7 +570,7 @@
     },
     {
       "week": 12,
-      "day": "sun",
+      "day": "fri",
       "kind": "run",
       "title": "Optional easy run",
       "run": {
@@ -582,7 +582,7 @@
     },
     {
       "week": 13,
-      "day": "tue",
+      "day": "wed",
       "kind": "run",
       "title": "Easy run with strides",
       "run": {
@@ -590,11 +590,11 @@
         "distance_miles": 2.5,
         "pace": "10:40"
       },
-      "notes": "Finish with 4 × 20-second relaxed strides. Saturday is a 5K time trial."
+      "notes": "Finish with 4 × 20-second relaxed strides. Sunday is a 5K time trial."
     },
     {
       "week": 13,
-      "day": "thu",
+      "day": "mon",
       "kind": "run",
       "title": "Easy run",
       "run": {
@@ -606,7 +606,7 @@
     },
     {
       "week": 13,
-      "day": "sat",
+      "day": "sun",
       "kind": "run",
       "title": "5K time trial",
       "run": {
@@ -617,7 +617,7 @@
     },
     {
       "week": 13,
-      "day": "sun",
+      "day": "fri",
       "kind": "run",
       "title": "Optional easy run",
       "run": {
@@ -629,7 +629,7 @@
     },
     {
       "week": 14,
-      "day": "tue",
+      "day": "wed",
       "kind": "run",
       "title": "Tempo intervals",
       "run": {
@@ -641,7 +641,7 @@
     },
     {
       "week": 14,
-      "day": "thu",
+      "day": "mon",
       "kind": "run",
       "title": "Easy run",
       "run": {
@@ -653,7 +653,7 @@
     },
     {
       "week": 14,
-      "day": "sat",
+      "day": "sun",
       "kind": "run",
       "title": "Long run",
       "run": {
@@ -665,7 +665,7 @@
     },
     {
       "week": 14,
-      "day": "sun",
+      "day": "fri",
       "kind": "run",
       "title": "Optional easy run",
       "run": {
@@ -677,7 +677,7 @@
     },
     {
       "week": 15,
-      "day": "tue",
+      "day": "wed",
       "kind": "run",
       "title": "Tempo intervals",
       "run": {
@@ -689,7 +689,7 @@
     },
     {
       "week": 15,
-      "day": "thu",
+      "day": "mon",
       "kind": "run",
       "title": "Easy run",
       "run": {
@@ -701,7 +701,7 @@
     },
     {
       "week": 15,
-      "day": "sat",
+      "day": "sun",
       "kind": "run",
       "title": "Long run",
       "run": {
@@ -713,7 +713,7 @@
     },
     {
       "week": 15,
-      "day": "sun",
+      "day": "fri",
       "kind": "run",
       "title": "Optional easy run",
       "run": {
@@ -725,7 +725,7 @@
     },
     {
       "week": 16,
-      "day": "tue",
+      "day": "wed",
       "kind": "run",
       "title": "Tempo intervals",
       "run": {
@@ -737,7 +737,7 @@
     },
     {
       "week": 16,
-      "day": "thu",
+      "day": "mon",
       "kind": "run",
       "title": "Easy run",
       "run": {
@@ -749,7 +749,7 @@
     },
     {
       "week": 16,
-      "day": "sat",
+      "day": "sun",
       "kind": "run",
       "title": "Long run (lighter week)",
       "run": {
@@ -761,7 +761,7 @@
     },
     {
       "week": 16,
-      "day": "sun",
+      "day": "fri",
       "kind": "run",
       "title": "Optional easy run",
       "run": {
@@ -773,7 +773,7 @@
     },
     {
       "week": 17,
-      "day": "tue",
+      "day": "wed",
       "kind": "run",
       "title": "Tempo intervals",
       "run": {
@@ -785,7 +785,7 @@
     },
     {
       "week": 17,
-      "day": "thu",
+      "day": "mon",
       "kind": "run",
       "title": "Easy run",
       "run": {
@@ -797,7 +797,7 @@
     },
     {
       "week": 17,
-      "day": "sat",
+      "day": "sun",
       "kind": "run",
       "title": "Long run",
       "run": {
@@ -809,7 +809,7 @@
     },
     {
       "week": 17,
-      "day": "sun",
+      "day": "fri",
       "kind": "run",
       "title": "Optional easy run",
       "run": {
@@ -821,7 +821,7 @@
     },
     {
       "week": 18,
-      "day": "tue",
+      "day": "wed",
       "kind": "run",
       "title": "Tempo intervals",
       "run": {
@@ -833,7 +833,7 @@
     },
     {
       "week": 18,
-      "day": "thu",
+      "day": "mon",
       "kind": "run",
       "title": "Easy run",
       "run": {
@@ -845,7 +845,7 @@
     },
     {
       "week": 18,
-      "day": "sat",
+      "day": "sun",
       "kind": "run",
       "title": "Long run",
       "run": {
@@ -857,7 +857,7 @@
     },
     {
       "week": 18,
-      "day": "sun",
+      "day": "fri",
       "kind": "run",
       "title": "Optional easy run",
       "run": {
@@ -869,7 +869,7 @@
     },
     {
       "week": 19,
-      "day": "tue",
+      "day": "wed",
       "kind": "run",
       "title": "Tempo intervals",
       "run": {
@@ -881,7 +881,7 @@
     },
     {
       "week": 19,
-      "day": "thu",
+      "day": "mon",
       "kind": "run",
       "title": "Easy run",
       "run": {
@@ -893,7 +893,7 @@
     },
     {
       "week": 19,
-      "day": "sat",
+      "day": "sun",
       "kind": "run",
       "title": "Long run",
       "run": {
@@ -905,7 +905,7 @@
     },
     {
       "week": 19,
-      "day": "sun",
+      "day": "fri",
       "kind": "run",
       "title": "Optional easy run",
       "run": {
@@ -917,7 +917,7 @@
     },
     {
       "week": 20,
-      "day": "tue",
+      "day": "wed",
       "kind": "run",
       "title": "Tempo intervals",
       "run": {
@@ -929,7 +929,7 @@
     },
     {
       "week": 20,
-      "day": "thu",
+      "day": "mon",
       "kind": "run",
       "title": "Easy run",
       "run": {
@@ -941,7 +941,7 @@
     },
     {
       "week": 20,
-      "day": "sat",
+      "day": "sun",
       "kind": "run",
       "title": "Long run (lighter week)",
       "run": {
@@ -953,7 +953,7 @@
     },
     {
       "week": 20,
-      "day": "sun",
+      "day": "fri",
       "kind": "run",
       "title": "Optional easy run",
       "run": {
@@ -965,7 +965,7 @@
     },
     {
       "week": 21,
-      "day": "tue",
+      "day": "wed",
       "kind": "run",
       "title": "Tempo intervals",
       "run": {
@@ -977,7 +977,7 @@
     },
     {
       "week": 21,
-      "day": "thu",
+      "day": "mon",
       "kind": "run",
       "title": "Easy run",
       "run": {
@@ -989,7 +989,7 @@
     },
     {
       "week": 21,
-      "day": "sat",
+      "day": "sun",
       "kind": "run",
       "title": "Long run",
       "run": {
@@ -1001,7 +1001,7 @@
     },
     {
       "week": 21,
-      "day": "sun",
+      "day": "fri",
       "kind": "run",
       "title": "Optional easy run",
       "run": {
@@ -1013,7 +1013,7 @@
     },
     {
       "week": 22,
-      "day": "tue",
+      "day": "wed",
       "kind": "run",
       "title": "Tempo intervals",
       "run": {
@@ -1025,7 +1025,7 @@
     },
     {
       "week": 22,
-      "day": "thu",
+      "day": "mon",
       "kind": "run",
       "title": "Easy run",
       "run": {
@@ -1037,7 +1037,7 @@
     },
     {
       "week": 22,
-      "day": "sat",
+      "day": "sun",
       "kind": "run",
       "title": "Long run",
       "run": {
@@ -1049,7 +1049,7 @@
     },
     {
       "week": 22,
-      "day": "sun",
+      "day": "fri",
       "kind": "run",
       "title": "Optional easy run",
       "run": {
@@ -1061,7 +1061,7 @@
     },
     {
       "week": 23,
-      "day": "tue",
+      "day": "wed",
       "kind": "run",
       "title": "Tempo intervals",
       "run": {
@@ -1073,7 +1073,7 @@
     },
     {
       "week": 23,
-      "day": "thu",
+      "day": "mon",
       "kind": "run",
       "title": "Easy run",
       "run": {
@@ -1085,7 +1085,7 @@
     },
     {
       "week": 23,
-      "day": "sat",
+      "day": "sun",
       "kind": "run",
       "title": "Long run",
       "run": {
@@ -1097,7 +1097,7 @@
     },
     {
       "week": 23,
-      "day": "sun",
+      "day": "fri",
       "kind": "run",
       "title": "Optional easy run",
       "run": {
@@ -1109,7 +1109,7 @@
     },
     {
       "week": 24,
-      "day": "tue",
+      "day": "wed",
       "kind": "run",
       "title": "Tempo intervals",
       "run": {
@@ -1121,7 +1121,7 @@
     },
     {
       "week": 24,
-      "day": "thu",
+      "day": "mon",
       "kind": "run",
       "title": "Easy run",
       "run": {
@@ -1133,7 +1133,7 @@
     },
     {
       "week": 24,
-      "day": "sat",
+      "day": "sun",
       "kind": "run",
       "title": "Long run (lighter week)",
       "run": {
@@ -1145,7 +1145,7 @@
     },
     {
       "week": 24,
-      "day": "sun",
+      "day": "fri",
       "kind": "run",
       "title": "Optional easy run",
       "run": {
@@ -1157,7 +1157,7 @@
     },
     {
       "week": 25,
-      "day": "tue",
+      "day": "wed",
       "kind": "run",
       "title": "Tempo intervals",
       "run": {
@@ -1169,7 +1169,7 @@
     },
     {
       "week": 25,
-      "day": "thu",
+      "day": "mon",
       "kind": "run",
       "title": "Easy run",
       "run": {
@@ -1181,7 +1181,7 @@
     },
     {
       "week": 25,
-      "day": "sat",
+      "day": "sun",
       "kind": "run",
       "title": "Long run",
       "run": {
@@ -1193,7 +1193,7 @@
     },
     {
       "week": 25,
-      "day": "sun",
+      "day": "fri",
       "kind": "run",
       "title": "Optional easy run",
       "run": {
@@ -1205,7 +1205,7 @@
     },
     {
       "week": 26,
-      "day": "tue",
+      "day": "wed",
       "kind": "run",
       "title": "Easy run with strides",
       "run": {
@@ -1213,11 +1213,11 @@
         "distance_miles": 3,
         "pace": "10:40"
       },
-      "notes": "Finish with 4 × 20-second relaxed strides. Saturday is a 5K time trial."
+      "notes": "Finish with 4 × 20-second relaxed strides. Sunday is a 5K time trial."
     },
     {
       "week": 26,
-      "day": "thu",
+      "day": "mon",
       "kind": "run",
       "title": "Easy run",
       "run": {
@@ -1229,7 +1229,7 @@
     },
     {
       "week": 26,
-      "day": "sat",
+      "day": "sun",
       "kind": "run",
       "title": "5K time trial",
       "run": {
@@ -1240,7 +1240,7 @@
     },
     {
       "week": 26,
-      "day": "sun",
+      "day": "fri",
       "kind": "run",
       "title": "Optional easy run",
       "run": {
@@ -1252,7 +1252,7 @@
     },
     {
       "week": 27,
-      "day": "tue",
+      "day": "wed",
       "kind": "run",
       "title": "5K-pace intervals",
       "run": {
@@ -1264,7 +1264,7 @@
     },
     {
       "week": 27,
-      "day": "thu",
+      "day": "mon",
       "kind": "run",
       "title": "Easy run",
       "run": {
@@ -1276,7 +1276,7 @@
     },
     {
       "week": 27,
-      "day": "sat",
+      "day": "sun",
       "kind": "run",
       "title": "Long run",
       "run": {
@@ -1288,7 +1288,7 @@
     },
     {
       "week": 27,
-      "day": "sun",
+      "day": "fri",
       "kind": "run",
       "title": "Optional easy run",
       "run": {
@@ -1300,7 +1300,7 @@
     },
     {
       "week": 28,
-      "day": "tue",
+      "day": "wed",
       "kind": "run",
       "title": "5K-pace intervals",
       "run": {
@@ -1312,7 +1312,7 @@
     },
     {
       "week": 28,
-      "day": "thu",
+      "day": "mon",
       "kind": "run",
       "title": "Easy run",
       "run": {
@@ -1324,7 +1324,7 @@
     },
     {
       "week": 28,
-      "day": "sat",
+      "day": "sun",
       "kind": "run",
       "title": "Long run (lighter week)",
       "run": {
@@ -1336,7 +1336,7 @@
     },
     {
       "week": 28,
-      "day": "sun",
+      "day": "fri",
       "kind": "run",
       "title": "Optional easy run",
       "run": {
@@ -1348,7 +1348,7 @@
     },
     {
       "week": 29,
-      "day": "tue",
+      "day": "wed",
       "kind": "run",
       "title": "5K-pace intervals",
       "run": {
@@ -1360,7 +1360,7 @@
     },
     {
       "week": 29,
-      "day": "thu",
+      "day": "mon",
       "kind": "run",
       "title": "Easy run",
       "run": {
@@ -1372,7 +1372,7 @@
     },
     {
       "week": 29,
-      "day": "sat",
+      "day": "sun",
       "kind": "run",
       "title": "Long run",
       "run": {
@@ -1384,7 +1384,7 @@
     },
     {
       "week": 29,
-      "day": "sun",
+      "day": "fri",
       "kind": "run",
       "title": "Optional easy run",
       "run": {
@@ -1396,7 +1396,7 @@
     },
     {
       "week": 30,
-      "day": "tue",
+      "day": "wed",
       "kind": "run",
       "title": "5K-pace intervals",
       "run": {
@@ -1408,7 +1408,7 @@
     },
     {
       "week": 30,
-      "day": "thu",
+      "day": "mon",
       "kind": "run",
       "title": "Easy run",
       "run": {
@@ -1420,7 +1420,7 @@
     },
     {
       "week": 30,
-      "day": "sat",
+      "day": "sun",
       "kind": "run",
       "title": "Long run",
       "run": {
@@ -1432,7 +1432,7 @@
     },
     {
       "week": 30,
-      "day": "sun",
+      "day": "fri",
       "kind": "run",
       "title": "Optional easy run",
       "run": {
@@ -1444,7 +1444,7 @@
     },
     {
       "week": 31,
-      "day": "tue",
+      "day": "wed",
       "kind": "run",
       "title": "5K-pace intervals",
       "run": {
@@ -1456,7 +1456,7 @@
     },
     {
       "week": 31,
-      "day": "thu",
+      "day": "mon",
       "kind": "run",
       "title": "Easy run",
       "run": {
@@ -1468,7 +1468,7 @@
     },
     {
       "week": 31,
-      "day": "sat",
+      "day": "sun",
       "kind": "run",
       "title": "Long run",
       "run": {
@@ -1480,7 +1480,7 @@
     },
     {
       "week": 31,
-      "day": "sun",
+      "day": "fri",
       "kind": "run",
       "title": "Optional easy run",
       "run": {
@@ -1492,7 +1492,7 @@
     },
     {
       "week": 32,
-      "day": "tue",
+      "day": "wed",
       "kind": "run",
       "title": "5K-pace intervals",
       "run": {
@@ -1504,7 +1504,7 @@
     },
     {
       "week": 32,
-      "day": "thu",
+      "day": "mon",
       "kind": "run",
       "title": "Easy run",
       "run": {
@@ -1516,7 +1516,7 @@
     },
     {
       "week": 32,
-      "day": "sat",
+      "day": "sun",
       "kind": "run",
       "title": "Long run (lighter week)",
       "run": {
@@ -1528,7 +1528,7 @@
     },
     {
       "week": 32,
-      "day": "sun",
+      "day": "fri",
       "kind": "run",
       "title": "Optional easy run",
       "run": {
@@ -1540,7 +1540,7 @@
     },
     {
       "week": 33,
-      "day": "tue",
+      "day": "wed",
       "kind": "run",
       "title": "5K-pace intervals",
       "run": {
@@ -1552,7 +1552,7 @@
     },
     {
       "week": 33,
-      "day": "thu",
+      "day": "mon",
       "kind": "run",
       "title": "Easy run",
       "run": {
@@ -1564,7 +1564,7 @@
     },
     {
       "week": 33,
-      "day": "sat",
+      "day": "sun",
       "kind": "run",
       "title": "Long run",
       "run": {
@@ -1576,7 +1576,7 @@
     },
     {
       "week": 33,
-      "day": "sun",
+      "day": "fri",
       "kind": "run",
       "title": "Optional easy run",
       "run": {
@@ -1588,7 +1588,7 @@
     },
     {
       "week": 34,
-      "day": "tue",
+      "day": "wed",
       "kind": "run",
       "title": "5K-pace intervals",
       "run": {
@@ -1600,7 +1600,7 @@
     },
     {
       "week": 34,
-      "day": "thu",
+      "day": "mon",
       "kind": "run",
       "title": "Easy run",
       "run": {
@@ -1612,7 +1612,7 @@
     },
     {
       "week": 34,
-      "day": "sat",
+      "day": "sun",
       "kind": "run",
       "title": "Long run",
       "run": {
@@ -1624,7 +1624,7 @@
     },
     {
       "week": 34,
-      "day": "sun",
+      "day": "fri",
       "kind": "run",
       "title": "Optional easy run",
       "run": {
@@ -1636,7 +1636,7 @@
     },
     {
       "week": 35,
-      "day": "tue",
+      "day": "wed",
       "kind": "run",
       "title": "5K-pace intervals",
       "run": {
@@ -1648,7 +1648,7 @@
     },
     {
       "week": 35,
-      "day": "thu",
+      "day": "mon",
       "kind": "run",
       "title": "Easy run",
       "run": {
@@ -1660,7 +1660,7 @@
     },
     {
       "week": 35,
-      "day": "sat",
+      "day": "sun",
       "kind": "run",
       "title": "Long run",
       "run": {
@@ -1672,7 +1672,7 @@
     },
     {
       "week": 35,
-      "day": "sun",
+      "day": "fri",
       "kind": "run",
       "title": "Optional easy run",
       "run": {
@@ -1684,7 +1684,7 @@
     },
     {
       "week": 36,
-      "day": "tue",
+      "day": "wed",
       "kind": "run",
       "title": "5K-pace intervals",
       "run": {
@@ -1696,7 +1696,7 @@
     },
     {
       "week": 36,
-      "day": "thu",
+      "day": "mon",
       "kind": "run",
       "title": "Easy run",
       "run": {
@@ -1708,7 +1708,7 @@
     },
     {
       "week": 36,
-      "day": "sat",
+      "day": "sun",
       "kind": "run",
       "title": "Long run (lighter week)",
       "run": {
@@ -1720,7 +1720,7 @@
     },
     {
       "week": 36,
-      "day": "sun",
+      "day": "fri",
       "kind": "run",
       "title": "Optional easy run",
       "run": {
@@ -1732,7 +1732,7 @@
     },
     {
       "week": 37,
-      "day": "tue",
+      "day": "wed",
       "kind": "run",
       "title": "5K-pace intervals",
       "run": {
@@ -1744,7 +1744,7 @@
     },
     {
       "week": 37,
-      "day": "thu",
+      "day": "mon",
       "kind": "run",
       "title": "Easy run",
       "run": {
@@ -1756,7 +1756,7 @@
     },
     {
       "week": 37,
-      "day": "sat",
+      "day": "sun",
       "kind": "run",
       "title": "Long run",
       "run": {
@@ -1768,7 +1768,7 @@
     },
     {
       "week": 37,
-      "day": "sun",
+      "day": "fri",
       "kind": "run",
       "title": "Optional easy run",
       "run": {
@@ -1780,7 +1780,7 @@
     },
     {
       "week": 38,
-      "day": "tue",
+      "day": "wed",
       "kind": "run",
       "title": "5K-pace intervals",
       "run": {
@@ -1792,7 +1792,7 @@
     },
     {
       "week": 38,
-      "day": "thu",
+      "day": "mon",
       "kind": "run",
       "title": "Easy run",
       "run": {
@@ -1804,7 +1804,7 @@
     },
     {
       "week": 38,
-      "day": "sat",
+      "day": "sun",
       "kind": "run",
       "title": "Long run",
       "run": {
@@ -1816,7 +1816,7 @@
     },
     {
       "week": 38,
-      "day": "sun",
+      "day": "fri",
       "kind": "run",
       "title": "Optional easy run",
       "run": {
@@ -1828,7 +1828,7 @@
     },
     {
       "week": 39,
-      "day": "tue",
+      "day": "wed",
       "kind": "run",
       "title": "Easy run with strides",
       "run": {
@@ -1836,11 +1836,11 @@
         "distance_miles": 3.5,
         "pace": "10:20"
       },
-      "notes": "Finish with 4 × 20-second relaxed strides. Saturday is a 5K time trial."
+      "notes": "Finish with 4 × 20-second relaxed strides. Sunday is a 5K time trial."
     },
     {
       "week": 39,
-      "day": "thu",
+      "day": "mon",
       "kind": "run",
       "title": "Easy run",
       "run": {
@@ -1852,7 +1852,7 @@
     },
     {
       "week": 39,
-      "day": "sat",
+      "day": "sun",
       "kind": "run",
       "title": "Final 5K: sub-25 attempt",
       "run": {

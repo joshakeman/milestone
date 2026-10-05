@@ -2,6 +2,12 @@ import Link from "next/link";
 import { endProgram } from "@/app/actions";
 import { ProgramImportForm } from "@/components/program-import-form";
 import { getMaxes, requireCampaign } from "@/lib/data";
+import { ProgramSettingsForm } from "@/components/program-settings-form";
+import {
+  formatAssistanceText,
+  roundToPlate,
+  type LiftTarget,
+} from "@/lib/program";
 import { shortDate } from "@/lib/domain";
 
 export default async function ProgramPage() {
@@ -9,12 +15,14 @@ export default async function ProgramPage() {
   const [programs, workouts, maxes] = await Promise.all([
     db
       .from("programs")
-      .select("id,name,description,start_date,archived_at,created_at")
+      .select(
+        "id,name,description,start_date,archived_at,created_at,training_maxes,assistance",
+      )
       .eq("campaign_id", campaign.id)
       .order("created_at", { ascending: false }),
     db
       .from("planned_workouts")
-      .select("program_id,local_date")
+      .select("program_id,local_date,slot")
       .eq("campaign_id", campaign.id)
       .order("local_date")
       .limit(5000),
@@ -24,16 +32,25 @@ export default async function ProgramPage() {
     throw new Error(programs.error?.message ?? workouts.error?.message);
   const stats = new Map<
     string,
-    { total: number; remaining: number; last: string }
+    { total: number; remaining: number; last: string; slots: Set<string> }
   >();
   for (const w of workouts.data ?? []) {
-    const s = stats.get(w.program_id) ?? { total: 0, remaining: 0, last: "" };
+    const s = stats.get(w.program_id) ?? {
+      total: 0,
+      remaining: 0,
+      last: "",
+      slots: new Set<string>(),
+    };
+    if (w.slot) s.slots.add(w.slot);
     s.total += 1;
     if (w.local_date >= today) s.remaining += 1;
     s.last = w.local_date;
     stats.set(w.program_id, s);
   }
   const active = (programs.data ?? []).filter((p) => !p.archived_at);
+  const suggested = Object.fromEntries(
+    maxes.map((m) => [m.key, roundToPlate(m.value * 0.9)]),
+  );
   const ended = (programs.data ?? []).filter((p) => p.archived_at);
   return (
     <>
@@ -63,6 +80,27 @@ export default async function ProgramPage() {
                     {s?.remaining ?? 0} of {s?.total ?? 0} workouts ahead
                   </p>
                   {p.description && <p>{p.description}</p>}
+                  <details className="program-settings">
+                    <summary>Training maxes and assistance</summary>
+                    <ProgramSettingsForm
+                      id={p.id}
+                      trainingMaxes={p.training_maxes ?? {}}
+                      suggested={suggested}
+                      slots={[
+                        ...new Set([
+                          ...Object.keys(p.assistance ?? {}),
+                          ...(s?.slots ?? []),
+                        ]),
+                      ].map((slot) => ({
+                        slot,
+                        text: formatAssistanceText(
+                          (
+                            (p.assistance ?? {}) as Record<string, LiftTarget[]>
+                          )[slot] ?? [],
+                        ),
+                      }))}
+                    />
+                  </details>
                 </div>
                 <form action={endProgram}>
                   <input type="hidden" name="id" value={p.id} />

@@ -5,7 +5,12 @@ import { redirect } from "next/navigation";
 import { requireCampaign } from "@/lib/data";
 import { M_PER_MILE } from "@/lib/domain";
 import { createClient } from "@/lib/supabase/server";
-import { parseProgram, type ParsedProgram } from "@/lib/program";
+import {
+  parseAssistanceText,
+  parseProgram,
+  PROGRAM_LIFTS,
+  type ParsedProgram,
+} from "@/lib/program";
 
 export type ActionResult = { ok: boolean; message: string };
 
@@ -594,6 +599,8 @@ export async function importProgram(
       name: parsed.program.name,
       description: parsed.program.description,
       start_date: parsed.program.start_date,
+      training_maxes: parsed.program.training_maxes,
+      assistance: parsed.program.assistance,
       source: JSON.parse(source),
     });
     if (created.error?.code === "23505")
@@ -647,4 +654,48 @@ export async function endProgram(form: FormData) {
   if (ended.error) throw new Error(ended.error.message);
   refresh();
   revalidatePath("/training/program");
+}
+
+// Training maxes and assistance lists for one program. Changes apply to every
+// workout shown from now on, since weights and assistance are resolved live.
+export async function saveProgramSettings(
+  _state: ActionResult,
+  form: FormData,
+): Promise<ActionResult> {
+  try {
+    const { db, campaign } = await requireCampaign();
+    const id = String(form.get("id") ?? "");
+    if (!/^[0-9a-f-]{36}$/i.test(id)) throw new Error("Reload and try again.");
+    const training_maxes: Record<string, number> = {};
+    for (const lift of PROGRAM_LIFTS) {
+      const value = optionalNumber(form, `tm_${lift}`, 1, 2000);
+      if (value != null) training_maxes[lift] = value;
+    }
+    const assistance: Record<string, unknown> = {};
+    const problems: string[] = [];
+    for (const key of form.keys()) {
+      if (!key.startsWith("assistance_")) continue;
+      const slot = key.slice("assistance_".length);
+      if (!slot || slot.length > 40) continue;
+      const { targets, errors } = parseAssistanceText(
+        String(form.get(key) ?? ""),
+      );
+      problems.push(...errors.map((e) => `${slot}: ${e}`));
+      assistance[slot] = targets;
+    }
+    if (problems.length) throw new Error(problems.slice(0, 5).join(" "));
+    const result = await db
+      .from("programs")
+      .update({ training_maxes, assistance })
+      .eq("id", id)
+      .eq("campaign_id", campaign.id)
+      .select("id");
+    if (result.error) throw new Error(result.error.message);
+    if (!result.data?.length) throw new Error("This program is unavailable.");
+    refresh();
+    revalidatePath("/training/program");
+    return { ok: true, message: "Program settings saved. Reloading…" };
+  } catch (error) {
+    return withError(error);
+  }
 }
