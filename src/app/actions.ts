@@ -626,19 +626,11 @@ export async function importProgram(
 }
 
 // Ends a program: future workouts are removed, past ones stay as history.
+// Workouts go first so an interrupted end can simply be repeated.
 export async function endProgram(form: FormData) {
   const { db, campaign, today } = await requireCampaign();
   const id = String(form.get("id") ?? "");
   if (!/^[0-9a-f-]{36}$/i.test(id)) return;
-  const ended = await db
-    .from("programs")
-    .update({ archived_at: new Date().toISOString() })
-    .eq("id", id)
-    .eq("campaign_id", campaign.id)
-    .is("archived_at", null)
-    .select("id");
-  if (ended.error) throw new Error(ended.error.message);
-  if (!ended.data?.length) return;
   const removed = await db
     .from("planned_workouts")
     .delete()
@@ -646,6 +638,13 @@ export async function endProgram(form: FormData) {
     .eq("campaign_id", campaign.id)
     .gte("local_date", today);
   if (removed.error) throw new Error(removed.error.message);
+  const ended = await db
+    .from("programs")
+    .update({ archived_at: new Date().toISOString() })
+    .eq("id", id)
+    .eq("campaign_id", campaign.id)
+    .is("archived_at", null);
+  if (ended.error) throw new Error(ended.error.message);
   refresh();
   revalidatePath("/training/program");
 }

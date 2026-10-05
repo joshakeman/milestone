@@ -44,7 +44,9 @@ test("a program previews, imports, shows today's workout, records and ends", asy
   const source = page.getByLabel("Or paste the program JSON");
   await source.fill('{"format":"campaign-hq-program","version":1}');
   await page.getByRole("button", { name: "Preview" }).click();
-  await expect(page.locator("form .callout[role=alert]")).toContainText('"name" is required');
+  await expect(page.locator("form .callout[role=alert]")).toContainText(
+    '"name" is required',
+  );
   await expect(
     page.getByRole("button", { name: "Import program" }),
   ).toHaveCount(0);
@@ -86,7 +88,11 @@ test("a program previews, imports, shows today's workout, records and ends", asy
     .first()
     .getByRole("button", { name: "End program" })
     .click();
-  await expect(page.locator("h2", { hasText: "ENDED" })).toBeVisible();
+  await expect(
+    page.locator("li", { hasText: name }).getByRole("button", {
+      name: "End program",
+    }),
+  ).toHaveCount(0);
   await page.goto("/");
   await expect(
     page.locator(".todays-workout", { hasText: `${name} lift` }),
