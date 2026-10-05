@@ -77,6 +77,10 @@ test("a weekly order can be added, edited and ended", async ({ page }) => {
   await expect(row).toBeVisible();
 
   await row.getByRole("link", { name: "Edit" }).click();
+  await page.waitForURL(/editPlan=/);
+  await expect(
+    page.getByRole("button", { name: "Save weekly order" }),
+  ).toBeVisible();
   const editForm = page.locator("#weekly-orders + div form").first();
   await expect(editForm.getByLabel("Session title")).toHaveValue(title);
   await editForm.getByLabel("Planned work").fill("Bench 4 × 5");
