@@ -723,3 +723,95 @@ export async function disconnectStravaAction() {
   await disconnectStrava(db, campaign.id);
   refresh();
 }
+
+const PHOTO_TYPES = ["image/jpeg", "image/png", "image/webp"];
+
+export async function uploadPhoto(
+  _state: ActionResult,
+  form: FormData,
+): Promise<ActionResult> {
+  try {
+    const { db, campaign, user } = await requireCampaign();
+    const kind = String(form.get("kind") ?? "progress");
+    if (!["progress", "goal"].includes(kind))
+      throw new Error("Invalid photo type.");
+    const pose = String(form.get("pose") ?? "") || null;
+    if (pose && !["front", "side", "back", "other"].includes(pose))
+      throw new Error("Choose front, side, back or other.");
+    const file = form.get("photo");
+    if (!(file instanceof File) || file.size === 0)
+      throw new Error("Choose a photo first.");
+    if (!PHOTO_TYPES.includes(file.type))
+      throw new Error("Photos must be JPEG, PNG or WebP.");
+    if (file.size > 3_900_000) throw new Error("That photo is too large.");
+    const extension =
+      file.type === "image/png"
+        ? "png"
+        : file.type === "image/webp"
+          ? "webp"
+          : "jpg";
+    const storage_path = `${user.id}/${kind}/${crypto.randomUUID()}.${extension}`;
+    const stored = await db.storage
+      .from("photos")
+      .upload(storage_path, file, { contentType: file.type, upsert: false });
+    if (stored.error) throw new Error(stored.error.message);
+    const previousGoals =
+      kind === "goal"
+        ? ((
+            await db
+              .from("photos")
+              .select("id,storage_path")
+              .eq("campaign_id", campaign.id)
+              .eq("kind", "goal")
+          ).data ?? [])
+        : [];
+    const saved = await db.from("photos").insert({
+      campaign_id: campaign.id,
+      kind,
+      local_date: date(form),
+      pose: kind === "goal" ? null : pose,
+      storage_path,
+      notes: limited(form, "notes", 500),
+    });
+    if (saved.error) {
+      await db.storage.from("photos").remove([storage_path]);
+      throw new Error(saved.error.message);
+    }
+    // One goal photo at a time: the new one replaces the old.
+    if (previousGoals.length) {
+      await db
+        .from("photos")
+        .delete()
+        .in(
+          "id",
+          previousGoals.map((p) => p.id),
+        );
+      await db.storage
+        .from("photos")
+        .remove(previousGoals.map((p) => p.storage_path));
+    }
+    revalidatePath("/objectives/photos");
+    return {
+      ok: true,
+      message: kind === "goal" ? "Goal photo saved." : "Progress photo saved.",
+    };
+  } catch (error) {
+    return withError(error);
+  }
+}
+
+export async function deletePhoto(form: FormData) {
+  const { db, campaign } = await requireCampaign();
+  const id = String(form.get("id") ?? "");
+  if (!/^[0-9a-f-]{36}$/i.test(id)) return;
+  const removed = await db
+    .from("photos")
+    .delete()
+    .eq("id", id)
+    .eq("campaign_id", campaign.id)
+    .select("storage_path");
+  if (removed.error) throw new Error(removed.error.message);
+  const paths = (removed.data ?? []).map((p) => p.storage_path);
+  if (paths.length) await db.storage.from("photos").remove(paths);
+  revalidatePath("/objectives/photos");
+}

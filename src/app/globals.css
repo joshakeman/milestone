@@ -775,3 +775,64 @@ fieldset.field {
   cursor: pointer;
   font-weight: 700;
 }
+
+.goal-photo img,
+.photo-preview {
+  display: block;
+  width: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+  margin-top: 12px;
+}
+.photo-preview {
+  max-height: 320px;
+  margin-bottom: 12px;
+}
+.compare-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-end;
+  margin: 14px 0;
+}
+.compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.compare figure,
+.photo-grid figure {
+  margin: 0;
+}
+.compare img,
+.photo-grid img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  background: var(--ink);
+}
+.compare figcaption,
+.photo-grid figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 700;
+  text-transform: capitalize;
+  padding: 6px 0;
+}
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 10px;
+}
+.photo-day h3 {
+  margin: 18px 0 8px;
+}
+.link-button {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  font: inherit;
+}

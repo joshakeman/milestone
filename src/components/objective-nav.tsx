@@ -15,6 +15,9 @@ export function ObjectiveNav() {
       <Link className="button button-secondary" href="/objectives/running">
         Running
       </Link>
+      <Link className="button button-secondary" href="/objectives/photos">
+        Photos
+      </Link>
     </nav>
   );
 }
