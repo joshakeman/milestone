@@ -1365,7 +1365,7 @@
         "pace": "8:00"
       },
       "notes": "1 mile easy warm-up, then 5 × 800 m at 7:55/mi pace, 400 m jog between, then easy to finish. 8:03/mi is sub-25 pace.",
-      "garmin_steps": "- Warmup 1mi 11:20/mi-9:50/mi Pace\n\n5x\n- 800mtr 8:00/mi-7:50/mi Pace\n- Recover 400mtr 11:20/mi-9:50/mi Pace\n\n- Cooldown 2mi 11:20/mi-9:50/mi Pace"
+      "garmin_steps": "- Warmup 1mi 11:20/mi-9:50/mi Pace\n\n5x\n- Rep 800mtr 8:00/mi-7:50/mi Pace\n- Recover 400mtr 11:20/mi-9:50/mi Pace\n\n- Cooldown 2mi 11:20/mi-9:50/mi Pace"
     },
     {
       "week": 27,
@@ -1417,7 +1417,7 @@
         "pace": "8:00"
       },
       "notes": "1 mile easy warm-up, then 4 × 400 m at 7:45/mi pace, full recovery, then easy to finish. 8:03/mi is sub-25 pace.",
-      "garmin_steps": "- Warmup 1mi 11:20/mi-9:50/mi Pace\n\n4x\n- 400mtr 7:50/mi-7:40/mi Pace\n- Recover 2m 11:20/mi-9:50/mi Pace\n\n- Cooldown 1.5mi 11:20/mi-9:50/mi Pace"
+      "garmin_steps": "- Warmup 1mi 11:20/mi-9:50/mi Pace\n\n4x\n- Rep 400mtr 7:50/mi-7:40/mi Pace\n- Recover 2m 11:20/mi-9:50/mi Pace\n\n- Cooldown 1.5mi 11:20/mi-9:50/mi Pace"
     },
     {
       "week": 28,
@@ -1469,7 +1469,7 @@
         "pace": "8:00"
       },
       "notes": "1 mile easy warm-up, then 4 × 1 km at 8:00/mi pace, 2 minutes jog between, then easy to finish. 8:03/mi is sub-25 pace.",
-      "garmin_steps": "- Warmup 1mi 11:20/mi-9:50/mi Pace\n\n4x\n- 1km 8:05/mi-7:55/mi Pace\n- Recover 2m 11:20/mi-9:50/mi Pace\n\n- Cooldown 2.5mi 11:20/mi-9:50/mi Pace"
+      "garmin_steps": "- Warmup 1mi 11:20/mi-9:50/mi Pace\n\n4x\n- Rep 1km 8:05/mi-7:55/mi Pace\n- Recover 2m 11:20/mi-9:50/mi Pace\n\n- Cooldown 2.5mi 11:20/mi-9:50/mi Pace"
     },
     {
       "week": 29,
@@ -1521,7 +1521,7 @@
         "pace": "8:00"
       },
       "notes": "1 mile easy warm-up, then 5 × 1 km at 8:00/mi pace, 2 minutes jog between, then easy to finish. 8:03/mi is sub-25 pace.",
-      "garmin_steps": "- Warmup 1mi 11:20/mi-9:50/mi Pace\n\n5x\n- 1km 8:05/mi-7:55/mi Pace\n- Recover 2m 11:20/mi-9:50/mi Pace\n\n- Cooldown 2mi 11:20/mi-9:50/mi Pace"
+      "garmin_steps": "- Warmup 1mi 11:20/mi-9:50/mi Pace\n\n5x\n- Rep 1km 8:05/mi-7:55/mi Pace\n- Recover 2m 11:20/mi-9:50/mi Pace\n\n- Cooldown 2mi 11:20/mi-9:50/mi Pace"
     },
     {
       "week": 30,
@@ -1573,7 +1573,7 @@
         "pace": "8:00"
       },
       "notes": "1 mile easy warm-up, then 3 × 1 mile at 8:05/mi, 3 minutes jog between, then easy to finish. 8:03/mi is sub-25 pace.",
-      "garmin_steps": "- Warmup 1mi 11:20/mi-9:50/mi Pace\n\n3x\n- 1mi 8:10/mi-8:00/mi Pace\n- Recover 3m 11:20/mi-9:50/mi Pace\n\n- Cooldown 3.5mi 11:20/mi-9:50/mi Pace"
+      "garmin_steps": "- Warmup 1mi 11:20/mi-9:50/mi Pace\n\n3x\n- Rep 1mi 8:10/mi-8:00/mi Pace\n- Recover 3m 11:20/mi-9:50/mi Pace\n\n- Cooldown 3.5mi 11:20/mi-9:50/mi Pace"
     },
     {
       "week": 31,
@@ -1625,7 +1625,7 @@
         "pace": "8:00"
       },
       "notes": "1 mile easy warm-up, then 4 × 400 m at 7:45/mi pace, full recovery, then easy to finish. 8:03/mi is sub-25 pace.",
-      "garmin_steps": "- Warmup 1mi 11:20/mi-9:50/mi Pace\n\n4x\n- 400mtr 7:50/mi-7:40/mi Pace\n- Recover 2m 11:20/mi-9:50/mi Pace\n\n- Cooldown 2mi 11:20/mi-9:50/mi Pace"
+      "garmin_steps": "- Warmup 1mi 11:20/mi-9:50/mi Pace\n\n4x\n- Rep 400mtr 7:50/mi-7:40/mi Pace\n- Recover 2m 11:20/mi-9:50/mi Pace\n\n- Cooldown 2mi 11:20/mi-9:50/mi Pace"
     },
     {
       "week": 32,
@@ -1677,7 +1677,7 @@
         "pace": "8:00"
       },
       "notes": "1 mile easy warm-up, then 6 × 800 m at 7:55/mi pace, 400 m jog between, then easy to finish. 8:03/mi is sub-25 pace.",
-      "garmin_steps": "- Warmup 1mi 11:20/mi-9:50/mi Pace\n\n6x\n- 800mtr 8:00/mi-7:50/mi Pace\n- Recover 400mtr 11:20/mi-9:50/mi Pace\n\n- Cooldown 2mi 11:20/mi-9:50/mi Pace"
+      "garmin_steps": "- Warmup 1mi 11:20/mi-9:50/mi Pace\n\n6x\n- Rep 800mtr 8:00/mi-7:50/mi Pace\n- Recover 400mtr 11:20/mi-9:50/mi Pace\n\n- Cooldown 2mi 11:20/mi-9:50/mi Pace"
     },
     {
       "week": 33,
@@ -1729,7 +1729,7 @@
         "pace": "8:00"
       },
       "notes": "1 mile easy warm-up, then 4 × 1 km at 8:00/mi pace, 2 minutes jog between, then easy to finish. 8:03/mi is sub-25 pace.",
-      "garmin_steps": "- Warmup 1mi 11:20/mi-9:50/mi Pace\n\n4x\n- 1km 8:05/mi-7:55/mi Pace\n- Recover 2m 11:20/mi-9:50/mi Pace\n\n- Cooldown 3mi 11:20/mi-9:50/mi Pace"
+      "garmin_steps": "- Warmup 1mi 11:20/mi-9:50/mi Pace\n\n4x\n- Rep 1km 8:05/mi-7:55/mi Pace\n- Recover 2m 11:20/mi-9:50/mi Pace\n\n- Cooldown 3mi 11:20/mi-9:50/mi Pace"
     },
     {
       "week": 34,
@@ -1781,7 +1781,7 @@
         "pace": "8:00"
       },
       "notes": "1 mile easy warm-up, then 5 × 1 km at 8:00/mi pace, 2 minutes jog between, then easy to finish. 8:03/mi is sub-25 pace.",
-      "garmin_steps": "- Warmup 1mi 11:20/mi-9:50/mi Pace\n\n5x\n- 1km 8:05/mi-7:55/mi Pace\n- Recover 2m 11:20/mi-9:50/mi Pace\n\n- Cooldown 2.5mi 11:20/mi-9:50/mi Pace"
+      "garmin_steps": "- Warmup 1mi 11:20/mi-9:50/mi Pace\n\n5x\n- Rep 1km 8:05/mi-7:55/mi Pace\n- Recover 2m 11:20/mi-9:50/mi Pace\n\n- Cooldown 2.5mi 11:20/mi-9:50/mi Pace"
     },
     {
       "week": 35,
@@ -1833,7 +1833,7 @@
         "pace": "8:00"
       },
       "notes": "1 mile easy warm-up, then 4 × 400 m at 7:45/mi pace, full recovery, then easy to finish. 8:03/mi is sub-25 pace.",
-      "garmin_steps": "- Warmup 1mi 11:20/mi-9:50/mi Pace\n\n4x\n- 400mtr 7:50/mi-7:40/mi Pace\n- Recover 2m 11:20/mi-9:50/mi Pace\n\n- Cooldown 2mi 11:20/mi-9:50/mi Pace"
+      "garmin_steps": "- Warmup 1mi 11:20/mi-9:50/mi Pace\n\n4x\n- Rep 400mtr 7:50/mi-7:40/mi Pace\n- Recover 2m 11:20/mi-9:50/mi Pace\n\n- Cooldown 2mi 11:20/mi-9:50/mi Pace"
     },
     {
       "week": 36,
@@ -1885,7 +1885,7 @@
         "pace": "8:00"
       },
       "notes": "1 mile easy warm-up, then 5 × 800 m at 7:55/mi pace, 400 m jog between, then easy to finish. 8:03/mi is sub-25 pace.",
-      "garmin_steps": "- Warmup 1mi 11:20/mi-9:50/mi Pace\n\n5x\n- 800mtr 8:00/mi-7:50/mi Pace\n- Recover 400mtr 11:20/mi-9:50/mi Pace\n\n- Cooldown 2.5mi 11:20/mi-9:50/mi Pace"
+      "garmin_steps": "- Warmup 1mi 11:20/mi-9:50/mi Pace\n\n5x\n- Rep 800mtr 8:00/mi-7:50/mi Pace\n- Recover 400mtr 11:20/mi-9:50/mi Pace\n\n- Cooldown 2.5mi 11:20/mi-9:50/mi Pace"
     },
     {
       "week": 37,
@@ -1937,7 +1937,7 @@
         "pace": "8:00"
       },
       "notes": "1 mile easy warm-up, then 6 × 800 m at 7:55/mi pace, 400 m jog between, then easy to finish. 8:03/mi is sub-25 pace.",
-      "garmin_steps": "- Warmup 1mi 11:20/mi-9:50/mi Pace\n\n6x\n- 800mtr 8:00/mi-7:50/mi Pace\n- Recover 400mtr 11:20/mi-9:50/mi Pace\n\n- Cooldown 2mi 11:20/mi-9:50/mi Pace"
+      "garmin_steps": "- Warmup 1mi 11:20/mi-9:50/mi Pace\n\n6x\n- Rep 800mtr 8:00/mi-7:50/mi Pace\n- Recover 400mtr 11:20/mi-9:50/mi Pace\n\n- Cooldown 2mi 11:20/mi-9:50/mi Pace"
     },
     {
       "week": 38,

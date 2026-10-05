@@ -234,7 +234,7 @@ function runningWeek(week: number): Workout[] {
       `- Warmup 1mi ${easyTarget(pace)}`,
       "",
       `${r.count}x`,
-      `- ${r.work} ${paceRange(r.pace, 5, 5)}`,
+      `- Rep ${r.work} ${paceRange(r.pace, 5, 5)}`,
       `- Recover ${r.recover} ${easyTarget(pace)}`,
       "",
       `- Cooldown ${Math.max(0.5, round(total - 1 - 0.5 * r.count))}mi ${easyTarget(pace)}`,
