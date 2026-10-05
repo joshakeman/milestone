@@ -17,7 +17,14 @@ type Campaign = { id: string; start_date: string; timezone: string };
 const API = "https://intervals.icu/api/v1/athlete/0";
 const PULL_EVERY_MS = 15 * 60 * 1000;
 
-async function call(apiKey: string, path: string, init: RequestInit = {}) {
+// Intervals.icu allows about 10 requests a second; on 429 wait as told
+// (briefly) and try again.
+async function call(
+  apiKey: string,
+  path: string,
+  init: RequestInit = {},
+  attempt = 0,
+): Promise<unknown> {
   const response = await fetch(`${API}${path}`, {
     ...init,
     headers: {
@@ -26,13 +33,21 @@ async function call(apiKey: string, path: string, init: RequestInit = {}) {
     },
     cache: "no-store",
   });
+  if (response.status === 429 && attempt < 3) {
+    const wait = Math.min(5, Number(response.headers.get("retry-after")) || 1);
+    await new Promise((resolve) => setTimeout(resolve, wait * 1000));
+    return call(apiKey, path, init, attempt + 1);
+  }
   if (response.status === 401 || response.status === 403)
     throw new Error("Intervals.icu rejected the API key.");
-  // Already gone is fine when deleting.
-  if (response.status === 404 && init.method === "DELETE") return null;
+  if (response.status === 429)
+    throw new Error(
+      "Intervals.icu is busy (rate limited). Try Sync now in a minute.",
+    );
   if (!response.ok)
     throw new Error(`Intervals.icu request failed (${response.status}).`);
-  return response.status === 204 ? null : response.json();
+  const body = await response.text();
+  return body ? JSON.parse(body) : null;
 }
 
 export async function getIntervals(db: Db, campaignId: string) {
@@ -106,14 +121,11 @@ export async function pushPlannedRuns(db: Db, campaign: Campaign) {
         e.external_id?.startsWith(LEGACY_EVENT_PREFIX)) &&
       !wanted.has(e.external_id),
   );
-  for (let i = 0; i < stale.length; i += 10)
-    await Promise.all(
-      stale
-        .slice(i, i + 10)
-        .map((e) =>
-          call(connection.api_key, `/events/${e.id}`, { method: "DELETE" }),
-        ),
-    );
+  if (stale.length)
+    await call(connection.api_key, "/events/bulk-delete", {
+      method: "PUT",
+      body: JSON.stringify(stale.map((e) => ({ id: e.id }))),
+    });
   await db
     .from("intervals_connections")
     .update({ last_pushed_at: new Date().toISOString() })
