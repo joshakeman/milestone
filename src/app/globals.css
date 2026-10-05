@@ -120,6 +120,9 @@ h3 {
   letter-spacing: 0.16em;
   color: #c7c2b3;
 }
+.masthead-settings {
+  display: none;
+}
 .masthead-meta span {
   color: var(--gold);
   padding: 0 8px;
@@ -609,6 +612,18 @@ td {
   }
   .masthead {
     padding: 14px 18px;
+  }
+  .masthead-settings {
+    display: block;
+    color: var(--paper);
+    border: 1px solid var(--gold);
+    padding: 8px 12px;
+    font:
+      700 0.72rem Arial,
+      sans-serif;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
   }
   .brand {
     font-size: 1.6rem;

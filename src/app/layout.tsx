@@ -31,6 +31,9 @@ export default function RootLayout({
             <div className="masthead-meta">
               EST. 05 JAN 2026 <span>◆</span> TARGET 04 OCT 2026
             </div>
+            <Link href="/settings" className="masthead-settings">
+              Settings
+            </Link>
           </header>
           <nav className="top-nav" aria-label="Primary">
             {nav.map(([href, label]) => (
