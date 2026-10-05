@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { endProgram } from "@/app/actions";
 import { ProgramImportForm } from "@/components/program-import-form";
-import { requireCampaign } from "@/lib/data";
+import { getMaxes, requireCampaign } from "@/lib/data";
 import { shortDate } from "@/lib/domain";
 
 export default async function ProgramPage() {
   const { db, campaign, today } = await requireCampaign();
-  const [programs, workouts] = await Promise.all([
+  const [programs, workouts, maxes] = await Promise.all([
     db
       .from("programs")
       .select("id,name,description,start_date,archived_at,created_at")
@@ -18,6 +18,7 @@ export default async function ProgramPage() {
       .eq("campaign_id", campaign.id)
       .order("local_date")
       .limit(5000),
+    getMaxes(campaign.id, db),
   ]);
   if (programs.error || workouts.error)
     throw new Error(programs.error?.message ?? workouts.error?.message);
@@ -78,6 +79,28 @@ export default async function ProgramPage() {
           No program yet. Design one with Claude, then import the file below.
         </p>
       )}
+      <div className="section-head">
+        <h2>MAXES IN USE</h2>
+        <Link href="/objectives/strength">Update a max →</Link>
+      </div>
+      <div className="panel">
+        <p className="subtle">
+          Percentage-based lifts are worked out from these, rounded to 5 lb.
+          Record a new estimated or tested max on the Strength page and every
+          future workout updates.
+        </p>
+        <ul className="log-list">
+          {maxes.map((m) => (
+            <li key={m.key}>
+              <div>
+                <strong>{m.name}</strong>
+                <p>{m.source}</p>
+              </div>
+              <strong>{m.value} lb</strong>
+            </li>
+          ))}
+        </ul>
+      </div>
       <div className="section-head">
         <h2>IMPORT A PROGRAM</h2>
         <a href="/program-example.json" download>

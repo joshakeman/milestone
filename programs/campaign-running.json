@@ -1,0 +1,1866 @@
+{
+  "format": "campaign-hq-program",
+  "version": 1,
+  "name": "Campaign running: sub-25 5K and 500 miles",
+  "description": "Tue quality, Thu easy, Sat long, optional Sun easy. Weeks 1–12 build an aerobic base with strides; 13–26 add tempo work; 27–39 sharpen with 5K-pace intervals. Every fourth week is lighter. 5K time trials in weeks 1, 13, 26 and the goal attempt on Saturday October 3, 2026.",
+  "start_date": "2026-01-05",
+  "workouts": [
+    {
+      "week": 1,
+      "day": "tue",
+      "kind": "run",
+      "title": "Easy run",
+      "run": {
+        "type": "easy",
+        "distance_miles": 2.5,
+        "pace": "11:00"
+      },
+      "notes": "Conversational pace. Walk breaks are fine."
+    },
+    {
+      "week": 1,
+      "day": "thu",
+      "kind": "run",
+      "title": "Baseline 5K",
+      "run": {
+        "type": "race",
+        "distance_miles": 3.1
+      },
+      "notes": "Steady, honest effort to see where you start. Log it on Running as a measured 5K."
+    },
+    {
+      "week": 1,
+      "day": "sat",
+      "kind": "run",
+      "title": "Long run",
+      "run": {
+        "type": "long",
+        "distance_miles": 3.5,
+        "pace": "11:00"
+      },
+      "notes": "Slow and relaxed. Time on feet matters more than pace."
+    },
+    {
+      "week": 1,
+      "day": "sun",
+      "kind": "run",
+      "title": "Optional easy run",
+      "run": {
+        "type": "easy",
+        "distance_miles": 2,
+        "pace": "11:00"
+      },
+      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good."
+    },
+    {
+      "week": 2,
+      "day": "tue",
+      "kind": "run",
+      "title": "Easy run with strides",
+      "run": {
+        "type": "easy",
+        "distance_miles": 2.5,
+        "pace": "11:00"
+      },
+      "notes": "Finish with 4 × 20-second strides, walking back between."
+    },
+    {
+      "week": 2,
+      "day": "thu",
+      "kind": "run",
+      "title": "Easy run",
+      "run": {
+        "type": "easy",
+        "distance_miles": 2.5,
+        "pace": "11:00"
+      },
+      "notes": "Conversational pace."
+    },
+    {
+      "week": 2,
+      "day": "sat",
+      "kind": "run",
+      "title": "Long run",
+      "run": {
+        "type": "long",
+        "distance_miles": 3.5,
+        "pace": "11:00"
+      },
+      "notes": "Slow and relaxed. Time on feet matters more than pace."
+    },
+    {
+      "week": 2,
+      "day": "sun",
+      "kind": "run",
+      "title": "Optional easy run",
+      "run": {
+        "type": "easy",
+        "distance_miles": 2,
+        "pace": "11:00"
+      },
+      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good."
+    },
+    {
+      "week": 3,
+      "day": "tue",
+      "kind": "run",
+      "title": "Easy run with strides",
+      "run": {
+        "type": "easy",
+        "distance_miles": 2.5,
+        "pace": "11:00"
+      },
+      "notes": "Finish with 4 × 20-second strides, walking back between."
+    },
+    {
+      "week": 3,
+      "day": "thu",
+      "kind": "run",
+      "title": "Easy run",
+      "run": {
+        "type": "easy",
+        "distance_miles": 2.5,
+        "pace": "11:00"
+      },
+      "notes": "Conversational pace."
+    },
+    {
+      "week": 3,
+      "day": "sat",
+      "kind": "run",
+      "title": "Long run",
+      "run": {
+        "type": "long",
+        "distance_miles": 4,
+        "pace": "11:00"
+      },
+      "notes": "Slow and relaxed. Time on feet matters more than pace."
+    },
+    {
+      "week": 3,
+      "day": "sun",
+      "kind": "run",
+      "title": "Optional easy run",
+      "run": {
+        "type": "easy",
+        "distance_miles": 2,
+        "pace": "11:00"
+      },
+      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good."
+    },
+    {
+      "week": 4,
+      "day": "tue",
+      "kind": "run",
+      "title": "Easy run with strides",
+      "run": {
+        "type": "easy",
+        "distance_miles": 2,
+        "pace": "11:00"
+      },
+      "notes": "Finish with 4 × 20-second strides, walking back between."
+    },
+    {
+      "week": 4,
+      "day": "thu",
+      "kind": "run",
+      "title": "Easy run",
+      "run": {
+        "type": "easy",
+        "distance_miles": 2,
+        "pace": "11:00"
+      },
+      "notes": "Conversational pace."
+    },
+    {
+      "week": 4,
+      "day": "sat",
+      "kind": "run",
+      "title": "Long run (lighter week)",
+      "run": {
+        "type": "long",
+        "distance_miles": 3,
+        "pace": "11:00"
+      },
+      "notes": "Slow and relaxed. Time on feet matters more than pace."
+    },
+    {
+      "week": 4,
+      "day": "sun",
+      "kind": "run",
+      "title": "Optional easy run",
+      "run": {
+        "type": "easy",
+        "distance_miles": 2,
+        "pace": "11:00"
+      },
+      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good."
+    },
+    {
+      "week": 5,
+      "day": "tue",
+      "kind": "run",
+      "title": "Easy run with strides",
+      "run": {
+        "type": "easy",
+        "distance_miles": 2.5,
+        "pace": "11:00"
+      },
+      "notes": "Finish with 4 × 20-second strides, walking back between."
+    },
+    {
+      "week": 5,
+      "day": "thu",
+      "kind": "run",
+      "title": "Easy run",
+      "run": {
+        "type": "easy",
+        "distance_miles": 2.5,
+        "pace": "11:00"
+      },
+      "notes": "Conversational pace."
+    },
+    {
+      "week": 5,
+      "day": "sat",
+      "kind": "run",
+      "title": "Long run",
+      "run": {
+        "type": "long",
+        "distance_miles": 4,
+        "pace": "11:00"
+      },
+      "notes": "Slow and relaxed. Time on feet matters more than pace."
+    },
+    {
+      "week": 5,
+      "day": "sun",
+      "kind": "run",
+      "title": "Optional easy run",
+      "run": {
+        "type": "easy",
+        "distance_miles": 2,
+        "pace": "11:00"
+      },
+      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good."
+    },
+    {
+      "week": 6,
+      "day": "tue",
+      "kind": "run",
+      "title": "Easy run with strides",
+      "run": {
+        "type": "easy",
+        "distance_miles": 3,
+        "pace": "11:00"
+      },
+      "notes": "Finish with 4 × 20-second strides, walking back between."
+    },
+    {
+      "week": 6,
+      "day": "thu",
+      "kind": "run",
+      "title": "Easy run",
+      "run": {
+        "type": "easy",
+        "distance_miles": 3,
+        "pace": "11:00"
+      },
+      "notes": "Conversational pace."
+    },
+    {
+      "week": 6,
+      "day": "sat",
+      "kind": "run",
+      "title": "Long run",
+      "run": {
+        "type": "long",
+        "distance_miles": 4.5,
+        "pace": "11:00"
+      },
+      "notes": "Slow and relaxed. Time on feet matters more than pace."
+    },
+    {
+      "week": 6,
+      "day": "sun",
+      "kind": "run",
+      "title": "Optional easy run",
+      "run": {
+        "type": "easy",
+        "distance_miles": 2.5,
+        "pace": "11:00"
+      },
+      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good."
+    },
+    {
+      "week": 7,
+      "day": "tue",
+      "kind": "run",
+      "title": "Easy run with strides",
+      "run": {
+        "type": "easy",
+        "distance_miles": 3,
+        "pace": "11:00"
+      },
+      "notes": "Finish with 6 × 20-second strides, walking back between."
+    },
+    {
+      "week": 7,
+      "day": "thu",
+      "kind": "run",
+      "title": "Easy run",
+      "run": {
+        "type": "easy",
+        "distance_miles": 3,
+        "pace": "11:00"
+      },
+      "notes": "Conversational pace."
+    },
+    {
+      "week": 7,
+      "day": "sat",
+      "kind": "run",
+      "title": "Long run",
+      "run": {
+        "type": "long",
+        "distance_miles": 4.5,
+        "pace": "11:00"
+      },
+      "notes": "Slow and relaxed. Time on feet matters more than pace."
+    },
+    {
+      "week": 7,
+      "day": "sun",
+      "kind": "run",
+      "title": "Optional easy run",
+      "run": {
+        "type": "easy",
+        "distance_miles": 2.5,
+        "pace": "11:00"
+      },
+      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good."
+    },
+    {
+      "week": 8,
+      "day": "tue",
+      "kind": "run",
+      "title": "Easy run with strides",
+      "run": {
+        "type": "easy",
+        "distance_miles": 2,
+        "pace": "11:00"
+      },
+      "notes": "Finish with 6 × 20-second strides, walking back between."
+    },
+    {
+      "week": 8,
+      "day": "thu",
+      "kind": "run",
+      "title": "Easy run",
+      "run": {
+        "type": "easy",
+        "distance_miles": 2,
+        "pace": "11:00"
+      },
+      "notes": "Conversational pace."
+    },
+    {
+      "week": 8,
+      "day": "sat",
+      "kind": "run",
+      "title": "Long run (lighter week)",
+      "run": {
+        "type": "long",
+        "distance_miles": 3.5,
+        "pace": "11:00"
+      },
+      "notes": "Slow and relaxed. Time on feet matters more than pace."
+    },
+    {
+      "week": 8,
+      "day": "sun",
+      "kind": "run",
+      "title": "Optional easy run",
+      "run": {
+        "type": "easy",
+        "distance_miles": 2.5,
+        "pace": "11:00"
+      },
+      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good."
+    },
+    {
+      "week": 9,
+      "day": "tue",
+      "kind": "run",
+      "title": "Easy run with strides",
+      "run": {
+        "type": "easy",
+        "distance_miles": 3,
+        "pace": "11:00"
+      },
+      "notes": "Finish with 6 × 20-second strides, walking back between."
+    },
+    {
+      "week": 9,
+      "day": "thu",
+      "kind": "run",
+      "title": "Easy run",
+      "run": {
+        "type": "easy",
+        "distance_miles": 3,
+        "pace": "11:00"
+      },
+      "notes": "Conversational pace."
+    },
+    {
+      "week": 9,
+      "day": "sat",
+      "kind": "run",
+      "title": "Long run",
+      "run": {
+        "type": "long",
+        "distance_miles": 4.5,
+        "pace": "11:00"
+      },
+      "notes": "Slow and relaxed. Time on feet matters more than pace."
+    },
+    {
+      "week": 9,
+      "day": "sun",
+      "kind": "run",
+      "title": "Optional easy run",
+      "run": {
+        "type": "easy",
+        "distance_miles": 2.5,
+        "pace": "11:00"
+      },
+      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good."
+    },
+    {
+      "week": 10,
+      "day": "tue",
+      "kind": "run",
+      "title": "Easy run with strides",
+      "run": {
+        "type": "easy",
+        "distance_miles": 3,
+        "pace": "11:00"
+      },
+      "notes": "Finish with 6 × 20-second strides, walking back between."
+    },
+    {
+      "week": 10,
+      "day": "thu",
+      "kind": "run",
+      "title": "Easy run",
+      "run": {
+        "type": "easy",
+        "distance_miles": 3,
+        "pace": "11:00"
+      },
+      "notes": "Conversational pace."
+    },
+    {
+      "week": 10,
+      "day": "sat",
+      "kind": "run",
+      "title": "Long run",
+      "run": {
+        "type": "long",
+        "distance_miles": 5,
+        "pace": "11:00"
+      },
+      "notes": "Slow and relaxed. Time on feet matters more than pace."
+    },
+    {
+      "week": 10,
+      "day": "sun",
+      "kind": "run",
+      "title": "Optional easy run",
+      "run": {
+        "type": "easy",
+        "distance_miles": 2.5,
+        "pace": "11:00"
+      },
+      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good."
+    },
+    {
+      "week": 11,
+      "day": "tue",
+      "kind": "run",
+      "title": "Easy run with strides",
+      "run": {
+        "type": "easy",
+        "distance_miles": 3,
+        "pace": "11:00"
+      },
+      "notes": "Finish with 6 × 20-second strides, walking back between."
+    },
+    {
+      "week": 11,
+      "day": "thu",
+      "kind": "run",
+      "title": "Easy run",
+      "run": {
+        "type": "easy",
+        "distance_miles": 3,
+        "pace": "11:00"
+      },
+      "notes": "Conversational pace."
+    },
+    {
+      "week": 11,
+      "day": "sat",
+      "kind": "run",
+      "title": "Long run",
+      "run": {
+        "type": "long",
+        "distance_miles": 5,
+        "pace": "11:00"
+      },
+      "notes": "Slow and relaxed. Time on feet matters more than pace."
+    },
+    {
+      "week": 11,
+      "day": "sun",
+      "kind": "run",
+      "title": "Optional easy run",
+      "run": {
+        "type": "easy",
+        "distance_miles": 2.5,
+        "pace": "11:00"
+      },
+      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good."
+    },
+    {
+      "week": 12,
+      "day": "tue",
+      "kind": "run",
+      "title": "Easy run with strides",
+      "run": {
+        "type": "easy",
+        "distance_miles": 2.5,
+        "pace": "11:00"
+      },
+      "notes": "Finish with 6 × 20-second strides, walking back between."
+    },
+    {
+      "week": 12,
+      "day": "thu",
+      "kind": "run",
+      "title": "Easy run",
+      "run": {
+        "type": "easy",
+        "distance_miles": 2.5,
+        "pace": "11:00"
+      },
+      "notes": "Conversational pace."
+    },
+    {
+      "week": 12,
+      "day": "sat",
+      "kind": "run",
+      "title": "Long run (lighter week)",
+      "run": {
+        "type": "long",
+        "distance_miles": 4,
+        "pace": "11:00"
+      },
+      "notes": "Slow and relaxed. Time on feet matters more than pace."
+    },
+    {
+      "week": 12,
+      "day": "sun",
+      "kind": "run",
+      "title": "Optional easy run",
+      "run": {
+        "type": "easy",
+        "distance_miles": 2.5,
+        "pace": "11:00"
+      },
+      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good."
+    },
+    {
+      "week": 13,
+      "day": "tue",
+      "kind": "run",
+      "title": "Easy run with strides",
+      "run": {
+        "type": "easy",
+        "distance_miles": 2.5,
+        "pace": "10:40"
+      },
+      "notes": "Finish with 4 × 20-second relaxed strides. Saturday is a 5K time trial."
+    },
+    {
+      "week": 13,
+      "day": "thu",
+      "kind": "run",
+      "title": "Easy run",
+      "run": {
+        "type": "easy",
+        "distance_miles": 2.5,
+        "pace": "10:40"
+      },
+      "notes": "Conversational pace."
+    },
+    {
+      "week": 13,
+      "day": "sat",
+      "kind": "run",
+      "title": "5K time trial",
+      "run": {
+        "type": "race",
+        "distance_miles": 3.1
+      },
+      "notes": "Warm up a mile, then run 5K hard and even. Log it on Running as a measured 5K."
+    },
+    {
+      "week": 13,
+      "day": "sun",
+      "kind": "run",
+      "title": "Optional easy run",
+      "run": {
+        "type": "easy",
+        "distance_miles": 2.5,
+        "pace": "10:40"
+      },
+      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good."
+    },
+    {
+      "week": 14,
+      "day": "tue",
+      "kind": "run",
+      "title": "Tempo intervals",
+      "run": {
+        "type": "tempo",
+        "distance_miles": 4.5,
+        "pace": "9:10"
+      },
+      "notes": "1 mile easy, then 2 × 8 minutes at 9:10/mi with 2 minutes easy jog between, then easy to finish. Comfortably hard, not racing."
+    },
+    {
+      "week": 14,
+      "day": "thu",
+      "kind": "run",
+      "title": "Easy run",
+      "run": {
+        "type": "easy",
+        "distance_miles": 3.5,
+        "pace": "10:40"
+      },
+      "notes": "Conversational pace."
+    },
+    {
+      "week": 14,
+      "day": "sat",
+      "kind": "run",
+      "title": "Long run",
+      "run": {
+        "type": "long",
+        "distance_miles": 5.5,
+        "pace": "10:40"
+      },
+      "notes": "Slow and relaxed. Time on feet matters more than pace."
+    },
+    {
+      "week": 14,
+      "day": "sun",
+      "kind": "run",
+      "title": "Optional easy run",
+      "run": {
+        "type": "easy",
+        "distance_miles": 2.5,
+        "pace": "10:40"
+      },
+      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good."
+    },
+    {
+      "week": 15,
+      "day": "tue",
+      "kind": "run",
+      "title": "Tempo intervals",
+      "run": {
+        "type": "tempo",
+        "distance_miles": 4.5,
+        "pace": "9:10"
+      },
+      "notes": "1 mile easy, then 2 × 8 minutes at 9:10/mi with 2 minutes easy jog between, then easy to finish. Comfortably hard, not racing."
+    },
+    {
+      "week": 15,
+      "day": "thu",
+      "kind": "run",
+      "title": "Easy run",
+      "run": {
+        "type": "easy",
+        "distance_miles": 3.5,
+        "pace": "10:40"
+      },
+      "notes": "Conversational pace."
+    },
+    {
+      "week": 15,
+      "day": "sat",
+      "kind": "run",
+      "title": "Long run",
+      "run": {
+        "type": "long",
+        "distance_miles": 5.5,
+        "pace": "10:40"
+      },
+      "notes": "Slow and relaxed. Time on feet matters more than pace."
+    },
+    {
+      "week": 15,
+      "day": "sun",
+      "kind": "run",
+      "title": "Optional easy run",
+      "run": {
+        "type": "easy",
+        "distance_miles": 2.5,
+        "pace": "10:40"
+      },
+      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good."
+    },
+    {
+      "week": 16,
+      "day": "tue",
+      "kind": "run",
+      "title": "Tempo intervals",
+      "run": {
+        "type": "tempo",
+        "distance_miles": 3.5,
+        "pace": "9:10"
+      },
+      "notes": "1 mile easy, then 2 × 8 minutes at 9:10/mi with 2 minutes easy jog between, then easy to finish. Comfortably hard, not racing."
+    },
+    {
+      "week": 16,
+      "day": "thu",
+      "kind": "run",
+      "title": "Easy run",
+      "run": {
+        "type": "easy",
+        "distance_miles": 2.5,
+        "pace": "10:40"
+      },
+      "notes": "Conversational pace."
+    },
+    {
+      "week": 16,
+      "day": "sat",
+      "kind": "run",
+      "title": "Long run (lighter week)",
+      "run": {
+        "type": "long",
+        "distance_miles": 4.5,
+        "pace": "10:40"
+      },
+      "notes": "Slow and relaxed. Time on feet matters more than pace."
+    },
+    {
+      "week": 16,
+      "day": "sun",
+      "kind": "run",
+      "title": "Optional easy run",
+      "run": {
+        "type": "easy",
+        "distance_miles": 3,
+        "pace": "10:40"
+      },
+      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good."
+    },
+    {
+      "week": 17,
+      "day": "tue",
+      "kind": "run",
+      "title": "Tempo intervals",
+      "run": {
+        "type": "tempo",
+        "distance_miles": 4.5,
+        "pace": "9:10"
+      },
+      "notes": "1 mile easy, then 3 × 8 minutes at 9:10/mi with 2 minutes easy jog between, then easy to finish. Comfortably hard, not racing."
+    },
+    {
+      "week": 17,
+      "day": "thu",
+      "kind": "run",
+      "title": "Easy run",
+      "run": {
+        "type": "easy",
+        "distance_miles": 3.5,
+        "pace": "10:40"
+      },
+      "notes": "Conversational pace."
+    },
+    {
+      "week": 17,
+      "day": "sat",
+      "kind": "run",
+      "title": "Long run",
+      "run": {
+        "type": "long",
+        "distance_miles": 6,
+        "pace": "10:40"
+      },
+      "notes": "Slow and relaxed. Time on feet matters more than pace."
+    },
+    {
+      "week": 17,
+      "day": "sun",
+      "kind": "run",
+      "title": "Optional easy run",
+      "run": {
+        "type": "easy",
+        "distance_miles": 3,
+        "pace": "10:40"
+      },
+      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good."
+    },
+    {
+      "week": 18,
+      "day": "tue",
+      "kind": "run",
+      "title": "Tempo intervals",
+      "run": {
+        "type": "tempo",
+        "distance_miles": 4.5,
+        "pace": "9:10"
+      },
+      "notes": "1 mile easy, then 3 × 8 minutes at 9:10/mi with 2 minutes easy jog between, then easy to finish. Comfortably hard, not racing."
+    },
+    {
+      "week": 18,
+      "day": "thu",
+      "kind": "run",
+      "title": "Easy run",
+      "run": {
+        "type": "easy",
+        "distance_miles": 3.5,
+        "pace": "10:40"
+      },
+      "notes": "Conversational pace."
+    },
+    {
+      "week": 18,
+      "day": "sat",
+      "kind": "run",
+      "title": "Long run",
+      "run": {
+        "type": "long",
+        "distance_miles": 6,
+        "pace": "10:40"
+      },
+      "notes": "Slow and relaxed. Time on feet matters more than pace."
+    },
+    {
+      "week": 18,
+      "day": "sun",
+      "kind": "run",
+      "title": "Optional easy run",
+      "run": {
+        "type": "easy",
+        "distance_miles": 3,
+        "pace": "10:40"
+      },
+      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good."
+    },
+    {
+      "week": 19,
+      "day": "tue",
+      "kind": "run",
+      "title": "Tempo intervals",
+      "run": {
+        "type": "tempo",
+        "distance_miles": 4.5,
+        "pace": "9:10"
+      },
+      "notes": "1 mile easy, then 3 × 8 minutes at 9:10/mi with 2 minutes easy jog between, then easy to finish. Comfortably hard, not racing."
+    },
+    {
+      "week": 19,
+      "day": "thu",
+      "kind": "run",
+      "title": "Easy run",
+      "run": {
+        "type": "easy",
+        "distance_miles": 3.5,
+        "pace": "10:40"
+      },
+      "notes": "Conversational pace."
+    },
+    {
+      "week": 19,
+      "day": "sat",
+      "kind": "run",
+      "title": "Long run",
+      "run": {
+        "type": "long",
+        "distance_miles": 6,
+        "pace": "10:40"
+      },
+      "notes": "Slow and relaxed. Time on feet matters more than pace."
+    },
+    {
+      "week": 19,
+      "day": "sun",
+      "kind": "run",
+      "title": "Optional easy run",
+      "run": {
+        "type": "easy",
+        "distance_miles": 3,
+        "pace": "10:40"
+      },
+      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good."
+    },
+    {
+      "week": 20,
+      "day": "tue",
+      "kind": "run",
+      "title": "Tempo intervals",
+      "run": {
+        "type": "tempo",
+        "distance_miles": 3.5,
+        "pace": "8:50"
+      },
+      "notes": "1 mile easy, then 2 × 8 minutes at 8:50/mi with 2 minutes easy jog between, then easy to finish. Comfortably hard, not racing."
+    },
+    {
+      "week": 20,
+      "day": "thu",
+      "kind": "run",
+      "title": "Easy run",
+      "run": {
+        "type": "easy",
+        "distance_miles": 2.5,
+        "pace": "10:40"
+      },
+      "notes": "Conversational pace."
+    },
+    {
+      "week": 20,
+      "day": "sat",
+      "kind": "run",
+      "title": "Long run (lighter week)",
+      "run": {
+        "type": "long",
+        "distance_miles": 5,
+        "pace": "10:40"
+      },
+      "notes": "Slow and relaxed. Time on feet matters more than pace."
+    },
+    {
+      "week": 20,
+      "day": "sun",
+      "kind": "run",
+      "title": "Optional easy run",
+      "run": {
+        "type": "easy",
+        "distance_miles": 3,
+        "pace": "10:40"
+      },
+      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good."
+    },
+    {
+      "week": 21,
+      "day": "tue",
+      "kind": "run",
+      "title": "Tempo intervals",
+      "run": {
+        "type": "tempo",
+        "distance_miles": 4.5,
+        "pace": "8:50"
+      },
+      "notes": "1 mile easy, then 4 × 8 minutes at 8:50/mi with 2 minutes easy jog between, then easy to finish. Comfortably hard, not racing."
+    },
+    {
+      "week": 21,
+      "day": "thu",
+      "kind": "run",
+      "title": "Easy run",
+      "run": {
+        "type": "easy",
+        "distance_miles": 3.5,
+        "pace": "10:40"
+      },
+      "notes": "Conversational pace."
+    },
+    {
+      "week": 21,
+      "day": "sat",
+      "kind": "run",
+      "title": "Long run",
+      "run": {
+        "type": "long",
+        "distance_miles": 6.5,
+        "pace": "10:40"
+      },
+      "notes": "Slow and relaxed. Time on feet matters more than pace."
+    },
+    {
+      "week": 21,
+      "day": "sun",
+      "kind": "run",
+      "title": "Optional easy run",
+      "run": {
+        "type": "easy",
+        "distance_miles": 3,
+        "pace": "10:40"
+      },
+      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good."
+    },
+    {
+      "week": 22,
+      "day": "tue",
+      "kind": "run",
+      "title": "Tempo intervals",
+      "run": {
+        "type": "tempo",
+        "distance_miles": 5,
+        "pace": "8:50"
+      },
+      "notes": "1 mile easy, then 4 × 8 minutes at 8:50/mi with 2 minutes easy jog between, then easy to finish. Comfortably hard, not racing."
+    },
+    {
+      "week": 22,
+      "day": "thu",
+      "kind": "run",
+      "title": "Easy run",
+      "run": {
+        "type": "easy",
+        "distance_miles": 4,
+        "pace": "10:40"
+      },
+      "notes": "Conversational pace."
+    },
+    {
+      "week": 22,
+      "day": "sat",
+      "kind": "run",
+      "title": "Long run",
+      "run": {
+        "type": "long",
+        "distance_miles": 6.5,
+        "pace": "10:40"
+      },
+      "notes": "Slow and relaxed. Time on feet matters more than pace."
+    },
+    {
+      "week": 22,
+      "day": "sun",
+      "kind": "run",
+      "title": "Optional easy run",
+      "run": {
+        "type": "easy",
+        "distance_miles": 3,
+        "pace": "10:40"
+      },
+      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good."
+    },
+    {
+      "week": 23,
+      "day": "tue",
+      "kind": "run",
+      "title": "Tempo intervals",
+      "run": {
+        "type": "tempo",
+        "distance_miles": 5,
+        "pace": "8:50"
+      },
+      "notes": "1 mile easy, then 4 × 8 minutes at 8:50/mi with 2 minutes easy jog between, then easy to finish. Comfortably hard, not racing."
+    },
+    {
+      "week": 23,
+      "day": "thu",
+      "kind": "run",
+      "title": "Easy run",
+      "run": {
+        "type": "easy",
+        "distance_miles": 4,
+        "pace": "10:40"
+      },
+      "notes": "Conversational pace."
+    },
+    {
+      "week": 23,
+      "day": "sat",
+      "kind": "run",
+      "title": "Long run",
+      "run": {
+        "type": "long",
+        "distance_miles": 7,
+        "pace": "10:40"
+      },
+      "notes": "Slow and relaxed. Time on feet matters more than pace."
+    },
+    {
+      "week": 23,
+      "day": "sun",
+      "kind": "run",
+      "title": "Optional easy run",
+      "run": {
+        "type": "easy",
+        "distance_miles": 3,
+        "pace": "10:40"
+      },
+      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good."
+    },
+    {
+      "week": 24,
+      "day": "tue",
+      "kind": "run",
+      "title": "Tempo intervals",
+      "run": {
+        "type": "tempo",
+        "distance_miles": 4,
+        "pace": "8:50"
+      },
+      "notes": "1 mile easy, then 2 × 8 minutes at 8:50/mi with 2 minutes easy jog between, then easy to finish. Comfortably hard, not racing."
+    },
+    {
+      "week": 24,
+      "day": "thu",
+      "kind": "run",
+      "title": "Easy run",
+      "run": {
+        "type": "easy",
+        "distance_miles": 3,
+        "pace": "10:40"
+      },
+      "notes": "Conversational pace."
+    },
+    {
+      "week": 24,
+      "day": "sat",
+      "kind": "run",
+      "title": "Long run (lighter week)",
+      "run": {
+        "type": "long",
+        "distance_miles": 5,
+        "pace": "10:40"
+      },
+      "notes": "Slow and relaxed. Time on feet matters more than pace."
+    },
+    {
+      "week": 24,
+      "day": "sun",
+      "kind": "run",
+      "title": "Optional easy run",
+      "run": {
+        "type": "easy",
+        "distance_miles": 3,
+        "pace": "10:40"
+      },
+      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good."
+    },
+    {
+      "week": 25,
+      "day": "tue",
+      "kind": "run",
+      "title": "Tempo intervals",
+      "run": {
+        "type": "tempo",
+        "distance_miles": 5,
+        "pace": "8:50"
+      },
+      "notes": "1 mile easy, then 4 × 8 minutes at 8:50/mi with 2 minutes easy jog between, then easy to finish. Comfortably hard, not racing."
+    },
+    {
+      "week": 25,
+      "day": "thu",
+      "kind": "run",
+      "title": "Easy run",
+      "run": {
+        "type": "easy",
+        "distance_miles": 4,
+        "pace": "10:40"
+      },
+      "notes": "Conversational pace."
+    },
+    {
+      "week": 25,
+      "day": "sat",
+      "kind": "run",
+      "title": "Long run",
+      "run": {
+        "type": "long",
+        "distance_miles": 7,
+        "pace": "10:40"
+      },
+      "notes": "Slow and relaxed. Time on feet matters more than pace."
+    },
+    {
+      "week": 25,
+      "day": "sun",
+      "kind": "run",
+      "title": "Optional easy run",
+      "run": {
+        "type": "easy",
+        "distance_miles": 3,
+        "pace": "10:40"
+      },
+      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good."
+    },
+    {
+      "week": 26,
+      "day": "tue",
+      "kind": "run",
+      "title": "Easy run with strides",
+      "run": {
+        "type": "easy",
+        "distance_miles": 3,
+        "pace": "10:40"
+      },
+      "notes": "Finish with 4 × 20-second relaxed strides. Saturday is a 5K time trial."
+    },
+    {
+      "week": 26,
+      "day": "thu",
+      "kind": "run",
+      "title": "Easy run",
+      "run": {
+        "type": "easy",
+        "distance_miles": 3,
+        "pace": "10:40"
+      },
+      "notes": "Conversational pace."
+    },
+    {
+      "week": 26,
+      "day": "sat",
+      "kind": "run",
+      "title": "5K time trial",
+      "run": {
+        "type": "race",
+        "distance_miles": 3.1
+      },
+      "notes": "Warm up a mile, then run 5K hard and even. Log it on Running as a measured 5K."
+    },
+    {
+      "week": 26,
+      "day": "sun",
+      "kind": "run",
+      "title": "Optional easy run",
+      "run": {
+        "type": "easy",
+        "distance_miles": 3.5,
+        "pace": "10:40"
+      },
+      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good."
+    },
+    {
+      "week": 27,
+      "day": "tue",
+      "kind": "run",
+      "title": "5K-pace intervals",
+      "run": {
+        "type": "interval",
+        "distance_miles": 5.5,
+        "pace": "8:00"
+      },
+      "notes": "1 mile easy warm-up, then 5 × 800 m at 7:55/mi pace, 400 m jog between, then easy to finish. 8:03/mi is sub-25 pace."
+    },
+    {
+      "week": 27,
+      "day": "thu",
+      "kind": "run",
+      "title": "Easy run",
+      "run": {
+        "type": "easy",
+        "distance_miles": 4,
+        "pace": "10:20"
+      },
+      "notes": "Conversational pace."
+    },
+    {
+      "week": 27,
+      "day": "sat",
+      "kind": "run",
+      "title": "Long run",
+      "run": {
+        "type": "long",
+        "distance_miles": 7.5,
+        "pace": "10:20"
+      },
+      "notes": "Slow and relaxed. Time on feet matters more than pace."
+    },
+    {
+      "week": 27,
+      "day": "sun",
+      "kind": "run",
+      "title": "Optional easy run",
+      "run": {
+        "type": "easy",
+        "distance_miles": 3.5,
+        "pace": "10:20"
+      },
+      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good."
+    },
+    {
+      "week": 28,
+      "day": "tue",
+      "kind": "run",
+      "title": "5K-pace intervals",
+      "run": {
+        "type": "interval",
+        "distance_miles": 4.5,
+        "pace": "8:00"
+      },
+      "notes": "1 mile easy warm-up, then 4 × 400 m at 7:45/mi pace, full recovery, then easy to finish. 8:03/mi is sub-25 pace."
+    },
+    {
+      "week": 28,
+      "day": "thu",
+      "kind": "run",
+      "title": "Easy run",
+      "run": {
+        "type": "easy",
+        "distance_miles": 3,
+        "pace": "10:20"
+      },
+      "notes": "Conversational pace."
+    },
+    {
+      "week": 28,
+      "day": "sat",
+      "kind": "run",
+      "title": "Long run (lighter week)",
+      "run": {
+        "type": "long",
+        "distance_miles": 5.5,
+        "pace": "10:20"
+      },
+      "notes": "Slow and relaxed. Time on feet matters more than pace."
+    },
+    {
+      "week": 28,
+      "day": "sun",
+      "kind": "run",
+      "title": "Optional easy run",
+      "run": {
+        "type": "easy",
+        "distance_miles": 3.5,
+        "pace": "10:20"
+      },
+      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good."
+    },
+    {
+      "week": 29,
+      "day": "tue",
+      "kind": "run",
+      "title": "5K-pace intervals",
+      "run": {
+        "type": "interval",
+        "distance_miles": 5.5,
+        "pace": "8:00"
+      },
+      "notes": "1 mile easy warm-up, then 4 × 1 km at 8:00/mi pace, 2 minutes jog between, then easy to finish. 8:03/mi is sub-25 pace."
+    },
+    {
+      "week": 29,
+      "day": "thu",
+      "kind": "run",
+      "title": "Easy run",
+      "run": {
+        "type": "easy",
+        "distance_miles": 4,
+        "pace": "10:20"
+      },
+      "notes": "Conversational pace."
+    },
+    {
+      "week": 29,
+      "day": "sat",
+      "kind": "run",
+      "title": "Long run",
+      "run": {
+        "type": "long",
+        "distance_miles": 7.5,
+        "pace": "10:20"
+      },
+      "notes": "Slow and relaxed. Time on feet matters more than pace."
+    },
+    {
+      "week": 29,
+      "day": "sun",
+      "kind": "run",
+      "title": "Optional easy run",
+      "run": {
+        "type": "easy",
+        "distance_miles": 3.5,
+        "pace": "10:20"
+      },
+      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good."
+    },
+    {
+      "week": 30,
+      "day": "tue",
+      "kind": "run",
+      "title": "5K-pace intervals",
+      "run": {
+        "type": "interval",
+        "distance_miles": 5.5,
+        "pace": "8:00"
+      },
+      "notes": "1 mile easy warm-up, then 5 × 1 km at 8:00/mi pace, 2 minutes jog between, then easy to finish. 8:03/mi is sub-25 pace."
+    },
+    {
+      "week": 30,
+      "day": "thu",
+      "kind": "run",
+      "title": "Easy run",
+      "run": {
+        "type": "easy",
+        "distance_miles": 4,
+        "pace": "10:20"
+      },
+      "notes": "Conversational pace."
+    },
+    {
+      "week": 30,
+      "day": "sat",
+      "kind": "run",
+      "title": "Long run",
+      "run": {
+        "type": "long",
+        "distance_miles": 8,
+        "pace": "10:20"
+      },
+      "notes": "Slow and relaxed. Time on feet matters more than pace."
+    },
+    {
+      "week": 30,
+      "day": "sun",
+      "kind": "run",
+      "title": "Optional easy run",
+      "run": {
+        "type": "easy",
+        "distance_miles": 3.5,
+        "pace": "10:20"
+      },
+      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good."
+    },
+    {
+      "week": 31,
+      "day": "tue",
+      "kind": "run",
+      "title": "5K-pace intervals",
+      "run": {
+        "type": "interval",
+        "distance_miles": 6,
+        "pace": "8:00"
+      },
+      "notes": "1 mile easy warm-up, then 3 × 1 mile at 8:05/mi, 3 minutes jog between, then easy to finish. 8:03/mi is sub-25 pace."
+    },
+    {
+      "week": 31,
+      "day": "thu",
+      "kind": "run",
+      "title": "Easy run",
+      "run": {
+        "type": "easy",
+        "distance_miles": 4.5,
+        "pace": "10:20"
+      },
+      "notes": "Conversational pace."
+    },
+    {
+      "week": 31,
+      "day": "sat",
+      "kind": "run",
+      "title": "Long run",
+      "run": {
+        "type": "long",
+        "distance_miles": 8,
+        "pace": "10:20"
+      },
+      "notes": "Slow and relaxed. Time on feet matters more than pace."
+    },
+    {
+      "week": 31,
+      "day": "sun",
+      "kind": "run",
+      "title": "Optional easy run",
+      "run": {
+        "type": "easy",
+        "distance_miles": 3.5,
+        "pace": "10:20"
+      },
+      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good."
+    },
+    {
+      "week": 32,
+      "day": "tue",
+      "kind": "run",
+      "title": "5K-pace intervals",
+      "run": {
+        "type": "interval",
+        "distance_miles": 5,
+        "pace": "8:00"
+      },
+      "notes": "1 mile easy warm-up, then 4 × 400 m at 7:45/mi pace, full recovery, then easy to finish. 8:03/mi is sub-25 pace."
+    },
+    {
+      "week": 32,
+      "day": "thu",
+      "kind": "run",
+      "title": "Easy run",
+      "run": {
+        "type": "easy",
+        "distance_miles": 3.5,
+        "pace": "10:20"
+      },
+      "notes": "Conversational pace."
+    },
+    {
+      "week": 32,
+      "day": "sat",
+      "kind": "run",
+      "title": "Long run (lighter week)",
+      "run": {
+        "type": "long",
+        "distance_miles": 6,
+        "pace": "10:20"
+      },
+      "notes": "Slow and relaxed. Time on feet matters more than pace."
+    },
+    {
+      "week": 32,
+      "day": "sun",
+      "kind": "run",
+      "title": "Optional easy run",
+      "run": {
+        "type": "easy",
+        "distance_miles": 3.5,
+        "pace": "10:20"
+      },
+      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good."
+    },
+    {
+      "week": 33,
+      "day": "tue",
+      "kind": "run",
+      "title": "5K-pace intervals",
+      "run": {
+        "type": "interval",
+        "distance_miles": 6,
+        "pace": "8:00"
+      },
+      "notes": "1 mile easy warm-up, then 6 × 800 m at 7:55/mi pace, 400 m jog between, then easy to finish. 8:03/mi is sub-25 pace."
+    },
+    {
+      "week": 33,
+      "day": "thu",
+      "kind": "run",
+      "title": "Easy run",
+      "run": {
+        "type": "easy",
+        "distance_miles": 4.5,
+        "pace": "10:20"
+      },
+      "notes": "Conversational pace."
+    },
+    {
+      "week": 33,
+      "day": "sat",
+      "kind": "run",
+      "title": "Long run",
+      "run": {
+        "type": "long",
+        "distance_miles": 8,
+        "pace": "10:20"
+      },
+      "notes": "Slow and relaxed. Time on feet matters more than pace."
+    },
+    {
+      "week": 33,
+      "day": "sun",
+      "kind": "run",
+      "title": "Optional easy run",
+      "run": {
+        "type": "easy",
+        "distance_miles": 3.5,
+        "pace": "10:20"
+      },
+      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good."
+    },
+    {
+      "week": 34,
+      "day": "tue",
+      "kind": "run",
+      "title": "5K-pace intervals",
+      "run": {
+        "type": "interval",
+        "distance_miles": 6,
+        "pace": "8:00"
+      },
+      "notes": "1 mile easy warm-up, then 4 × 1 km at 8:00/mi pace, 2 minutes jog between, then easy to finish. 8:03/mi is sub-25 pace."
+    },
+    {
+      "week": 34,
+      "day": "thu",
+      "kind": "run",
+      "title": "Easy run",
+      "run": {
+        "type": "easy",
+        "distance_miles": 4.5,
+        "pace": "10:20"
+      },
+      "notes": "Conversational pace."
+    },
+    {
+      "week": 34,
+      "day": "sat",
+      "kind": "run",
+      "title": "Long run",
+      "run": {
+        "type": "long",
+        "distance_miles": 8,
+        "pace": "10:20"
+      },
+      "notes": "Slow and relaxed. Time on feet matters more than pace."
+    },
+    {
+      "week": 34,
+      "day": "sun",
+      "kind": "run",
+      "title": "Optional easy run",
+      "run": {
+        "type": "easy",
+        "distance_miles": 3.5,
+        "pace": "10:20"
+      },
+      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good."
+    },
+    {
+      "week": 35,
+      "day": "tue",
+      "kind": "run",
+      "title": "5K-pace intervals",
+      "run": {
+        "type": "interval",
+        "distance_miles": 6,
+        "pace": "8:00"
+      },
+      "notes": "1 mile easy warm-up, then 5 × 1 km at 8:00/mi pace, 2 minutes jog between, then easy to finish. 8:03/mi is sub-25 pace."
+    },
+    {
+      "week": 35,
+      "day": "thu",
+      "kind": "run",
+      "title": "Easy run",
+      "run": {
+        "type": "easy",
+        "distance_miles": 4.5,
+        "pace": "10:20"
+      },
+      "notes": "Conversational pace."
+    },
+    {
+      "week": 35,
+      "day": "sat",
+      "kind": "run",
+      "title": "Long run",
+      "run": {
+        "type": "long",
+        "distance_miles": 8,
+        "pace": "10:20"
+      },
+      "notes": "Slow and relaxed. Time on feet matters more than pace."
+    },
+    {
+      "week": 35,
+      "day": "sun",
+      "kind": "run",
+      "title": "Optional easy run",
+      "run": {
+        "type": "easy",
+        "distance_miles": 3.5,
+        "pace": "10:20"
+      },
+      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good."
+    },
+    {
+      "week": 36,
+      "day": "tue",
+      "kind": "run",
+      "title": "5K-pace intervals",
+      "run": {
+        "type": "interval",
+        "distance_miles": 5,
+        "pace": "8:00"
+      },
+      "notes": "1 mile easy warm-up, then 4 × 400 m at 7:45/mi pace, full recovery, then easy to finish. 8:03/mi is sub-25 pace."
+    },
+    {
+      "week": 36,
+      "day": "thu",
+      "kind": "run",
+      "title": "Easy run",
+      "run": {
+        "type": "easy",
+        "distance_miles": 3.5,
+        "pace": "10:20"
+      },
+      "notes": "Conversational pace."
+    },
+    {
+      "week": 36,
+      "day": "sat",
+      "kind": "run",
+      "title": "Long run (lighter week)",
+      "run": {
+        "type": "long",
+        "distance_miles": 6,
+        "pace": "10:20"
+      },
+      "notes": "Slow and relaxed. Time on feet matters more than pace."
+    },
+    {
+      "week": 36,
+      "day": "sun",
+      "kind": "run",
+      "title": "Optional easy run",
+      "run": {
+        "type": "easy",
+        "distance_miles": 3.5,
+        "pace": "10:20"
+      },
+      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good."
+    },
+    {
+      "week": 37,
+      "day": "tue",
+      "kind": "run",
+      "title": "5K-pace intervals",
+      "run": {
+        "type": "interval",
+        "distance_miles": 6,
+        "pace": "8:00"
+      },
+      "notes": "1 mile easy warm-up, then 5 × 800 m at 7:55/mi pace, 400 m jog between, then easy to finish. 8:03/mi is sub-25 pace."
+    },
+    {
+      "week": 37,
+      "day": "thu",
+      "kind": "run",
+      "title": "Easy run",
+      "run": {
+        "type": "easy",
+        "distance_miles": 4.5,
+        "pace": "10:20"
+      },
+      "notes": "Conversational pace."
+    },
+    {
+      "week": 37,
+      "day": "sat",
+      "kind": "run",
+      "title": "Long run",
+      "run": {
+        "type": "long",
+        "distance_miles": 8,
+        "pace": "10:20"
+      },
+      "notes": "Slow and relaxed. Time on feet matters more than pace."
+    },
+    {
+      "week": 37,
+      "day": "sun",
+      "kind": "run",
+      "title": "Optional easy run",
+      "run": {
+        "type": "easy",
+        "distance_miles": 3.5,
+        "pace": "10:20"
+      },
+      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good."
+    },
+    {
+      "week": 38,
+      "day": "tue",
+      "kind": "run",
+      "title": "5K-pace intervals",
+      "run": {
+        "type": "interval",
+        "distance_miles": 6,
+        "pace": "8:00"
+      },
+      "notes": "1 mile easy warm-up, then 6 × 800 m at 7:55/mi pace, 400 m jog between, then easy to finish. 8:03/mi is sub-25 pace."
+    },
+    {
+      "week": 38,
+      "day": "thu",
+      "kind": "run",
+      "title": "Easy run",
+      "run": {
+        "type": "easy",
+        "distance_miles": 4.5,
+        "pace": "10:20"
+      },
+      "notes": "Conversational pace."
+    },
+    {
+      "week": 38,
+      "day": "sat",
+      "kind": "run",
+      "title": "Long run",
+      "run": {
+        "type": "long",
+        "distance_miles": 8,
+        "pace": "10:20"
+      },
+      "notes": "Slow and relaxed. Time on feet matters more than pace."
+    },
+    {
+      "week": 38,
+      "day": "sun",
+      "kind": "run",
+      "title": "Optional easy run",
+      "run": {
+        "type": "easy",
+        "distance_miles": 3.5,
+        "pace": "10:20"
+      },
+      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good."
+    },
+    {
+      "week": 39,
+      "day": "tue",
+      "kind": "run",
+      "title": "Easy run with strides",
+      "run": {
+        "type": "easy",
+        "distance_miles": 3.5,
+        "pace": "10:20"
+      },
+      "notes": "Finish with 4 × 20-second relaxed strides. Saturday is a 5K time trial."
+    },
+    {
+      "week": 39,
+      "day": "thu",
+      "kind": "run",
+      "title": "Easy run",
+      "run": {
+        "type": "easy",
+        "distance_miles": 3.5,
+        "pace": "10:20"
+      },
+      "notes": "Conversational pace."
+    },
+    {
+      "week": 39,
+      "day": "sat",
+      "kind": "run",
+      "title": "Final 5K: sub-25 attempt",
+      "run": {
+        "type": "race",
+        "distance_miles": 3.1,
+        "pace": "8:00"
+      },
+      "notes": "Goal: under 25:00. Even splits around 8:00/mi, push the last kilometre. Log it as a measured 5K."
+    }
+  ]
+}

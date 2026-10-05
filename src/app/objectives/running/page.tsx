@@ -45,7 +45,13 @@ export default async function RunningPage({
   const fastest5k = eligible
     .filter((r) => r.benchmark === "5k")
     .sort((a, b) => a.duration_seconds - b.duration_seconds)[0];
-  const tenK = eligible.find((r) => r.benchmark === "10k" && r.kind === "race");
+  // Sub-25:00 over 5 km works out to about 8:03 per mile.
+  const goalPerMile = 1500 / (5000 / M_PER_MILE);
+  const bestPerMile = fastest5k
+    ? fastest5k.duration_seconds / (Number(fastest5k.distance_m) / M_PER_MILE)
+    : null;
+  const clock = (seconds: number) =>
+    `${Math.floor(seconds / 60)}:${String(Math.round(seconds % 60)).padStart(2, "0")}`;
   return (
     <>
       <p className="eyebrow">Objectives / running</p>
@@ -75,10 +81,17 @@ export default async function RunningPage({
           </p>
         </div>
         <div className="panel">
-          <p className="eyebrow">10K race</p>
-          <div className="stat-number">{tenK ? "DONE" : "OPEN"}</div>
+          <p className="eyebrow">5K goal pace</p>
+          <div className="stat-number">
+            {clock(goalPerMile)}
+            <span className="stat-unit">/mi</span>
+          </div>
           <p className="subtle">
-            {tenK ? shortDate(tenK.local_date) : "Record a completed 10K race."}
+            {bestPerMile
+              ? bestPerMile <= goalPerMile
+                ? `Best 5K pace ${clock(bestPerMile)}/mi. Goal met.`
+                : `Best 5K pace ${clock(bestPerMile)}/mi, ${Math.round(bestPerMile - goalPerMile)} s/mi to find.`
+              : "Log a measured 5K to see the gap."}
           </p>
         </div>
       </div>

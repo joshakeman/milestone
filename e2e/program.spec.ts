@@ -28,6 +28,7 @@ test("a program previews, imports, shows today's workout, records and ends", asy
         exercises: [
           { name: "Bench press", sets: 3, reps: 5, weight_lb: 155 },
           { name: "Pull-up", sets: 3, reps: 6, weight_lb: 0, note: "RPE 8" },
+          { name: "Squat", sets: 4, reps: 6, lift: "squat", percent: 70 },
         ],
       },
       {
@@ -67,6 +68,8 @@ test("a program previews, imports, shows today's workout, records and ends", asy
   const todays = page.locator(".todays-workout", { hasText: `${name} lift` });
   await expect(todays).toContainText("Bench press · 3 × 5 @ 155 lb");
   await expect(todays).toContainText("Pull-up · 3 × 6 @ bodyweight · RPE 8");
+  // No squat benchmark on the test account, so 70% of the 185 lb estimate.
+  await expect(todays).toContainText("Squat · 4 × 6 @ 130 lb (70%)");
   await todays.getByRole("link", { name: "Record" }).click();
 
   const form = page.locator("#session-form + div form");

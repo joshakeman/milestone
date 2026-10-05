@@ -114,7 +114,9 @@ export function RunForm({
           <select name="benchmark" defaultValue={current?.benchmark ?? ""}>
             <option value="">Regular run</option>
             <option value="5k">Measured 5K effort</option>
-            <option value="10k">10K race</option>
+            {current?.benchmark === "10k" && (
+              <option value="10k">10K race</option>
+            )}
           </select>
           <small>Duration must cover the benchmark effort itself.</small>
         </label>

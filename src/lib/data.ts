@@ -1,7 +1,14 @@
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { createClient, isConfigured } from "@/lib/supabase/server";
-import { DEFAULT_ORDERS, START, TARGET, ZONE, todayInZone } from "@/lib/domain";
+import {
+  DEFAULT_ORDERS,
+  LIFTS,
+  START,
+  TARGET,
+  ZONE,
+  todayInZone,
+} from "@/lib/domain";
 
 export async function requireCampaign() {
   await connection();
@@ -69,4 +76,31 @@ export async function getOrders(
     .eq("campaign_id", campaignId);
   if (error) throw new Error(error.message);
   return data ?? [];
+}
+
+// Latest recorded benchmark per lift, falling back to the plan's estimate.
+// Program percentages are taken from these.
+export async function getMaxes(
+  campaignId: string,
+  db: Awaited<ReturnType<typeof createClient>>,
+) {
+  const { data, error } = await db
+    .from("strength_entries")
+    .select("lift,benchmark_lb,basis,local_date")
+    .eq("campaign_id", campaignId)
+    .order("local_date", { ascending: false })
+    .order("created_at", { ascending: false });
+  if (error) throw new Error(error.message);
+  return LIFTS.map((lift) => {
+    const latest = data?.find((row) => row.lift === lift.key);
+    return {
+      key: lift.key,
+      name: lift.name,
+      value: latest ? Number(latest.benchmark_lb) : lift.baseline,
+      source: latest ? `${latest.basis} ${latest.local_date}` : "plan estimate",
+    };
+  });
+}
+export function maxesByLift(maxes: Awaited<ReturnType<typeof getMaxes>>) {
+  return Object.fromEntries(maxes.map((m) => [m.key, m.value]));
 }

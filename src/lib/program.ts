@@ -14,8 +14,13 @@ export type LiftTarget = {
   sets: number;
   reps: number;
   weight_lb: number | null;
+  // Percentage of the current max for one of the four campaign lifts.
+  // The weight is worked out when shown, so updated maxes flow through.
+  lift?: string | null;
+  percent?: number | null;
   note: string;
 };
+export const PROGRAM_LIFTS = ["bench", "ohp", "squat", "deadlift"];
 export type RunTarget = {
   type: string;
   distance_miles: number | null;
@@ -64,13 +69,37 @@ function formatWeight(weight: number | null) {
       ? " @ bodyweight"
       : ` @ ${weight} lb`;
 }
+export function roundToPlate(weight: number) {
+  return Math.round(weight / 5) * 5;
+}
+// Fills in weight_lb for percentage targets from the current maxes.
+export function resolveTargets(
+  targets: LiftTarget[],
+  maxes: Record<string, number>,
+): LiftTarget[] {
+  return targets.map((t) =>
+    t.percent != null && t.lift && maxes[t.lift]
+      ? {
+          ...t,
+          weight_lb: Math.max(
+            5,
+            roundToPlate((maxes[t.lift] * t.percent) / 100),
+          ),
+        }
+      : t,
+  );
+}
+export function describeTarget(t: LiftTarget) {
+  const weight =
+    t.percent != null
+      ? t.weight_lb != null
+        ? ` @ ${t.weight_lb} lb (${t.percent}%)`
+        : ` @ ${t.percent}% of ${t.lift} max`
+      : formatWeight(t.weight_lb);
+  return `${t.exercise} ${t.sets} × ${t.reps}${weight}${t.note ? ` (${t.note})` : ""}`;
+}
 export function describeLift(targets: LiftTarget[]) {
-  return targets
-    .map(
-      (t) =>
-        `${t.exercise} ${t.sets} × ${t.reps}${formatWeight(t.weight_lb)}${t.note ? ` (${t.note})` : ""}`,
-    )
-    .join("; ");
+  return targets.map(describeTarget).join("; ");
 }
 export function describeRun(run: RunTarget) {
   const parts = [
@@ -169,11 +198,25 @@ export function parseProgram(
             (weight == null || weight < 0 || weight > 2000)
           )
             errors.push(`${at}: "weight_lb" must be a number from 0 to 2000.`);
+          const lift = e.lift == null ? null : text(e.lift).toLowerCase();
+          const percent = e.percent == null ? null : num(e.percent);
+          if (lift != null && !PROGRAM_LIFTS.includes(lift))
+            errors.push(`${at}: "lift" must be ${PROGRAM_LIFTS.join(", ")}.`);
+          if (e.percent != null) {
+            if (percent == null || percent < 20 || percent > 110)
+              errors.push(`${at}: "percent" must be from 20 to 110.`);
+            if (lift == null)
+              errors.push(`${at}: "percent" needs a "lift" to take it from.`);
+            if (e.weight_lb != null)
+              errors.push(`${at}: use "percent" or "weight_lb", not both.`);
+          }
           targets.push({
             exercise,
             sets: sets ?? 0,
             reps: reps ?? 0,
-            weight_lb: weight,
+            weight_lb: percent != null ? null : weight,
+            lift,
+            percent,
             note: text(e.note).slice(0, 200),
           });
         });
@@ -249,4 +292,22 @@ export function parseProgram(
     program: { name, description, start_date: start, workouts },
     warnings,
   };
+}
+
+// The stored prescription text with percentage weights worked out from the
+// current maxes. Stored text begins with describeLift(targets).
+export function livePrescription(
+  workout: { prescription: string; targets: unknown },
+  maxes: Record<string, number>,
+) {
+  const targets = Array.isArray(workout.targets)
+    ? (workout.targets as LiftTarget[])
+    : [];
+  if (!targets.some((t) => t.percent != null)) return workout.prescription;
+  const original = describeLift(targets);
+  if (!workout.prescription.startsWith(original)) return workout.prescription;
+  return (
+    describeLift(resolveTargets(targets, maxes)) +
+    workout.prescription.slice(original.length)
+  );
 }

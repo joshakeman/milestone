@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { requireCampaign, getOrders } from "@/lib/data";
+import { requireCampaign, getMaxes, getOrders, maxesByLift } from "@/lib/data";
+import { resolveTargets, type LiftTarget } from "@/lib/program";
 import {
   daysBetween,
   evaluateOrders,
@@ -13,7 +14,7 @@ import {
 
 export default async function Home() {
   const { db, campaign, today } = await requireCampaign();
-  const [checkins, runs, lifts, sessions, weekly, versions, programmed] =
+  const [checkins, runs, lifts, sessions, weekly, versions, programmed, maxes] =
     await Promise.all([
       db
         .from("daily_check_ins")
@@ -53,7 +54,9 @@ export default async function Home() {
         .eq("campaign_id", campaign.id)
         .eq("local_date", today)
         .order("position"),
+      getMaxes(campaign.id, db),
     ]);
+  const currentMaxes = maxesByLift(maxes);
   for (const result of [checkins, runs, lifts, sessions, weekly, programmed])
     if (result.error) throw new Error(result.error.message);
   const todayCheckin =
@@ -217,19 +220,14 @@ export default async function Home() {
                         <strong>{w.title}</strong>
                         {Array.isArray(w.targets) && w.targets.length ? (
                           <ul className="target-list">
-                            {(
-                              w.targets as Array<{
-                                exercise: string;
-                                sets: number;
-                                reps: number;
-                                weight_lb: number | null;
-                                note: string;
-                              }>
+                            {resolveTargets(
+                              w.targets as LiftTarget[],
+                              currentMaxes,
                             ).map((t, i) => (
                               <li key={i}>
                                 {t.exercise} · {t.sets} × {t.reps}
                                 {t.weight_lb
-                                  ? ` @ ${t.weight_lb} lb`
+                                  ? ` @ ${t.weight_lb} lb${t.percent != null ? ` (${t.percent}%)` : ""}`
                                   : t.weight_lb === 0
                                     ? " @ bodyweight"
                                     : ""}
@@ -316,7 +314,7 @@ export default async function Home() {
       </div>
       <div className="callout">
         <strong>Campaign objective:</strong> 180 lb · 500 miles · sub-25 5K ·
-        complete a 10K · lift targets by October 4, 2026.
+        lift targets by October 4, 2026.
       </div>
     </>
   );

@@ -1,6 +1,11 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { mondayOf, parseProgram } from "../src/lib/program.ts";
+import {
+  describeLift,
+  mondayOf,
+  parseProgram,
+  resolveTargets,
+} from "../src/lib/program.ts";
 
 const options = { defaultStart: "2026-01-05", campaignEnd: "2026-10-04" };
 const base = {
@@ -111,5 +116,74 @@ test("workouts past the campaign end are a warning, not an error", () => {
 
 test("invalid JSON text is rejected cleanly", () => {
   const result = parseProgram("{not json", options);
-  assert.deepEqual(result, { ok: false, errors: ["The file isn't valid JSON."] });
+  assert.deepEqual(result, {
+    ok: false,
+    errors: ["The file isn't valid JSON."],
+  });
+});
+
+test("percentage targets follow the current max, rounded to 5 lb", () => {
+  const result = parseProgram(
+    {
+      ...base,
+      workouts: [
+        {
+          week: 1,
+          day: "mon",
+          kind: "lift",
+          title: "Squat day",
+          exercises: [
+            { name: "Squat", sets: 4, reps: 6, lift: "squat", percent: 70 },
+          ],
+        },
+      ],
+    },
+    options,
+  );
+  assert.equal(result.ok, true);
+  if (!result.ok) return;
+  const [workout] = result.program.workouts;
+  assert.equal(workout.prescription, "Squat 4 × 6 @ 70% of squat max");
+  const resolved = resolveTargets(workout.targets, { squat: 250 });
+  assert.equal(resolved[0].weight_lb, 175);
+  assert.equal(describeLift(resolved), "Squat 4 × 6 @ 175 lb (70%)");
+  assert.equal(
+    resolveTargets(workout.targets, { squat: 262 })[0].weight_lb,
+    185,
+  );
+});
+
+test("a percentage needs a lift and can't be mixed with a weight", () => {
+  const result = parseProgram(
+    {
+      ...base,
+      workouts: [
+        {
+          week: 1,
+          day: "mon",
+          kind: "lift",
+          title: "Bad",
+          exercises: [
+            { name: "Bench", sets: 3, reps: 5, percent: 70 },
+            { name: "Row", sets: 3, reps: 5, lift: "row", percent: 70 },
+            {
+              name: "Bench",
+              sets: 3,
+              reps: 5,
+              lift: "bench",
+              percent: 70,
+              weight_lb: 100,
+            },
+          ],
+        },
+      ],
+    },
+    options,
+  );
+  assert.equal(result.ok, false);
+  if (result.ok) return;
+  const all = result.errors.join("\n");
+  assert.match(all, /exercise 1: "percent" needs a "lift"/);
+  assert.match(all, /exercise 2: "lift" must be/);
+  assert.match(all, /exercise 3: use "percent" or "weight_lb"/);
 });

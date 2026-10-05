@@ -1,0 +1,4184 @@
+{
+  "format": "campaign-hq-program",
+  "version": 1,
+  "name": "Campaign strength: 39 weeks",
+  "description": "Three full-body days a week (Mon, Wed, Fri) in three 13-week blocks. Each block is three 4-week waves (6s, 5s, 3s, deload) that climb 2.5% per wave, then a test week. Weights are percentages of your current maxes; record new maxes in test weeks (13, 26, 39) and the next block follows them. Home gym: rack, barbell, dumbbells, chin-up bar.",
+  "start_date": "2026-01-05",
+  "workouts": [
+    {
+      "week": 1,
+      "day": "mon",
+      "kind": "lift",
+      "title": "Squat and bench",
+      "exercises": [
+        {
+          "name": "Squat",
+          "lift": "squat",
+          "sets": 4,
+          "reps": 6,
+          "percent": 70,
+          "note": ""
+        },
+        {
+          "name": "Bench press",
+          "lift": "bench",
+          "sets": 4,
+          "reps": 6,
+          "percent": 70,
+          "note": ""
+        },
+        {
+          "name": "One-arm dumbbell row",
+          "sets": 3,
+          "reps": 10,
+          "note": "each arm"
+        },
+        {
+          "name": "Plank",
+          "sets": 3,
+          "reps": 1,
+          "note": "30–45 seconds"
+        }
+      ]
+    },
+    {
+      "week": 1,
+      "day": "wed",
+      "kind": "lift",
+      "title": "Deadlift and press",
+      "exercises": [
+        {
+          "name": "Deadlift",
+          "lift": "deadlift",
+          "sets": 3,
+          "reps": 6,
+          "percent": 70,
+          "note": ""
+        },
+        {
+          "name": "Overhead press",
+          "lift": "ohp",
+          "sets": 4,
+          "reps": 6,
+          "percent": 70,
+          "note": ""
+        },
+        {
+          "name": "Chin-up",
+          "sets": 3,
+          "reps": 6,
+          "weight_lb": 0,
+          "note": "add reps before weight"
+        },
+        {
+          "name": "Bulgarian split squat",
+          "sets": 3,
+          "reps": 8,
+          "note": "each leg, dumbbells"
+        }
+      ]
+    },
+    {
+      "week": 1,
+      "day": "fri",
+      "kind": "lift",
+      "title": "Volume day",
+      "exercises": [
+        {
+          "name": "Squat",
+          "lift": "squat",
+          "sets": 3,
+          "reps": 8,
+          "percent": 62.5
+        },
+        {
+          "name": "Bench press",
+          "lift": "bench",
+          "sets": 4,
+          "reps": 8,
+          "percent": 65
+        },
+        {
+          "name": "Overhead press",
+          "lift": "ohp",
+          "sets": 3,
+          "reps": 8,
+          "percent": 65
+        },
+        {
+          "name": "Romanian deadlift",
+          "lift": "deadlift",
+          "sets": 3,
+          "reps": 8,
+          "percent": 50
+        }
+      ]
+    },
+    {
+      "week": 2,
+      "day": "mon",
+      "kind": "lift",
+      "title": "Squat and bench",
+      "exercises": [
+        {
+          "name": "Squat",
+          "lift": "squat",
+          "sets": 4,
+          "reps": 5,
+          "percent": 75,
+          "note": ""
+        },
+        {
+          "name": "Bench press",
+          "lift": "bench",
+          "sets": 4,
+          "reps": 5,
+          "percent": 75,
+          "note": ""
+        },
+        {
+          "name": "One-arm dumbbell row",
+          "sets": 3,
+          "reps": 10,
+          "note": "each arm"
+        },
+        {
+          "name": "Plank",
+          "sets": 3,
+          "reps": 1,
+          "note": "30–45 seconds"
+        }
+      ]
+    },
+    {
+      "week": 2,
+      "day": "wed",
+      "kind": "lift",
+      "title": "Deadlift and press",
+      "exercises": [
+        {
+          "name": "Deadlift",
+          "lift": "deadlift",
+          "sets": 3,
+          "reps": 5,
+          "percent": 75,
+          "note": ""
+        },
+        {
+          "name": "Overhead press",
+          "lift": "ohp",
+          "sets": 4,
+          "reps": 5,
+          "percent": 75,
+          "note": ""
+        },
+        {
+          "name": "Chin-up",
+          "sets": 3,
+          "reps": 6,
+          "weight_lb": 0,
+          "note": "add reps before weight"
+        },
+        {
+          "name": "Bulgarian split squat",
+          "sets": 3,
+          "reps": 8,
+          "note": "each leg, dumbbells"
+        }
+      ]
+    },
+    {
+      "week": 2,
+      "day": "fri",
+      "kind": "lift",
+      "title": "Volume day",
+      "exercises": [
+        {
+          "name": "Squat",
+          "lift": "squat",
+          "sets": 3,
+          "reps": 8,
+          "percent": 62.5
+        },
+        {
+          "name": "Bench press",
+          "lift": "bench",
+          "sets": 4,
+          "reps": 8,
+          "percent": 65
+        },
+        {
+          "name": "Overhead press",
+          "lift": "ohp",
+          "sets": 3,
+          "reps": 8,
+          "percent": 65
+        },
+        {
+          "name": "Romanian deadlift",
+          "lift": "deadlift",
+          "sets": 3,
+          "reps": 8,
+          "percent": 50
+        }
+      ]
+    },
+    {
+      "week": 3,
+      "day": "mon",
+      "kind": "lift",
+      "title": "Squat and bench",
+      "exercises": [
+        {
+          "name": "Squat",
+          "lift": "squat",
+          "sets": 4,
+          "reps": 3,
+          "percent": 82.5,
+          "note": "last set 1–2 reps in reserve"
+        },
+        {
+          "name": "Bench press",
+          "lift": "bench",
+          "sets": 4,
+          "reps": 3,
+          "percent": 82.5,
+          "note": "last set 1–2 reps in reserve"
+        },
+        {
+          "name": "One-arm dumbbell row",
+          "sets": 3,
+          "reps": 10,
+          "note": "each arm"
+        },
+        {
+          "name": "Plank",
+          "sets": 3,
+          "reps": 1,
+          "note": "30–45 seconds"
+        }
+      ]
+    },
+    {
+      "week": 3,
+      "day": "wed",
+      "kind": "lift",
+      "title": "Deadlift and press",
+      "exercises": [
+        {
+          "name": "Deadlift",
+          "lift": "deadlift",
+          "sets": 3,
+          "reps": 3,
+          "percent": 82.5,
+          "note": "last set 1–2 reps in reserve"
+        },
+        {
+          "name": "Overhead press",
+          "lift": "ohp",
+          "sets": 4,
+          "reps": 3,
+          "percent": 82.5,
+          "note": "last set 1–2 reps in reserve"
+        },
+        {
+          "name": "Chin-up",
+          "sets": 3,
+          "reps": 6,
+          "weight_lb": 0,
+          "note": "add reps before weight"
+        },
+        {
+          "name": "Bulgarian split squat",
+          "sets": 3,
+          "reps": 8,
+          "note": "each leg, dumbbells"
+        }
+      ]
+    },
+    {
+      "week": 3,
+      "day": "fri",
+      "kind": "lift",
+      "title": "Volume day",
+      "exercises": [
+        {
+          "name": "Squat",
+          "lift": "squat",
+          "sets": 3,
+          "reps": 8,
+          "percent": 62.5
+        },
+        {
+          "name": "Bench press",
+          "lift": "bench",
+          "sets": 4,
+          "reps": 8,
+          "percent": 65
+        },
+        {
+          "name": "Overhead press",
+          "lift": "ohp",
+          "sets": 3,
+          "reps": 8,
+          "percent": 65
+        },
+        {
+          "name": "Romanian deadlift",
+          "lift": "deadlift",
+          "sets": 3,
+          "reps": 8,
+          "percent": 50
+        }
+      ]
+    },
+    {
+      "week": 4,
+      "day": "mon",
+      "kind": "lift",
+      "title": "Squat and bench (deload)",
+      "exercises": [
+        {
+          "name": "Squat",
+          "lift": "squat",
+          "sets": 3,
+          "reps": 5,
+          "percent": 60,
+          "note": "deload, crisp and easy"
+        },
+        {
+          "name": "Bench press",
+          "lift": "bench",
+          "sets": 3,
+          "reps": 5,
+          "percent": 60,
+          "note": "deload, crisp and easy"
+        },
+        {
+          "name": "One-arm dumbbell row",
+          "sets": 2,
+          "reps": 10,
+          "note": "each arm"
+        },
+        {
+          "name": "Plank",
+          "sets": 3,
+          "reps": 1,
+          "note": "30–45 seconds"
+        }
+      ]
+    },
+    {
+      "week": 4,
+      "day": "wed",
+      "kind": "lift",
+      "title": "Deadlift and press (deload)",
+      "exercises": [
+        {
+          "name": "Deadlift",
+          "lift": "deadlift",
+          "sets": 2,
+          "reps": 5,
+          "percent": 60,
+          "note": "deload, crisp and easy"
+        },
+        {
+          "name": "Overhead press",
+          "lift": "ohp",
+          "sets": 3,
+          "reps": 5,
+          "percent": 60,
+          "note": "deload, crisp and easy"
+        },
+        {
+          "name": "Chin-up",
+          "sets": 3,
+          "reps": 6,
+          "weight_lb": 0,
+          "note": "add reps before weight"
+        },
+        {
+          "name": "Bulgarian split squat",
+          "sets": 2,
+          "reps": 8,
+          "note": "each leg, dumbbells"
+        }
+      ]
+    },
+    {
+      "week": 4,
+      "day": "fri",
+      "kind": "lift",
+      "title": "Volume day (deload)",
+      "exercises": [
+        {
+          "name": "Squat",
+          "lift": "squat",
+          "sets": 2,
+          "reps": 8,
+          "percent": 52.5,
+          "note": "deload"
+        },
+        {
+          "name": "Bench press",
+          "lift": "bench",
+          "sets": 2,
+          "reps": 8,
+          "percent": 55,
+          "note": "deload"
+        },
+        {
+          "name": "Overhead press",
+          "lift": "ohp",
+          "sets": 2,
+          "reps": 8,
+          "percent": 55,
+          "note": "deload"
+        },
+        {
+          "name": "Romanian deadlift",
+          "lift": "deadlift",
+          "sets": 2,
+          "reps": 8,
+          "percent": 40,
+          "note": "deload"
+        }
+      ]
+    },
+    {
+      "week": 5,
+      "day": "mon",
+      "kind": "lift",
+      "title": "Squat and bench",
+      "exercises": [
+        {
+          "name": "Squat",
+          "lift": "squat",
+          "sets": 4,
+          "reps": 6,
+          "percent": 72.5,
+          "note": ""
+        },
+        {
+          "name": "Bench press",
+          "lift": "bench",
+          "sets": 4,
+          "reps": 6,
+          "percent": 72.5,
+          "note": ""
+        },
+        {
+          "name": "One-arm dumbbell row",
+          "sets": 3,
+          "reps": 10,
+          "note": "each arm"
+        },
+        {
+          "name": "Plank",
+          "sets": 3,
+          "reps": 1,
+          "note": "30–45 seconds"
+        }
+      ]
+    },
+    {
+      "week": 5,
+      "day": "wed",
+      "kind": "lift",
+      "title": "Deadlift and press",
+      "exercises": [
+        {
+          "name": "Deadlift",
+          "lift": "deadlift",
+          "sets": 3,
+          "reps": 6,
+          "percent": 72.5,
+          "note": ""
+        },
+        {
+          "name": "Overhead press",
+          "lift": "ohp",
+          "sets": 4,
+          "reps": 6,
+          "percent": 72.5,
+          "note": ""
+        },
+        {
+          "name": "Chin-up",
+          "sets": 3,
+          "reps": 6,
+          "weight_lb": 0,
+          "note": "add reps before weight"
+        },
+        {
+          "name": "Bulgarian split squat",
+          "sets": 3,
+          "reps": 8,
+          "note": "each leg, dumbbells"
+        }
+      ]
+    },
+    {
+      "week": 5,
+      "day": "fri",
+      "kind": "lift",
+      "title": "Volume day",
+      "exercises": [
+        {
+          "name": "Squat",
+          "lift": "squat",
+          "sets": 3,
+          "reps": 8,
+          "percent": 65
+        },
+        {
+          "name": "Bench press",
+          "lift": "bench",
+          "sets": 4,
+          "reps": 8,
+          "percent": 67.5
+        },
+        {
+          "name": "Overhead press",
+          "lift": "ohp",
+          "sets": 3,
+          "reps": 8,
+          "percent": 67.5
+        },
+        {
+          "name": "Romanian deadlift",
+          "lift": "deadlift",
+          "sets": 3,
+          "reps": 8,
+          "percent": 52.5
+        }
+      ]
+    },
+    {
+      "week": 6,
+      "day": "mon",
+      "kind": "lift",
+      "title": "Squat and bench",
+      "exercises": [
+        {
+          "name": "Squat",
+          "lift": "squat",
+          "sets": 4,
+          "reps": 5,
+          "percent": 77.5,
+          "note": ""
+        },
+        {
+          "name": "Bench press",
+          "lift": "bench",
+          "sets": 4,
+          "reps": 5,
+          "percent": 77.5,
+          "note": ""
+        },
+        {
+          "name": "One-arm dumbbell row",
+          "sets": 3,
+          "reps": 10,
+          "note": "each arm"
+        },
+        {
+          "name": "Plank",
+          "sets": 3,
+          "reps": 1,
+          "note": "30–45 seconds"
+        }
+      ]
+    },
+    {
+      "week": 6,
+      "day": "wed",
+      "kind": "lift",
+      "title": "Deadlift and press",
+      "exercises": [
+        {
+          "name": "Deadlift",
+          "lift": "deadlift",
+          "sets": 3,
+          "reps": 5,
+          "percent": 77.5,
+          "note": ""
+        },
+        {
+          "name": "Overhead press",
+          "lift": "ohp",
+          "sets": 4,
+          "reps": 5,
+          "percent": 77.5,
+          "note": ""
+        },
+        {
+          "name": "Chin-up",
+          "sets": 3,
+          "reps": 6,
+          "weight_lb": 0,
+          "note": "add reps before weight"
+        },
+        {
+          "name": "Bulgarian split squat",
+          "sets": 3,
+          "reps": 8,
+          "note": "each leg, dumbbells"
+        }
+      ]
+    },
+    {
+      "week": 6,
+      "day": "fri",
+      "kind": "lift",
+      "title": "Volume day",
+      "exercises": [
+        {
+          "name": "Squat",
+          "lift": "squat",
+          "sets": 3,
+          "reps": 8,
+          "percent": 65
+        },
+        {
+          "name": "Bench press",
+          "lift": "bench",
+          "sets": 4,
+          "reps": 8,
+          "percent": 67.5
+        },
+        {
+          "name": "Overhead press",
+          "lift": "ohp",
+          "sets": 3,
+          "reps": 8,
+          "percent": 67.5
+        },
+        {
+          "name": "Romanian deadlift",
+          "lift": "deadlift",
+          "sets": 3,
+          "reps": 8,
+          "percent": 52.5
+        }
+      ]
+    },
+    {
+      "week": 7,
+      "day": "mon",
+      "kind": "lift",
+      "title": "Squat and bench",
+      "exercises": [
+        {
+          "name": "Squat",
+          "lift": "squat",
+          "sets": 4,
+          "reps": 3,
+          "percent": 85,
+          "note": "last set 1–2 reps in reserve"
+        },
+        {
+          "name": "Bench press",
+          "lift": "bench",
+          "sets": 4,
+          "reps": 3,
+          "percent": 85,
+          "note": "last set 1–2 reps in reserve"
+        },
+        {
+          "name": "One-arm dumbbell row",
+          "sets": 3,
+          "reps": 10,
+          "note": "each arm"
+        },
+        {
+          "name": "Plank",
+          "sets": 3,
+          "reps": 1,
+          "note": "30–45 seconds"
+        }
+      ]
+    },
+    {
+      "week": 7,
+      "day": "wed",
+      "kind": "lift",
+      "title": "Deadlift and press",
+      "exercises": [
+        {
+          "name": "Deadlift",
+          "lift": "deadlift",
+          "sets": 3,
+          "reps": 3,
+          "percent": 85,
+          "note": "last set 1–2 reps in reserve"
+        },
+        {
+          "name": "Overhead press",
+          "lift": "ohp",
+          "sets": 4,
+          "reps": 3,
+          "percent": 85,
+          "note": "last set 1–2 reps in reserve"
+        },
+        {
+          "name": "Chin-up",
+          "sets": 3,
+          "reps": 6,
+          "weight_lb": 0,
+          "note": "add reps before weight"
+        },
+        {
+          "name": "Bulgarian split squat",
+          "sets": 3,
+          "reps": 8,
+          "note": "each leg, dumbbells"
+        }
+      ]
+    },
+    {
+      "week": 7,
+      "day": "fri",
+      "kind": "lift",
+      "title": "Volume day",
+      "exercises": [
+        {
+          "name": "Squat",
+          "lift": "squat",
+          "sets": 3,
+          "reps": 8,
+          "percent": 65
+        },
+        {
+          "name": "Bench press",
+          "lift": "bench",
+          "sets": 4,
+          "reps": 8,
+          "percent": 67.5
+        },
+        {
+          "name": "Overhead press",
+          "lift": "ohp",
+          "sets": 3,
+          "reps": 8,
+          "percent": 67.5
+        },
+        {
+          "name": "Romanian deadlift",
+          "lift": "deadlift",
+          "sets": 3,
+          "reps": 8,
+          "percent": 52.5
+        }
+      ]
+    },
+    {
+      "week": 8,
+      "day": "mon",
+      "kind": "lift",
+      "title": "Squat and bench (deload)",
+      "exercises": [
+        {
+          "name": "Squat",
+          "lift": "squat",
+          "sets": 3,
+          "reps": 5,
+          "percent": 60,
+          "note": "deload, crisp and easy"
+        },
+        {
+          "name": "Bench press",
+          "lift": "bench",
+          "sets": 3,
+          "reps": 5,
+          "percent": 60,
+          "note": "deload, crisp and easy"
+        },
+        {
+          "name": "One-arm dumbbell row",
+          "sets": 2,
+          "reps": 10,
+          "note": "each arm"
+        },
+        {
+          "name": "Plank",
+          "sets": 3,
+          "reps": 1,
+          "note": "30–45 seconds"
+        }
+      ]
+    },
+    {
+      "week": 8,
+      "day": "wed",
+      "kind": "lift",
+      "title": "Deadlift and press (deload)",
+      "exercises": [
+        {
+          "name": "Deadlift",
+          "lift": "deadlift",
+          "sets": 2,
+          "reps": 5,
+          "percent": 60,
+          "note": "deload, crisp and easy"
+        },
+        {
+          "name": "Overhead press",
+          "lift": "ohp",
+          "sets": 3,
+          "reps": 5,
+          "percent": 60,
+          "note": "deload, crisp and easy"
+        },
+        {
+          "name": "Chin-up",
+          "sets": 3,
+          "reps": 6,
+          "weight_lb": 0,
+          "note": "add reps before weight"
+        },
+        {
+          "name": "Bulgarian split squat",
+          "sets": 2,
+          "reps": 8,
+          "note": "each leg, dumbbells"
+        }
+      ]
+    },
+    {
+      "week": 8,
+      "day": "fri",
+      "kind": "lift",
+      "title": "Volume day (deload)",
+      "exercises": [
+        {
+          "name": "Squat",
+          "lift": "squat",
+          "sets": 2,
+          "reps": 8,
+          "percent": 52.5,
+          "note": "deload"
+        },
+        {
+          "name": "Bench press",
+          "lift": "bench",
+          "sets": 2,
+          "reps": 8,
+          "percent": 55,
+          "note": "deload"
+        },
+        {
+          "name": "Overhead press",
+          "lift": "ohp",
+          "sets": 2,
+          "reps": 8,
+          "percent": 55,
+          "note": "deload"
+        },
+        {
+          "name": "Romanian deadlift",
+          "lift": "deadlift",
+          "sets": 2,
+          "reps": 8,
+          "percent": 40,
+          "note": "deload"
+        }
+      ]
+    },
+    {
+      "week": 9,
+      "day": "mon",
+      "kind": "lift",
+      "title": "Squat and bench",
+      "exercises": [
+        {
+          "name": "Squat",
+          "lift": "squat",
+          "sets": 4,
+          "reps": 6,
+          "percent": 75,
+          "note": ""
+        },
+        {
+          "name": "Bench press",
+          "lift": "bench",
+          "sets": 4,
+          "reps": 6,
+          "percent": 75,
+          "note": ""
+        },
+        {
+          "name": "One-arm dumbbell row",
+          "sets": 3,
+          "reps": 10,
+          "note": "each arm"
+        },
+        {
+          "name": "Plank",
+          "sets": 3,
+          "reps": 1,
+          "note": "30–45 seconds"
+        }
+      ]
+    },
+    {
+      "week": 9,
+      "day": "wed",
+      "kind": "lift",
+      "title": "Deadlift and press",
+      "exercises": [
+        {
+          "name": "Deadlift",
+          "lift": "deadlift",
+          "sets": 3,
+          "reps": 6,
+          "percent": 75,
+          "note": ""
+        },
+        {
+          "name": "Overhead press",
+          "lift": "ohp",
+          "sets": 4,
+          "reps": 6,
+          "percent": 75,
+          "note": ""
+        },
+        {
+          "name": "Chin-up",
+          "sets": 3,
+          "reps": 6,
+          "weight_lb": 0,
+          "note": "add reps before weight"
+        },
+        {
+          "name": "Bulgarian split squat",
+          "sets": 3,
+          "reps": 8,
+          "note": "each leg, dumbbells"
+        }
+      ]
+    },
+    {
+      "week": 9,
+      "day": "fri",
+      "kind": "lift",
+      "title": "Volume day",
+      "exercises": [
+        {
+          "name": "Squat",
+          "lift": "squat",
+          "sets": 3,
+          "reps": 8,
+          "percent": 67.5
+        },
+        {
+          "name": "Bench press",
+          "lift": "bench",
+          "sets": 4,
+          "reps": 8,
+          "percent": 70
+        },
+        {
+          "name": "Overhead press",
+          "lift": "ohp",
+          "sets": 3,
+          "reps": 8,
+          "percent": 70
+        },
+        {
+          "name": "Romanian deadlift",
+          "lift": "deadlift",
+          "sets": 3,
+          "reps": 8,
+          "percent": 55
+        }
+      ]
+    },
+    {
+      "week": 10,
+      "day": "mon",
+      "kind": "lift",
+      "title": "Squat and bench",
+      "exercises": [
+        {
+          "name": "Squat",
+          "lift": "squat",
+          "sets": 4,
+          "reps": 5,
+          "percent": 80,
+          "note": ""
+        },
+        {
+          "name": "Bench press",
+          "lift": "bench",
+          "sets": 4,
+          "reps": 5,
+          "percent": 80,
+          "note": ""
+        },
+        {
+          "name": "One-arm dumbbell row",
+          "sets": 3,
+          "reps": 10,
+          "note": "each arm"
+        },
+        {
+          "name": "Plank",
+          "sets": 3,
+          "reps": 1,
+          "note": "30–45 seconds"
+        }
+      ]
+    },
+    {
+      "week": 10,
+      "day": "wed",
+      "kind": "lift",
+      "title": "Deadlift and press",
+      "exercises": [
+        {
+          "name": "Deadlift",
+          "lift": "deadlift",
+          "sets": 3,
+          "reps": 5,
+          "percent": 80,
+          "note": ""
+        },
+        {
+          "name": "Overhead press",
+          "lift": "ohp",
+          "sets": 4,
+          "reps": 5,
+          "percent": 80,
+          "note": ""
+        },
+        {
+          "name": "Chin-up",
+          "sets": 3,
+          "reps": 6,
+          "weight_lb": 0,
+          "note": "add reps before weight"
+        },
+        {
+          "name": "Bulgarian split squat",
+          "sets": 3,
+          "reps": 8,
+          "note": "each leg, dumbbells"
+        }
+      ]
+    },
+    {
+      "week": 10,
+      "day": "fri",
+      "kind": "lift",
+      "title": "Volume day",
+      "exercises": [
+        {
+          "name": "Squat",
+          "lift": "squat",
+          "sets": 3,
+          "reps": 8,
+          "percent": 67.5
+        },
+        {
+          "name": "Bench press",
+          "lift": "bench",
+          "sets": 4,
+          "reps": 8,
+          "percent": 70
+        },
+        {
+          "name": "Overhead press",
+          "lift": "ohp",
+          "sets": 3,
+          "reps": 8,
+          "percent": 70
+        },
+        {
+          "name": "Romanian deadlift",
+          "lift": "deadlift",
+          "sets": 3,
+          "reps": 8,
+          "percent": 55
+        }
+      ]
+    },
+    {
+      "week": 11,
+      "day": "mon",
+      "kind": "lift",
+      "title": "Squat and bench",
+      "exercises": [
+        {
+          "name": "Squat",
+          "lift": "squat",
+          "sets": 4,
+          "reps": 3,
+          "percent": 87.5,
+          "note": "last set 1–2 reps in reserve"
+        },
+        {
+          "name": "Bench press",
+          "lift": "bench",
+          "sets": 4,
+          "reps": 3,
+          "percent": 87.5,
+          "note": "last set 1–2 reps in reserve"
+        },
+        {
+          "name": "One-arm dumbbell row",
+          "sets": 3,
+          "reps": 10,
+          "note": "each arm"
+        },
+        {
+          "name": "Plank",
+          "sets": 3,
+          "reps": 1,
+          "note": "30–45 seconds"
+        }
+      ]
+    },
+    {
+      "week": 11,
+      "day": "wed",
+      "kind": "lift",
+      "title": "Deadlift and press",
+      "exercises": [
+        {
+          "name": "Deadlift",
+          "lift": "deadlift",
+          "sets": 3,
+          "reps": 3,
+          "percent": 87.5,
+          "note": "last set 1–2 reps in reserve"
+        },
+        {
+          "name": "Overhead press",
+          "lift": "ohp",
+          "sets": 4,
+          "reps": 3,
+          "percent": 87.5,
+          "note": "last set 1–2 reps in reserve"
+        },
+        {
+          "name": "Chin-up",
+          "sets": 3,
+          "reps": 6,
+          "weight_lb": 0,
+          "note": "add reps before weight"
+        },
+        {
+          "name": "Bulgarian split squat",
+          "sets": 3,
+          "reps": 8,
+          "note": "each leg, dumbbells"
+        }
+      ]
+    },
+    {
+      "week": 11,
+      "day": "fri",
+      "kind": "lift",
+      "title": "Volume day",
+      "exercises": [
+        {
+          "name": "Squat",
+          "lift": "squat",
+          "sets": 3,
+          "reps": 8,
+          "percent": 67.5
+        },
+        {
+          "name": "Bench press",
+          "lift": "bench",
+          "sets": 4,
+          "reps": 8,
+          "percent": 70
+        },
+        {
+          "name": "Overhead press",
+          "lift": "ohp",
+          "sets": 3,
+          "reps": 8,
+          "percent": 70
+        },
+        {
+          "name": "Romanian deadlift",
+          "lift": "deadlift",
+          "sets": 3,
+          "reps": 8,
+          "percent": 55
+        }
+      ]
+    },
+    {
+      "week": 12,
+      "day": "mon",
+      "kind": "lift",
+      "title": "Squat and bench (deload)",
+      "exercises": [
+        {
+          "name": "Squat",
+          "lift": "squat",
+          "sets": 3,
+          "reps": 5,
+          "percent": 60,
+          "note": "deload, crisp and easy"
+        },
+        {
+          "name": "Bench press",
+          "lift": "bench",
+          "sets": 3,
+          "reps": 5,
+          "percent": 60,
+          "note": "deload, crisp and easy"
+        },
+        {
+          "name": "One-arm dumbbell row",
+          "sets": 2,
+          "reps": 10,
+          "note": "each arm"
+        },
+        {
+          "name": "Plank",
+          "sets": 3,
+          "reps": 1,
+          "note": "30–45 seconds"
+        }
+      ]
+    },
+    {
+      "week": 12,
+      "day": "wed",
+      "kind": "lift",
+      "title": "Deadlift and press (deload)",
+      "exercises": [
+        {
+          "name": "Deadlift",
+          "lift": "deadlift",
+          "sets": 2,
+          "reps": 5,
+          "percent": 60,
+          "note": "deload, crisp and easy"
+        },
+        {
+          "name": "Overhead press",
+          "lift": "ohp",
+          "sets": 3,
+          "reps": 5,
+          "percent": 60,
+          "note": "deload, crisp and easy"
+        },
+        {
+          "name": "Chin-up",
+          "sets": 3,
+          "reps": 6,
+          "weight_lb": 0,
+          "note": "add reps before weight"
+        },
+        {
+          "name": "Bulgarian split squat",
+          "sets": 2,
+          "reps": 8,
+          "note": "each leg, dumbbells"
+        }
+      ]
+    },
+    {
+      "week": 12,
+      "day": "fri",
+      "kind": "lift",
+      "title": "Volume day (deload)",
+      "exercises": [
+        {
+          "name": "Squat",
+          "lift": "squat",
+          "sets": 2,
+          "reps": 8,
+          "percent": 52.5,
+          "note": "deload"
+        },
+        {
+          "name": "Bench press",
+          "lift": "bench",
+          "sets": 2,
+          "reps": 8,
+          "percent": 55,
+          "note": "deload"
+        },
+        {
+          "name": "Overhead press",
+          "lift": "ohp",
+          "sets": 2,
+          "reps": 8,
+          "percent": 55,
+          "note": "deload"
+        },
+        {
+          "name": "Romanian deadlift",
+          "lift": "deadlift",
+          "sets": 2,
+          "reps": 8,
+          "percent": 40,
+          "note": "deload"
+        }
+      ]
+    },
+    {
+      "week": 13,
+      "day": "mon",
+      "kind": "lift",
+      "title": "Test day: squat and bench",
+      "exercises": [
+        {
+          "name": "Squat",
+          "lift": "squat",
+          "sets": 1,
+          "reps": 3,
+          "percent": 85,
+          "note": "then work up to a heavy single"
+        },
+        {
+          "name": "Bench press",
+          "lift": "bench",
+          "sets": 1,
+          "reps": 3,
+          "percent": 85,
+          "note": "then work up to a heavy single"
+        }
+      ],
+      "notes": "Warm up, then work up in small jumps to a heavy single you could repeat once more. Record it on the Strength page as a tested max so the next block uses it."
+    },
+    {
+      "week": 13,
+      "day": "wed",
+      "kind": "lift",
+      "title": "Test day: deadlift and press",
+      "exercises": [
+        {
+          "name": "Deadlift",
+          "lift": "deadlift",
+          "sets": 1,
+          "reps": 3,
+          "percent": 85,
+          "note": "then work up to a heavy single"
+        },
+        {
+          "name": "Overhead press",
+          "lift": "ohp",
+          "sets": 1,
+          "reps": 3,
+          "percent": 85,
+          "note": "then work up to a heavy single"
+        }
+      ],
+      "notes": "Warm up, then work up in small jumps to a heavy single you could repeat once more. Record it on the Strength page as a tested max so the next block uses it."
+    },
+    {
+      "week": 13,
+      "day": "fri",
+      "kind": "lift",
+      "title": "Light full body",
+      "exercises": [
+        {
+          "name": "Squat",
+          "lift": "squat",
+          "sets": 2,
+          "reps": 5,
+          "percent": 60
+        },
+        {
+          "name": "Bench press",
+          "lift": "bench",
+          "sets": 2,
+          "reps": 5,
+          "percent": 60
+        },
+        {
+          "name": "Chin-up",
+          "sets": 2,
+          "reps": 6,
+          "weight_lb": 0
+        }
+      ],
+      "notes": "Easy session. Next week starts a new block from your new maxes."
+    },
+    {
+      "week": 14,
+      "day": "mon",
+      "kind": "lift",
+      "title": "Squat and bench",
+      "exercises": [
+        {
+          "name": "Squat",
+          "lift": "squat",
+          "sets": 4,
+          "reps": 6,
+          "percent": 70,
+          "note": ""
+        },
+        {
+          "name": "Bench press",
+          "lift": "bench",
+          "sets": 4,
+          "reps": 6,
+          "percent": 70,
+          "note": ""
+        },
+        {
+          "name": "One-arm dumbbell row",
+          "sets": 3,
+          "reps": 10,
+          "note": "each arm"
+        },
+        {
+          "name": "Plank",
+          "sets": 3,
+          "reps": 1,
+          "note": "30–45 seconds"
+        }
+      ]
+    },
+    {
+      "week": 14,
+      "day": "wed",
+      "kind": "lift",
+      "title": "Deadlift and press",
+      "exercises": [
+        {
+          "name": "Deadlift",
+          "lift": "deadlift",
+          "sets": 3,
+          "reps": 6,
+          "percent": 70,
+          "note": ""
+        },
+        {
+          "name": "Overhead press",
+          "lift": "ohp",
+          "sets": 4,
+          "reps": 6,
+          "percent": 70,
+          "note": ""
+        },
+        {
+          "name": "Chin-up",
+          "sets": 3,
+          "reps": 6,
+          "weight_lb": 0,
+          "note": "add reps before weight"
+        },
+        {
+          "name": "Bulgarian split squat",
+          "sets": 3,
+          "reps": 8,
+          "note": "each leg, dumbbells"
+        }
+      ]
+    },
+    {
+      "week": 14,
+      "day": "fri",
+      "kind": "lift",
+      "title": "Volume day",
+      "exercises": [
+        {
+          "name": "Squat",
+          "lift": "squat",
+          "sets": 3,
+          "reps": 8,
+          "percent": 62.5
+        },
+        {
+          "name": "Bench press",
+          "lift": "bench",
+          "sets": 4,
+          "reps": 8,
+          "percent": 65
+        },
+        {
+          "name": "Overhead press",
+          "lift": "ohp",
+          "sets": 3,
+          "reps": 8,
+          "percent": 65
+        },
+        {
+          "name": "Romanian deadlift",
+          "lift": "deadlift",
+          "sets": 3,
+          "reps": 8,
+          "percent": 50
+        }
+      ]
+    },
+    {
+      "week": 15,
+      "day": "mon",
+      "kind": "lift",
+      "title": "Squat and bench",
+      "exercises": [
+        {
+          "name": "Squat",
+          "lift": "squat",
+          "sets": 4,
+          "reps": 5,
+          "percent": 75,
+          "note": ""
+        },
+        {
+          "name": "Bench press",
+          "lift": "bench",
+          "sets": 4,
+          "reps": 5,
+          "percent": 75,
+          "note": ""
+        },
+        {
+          "name": "One-arm dumbbell row",
+          "sets": 3,
+          "reps": 10,
+          "note": "each arm"
+        },
+        {
+          "name": "Plank",
+          "sets": 3,
+          "reps": 1,
+          "note": "30–45 seconds"
+        }
+      ]
+    },
+    {
+      "week": 15,
+      "day": "wed",
+      "kind": "lift",
+      "title": "Deadlift and press",
+      "exercises": [
+        {
+          "name": "Deadlift",
+          "lift": "deadlift",
+          "sets": 3,
+          "reps": 5,
+          "percent": 75,
+          "note": ""
+        },
+        {
+          "name": "Overhead press",
+          "lift": "ohp",
+          "sets": 4,
+          "reps": 5,
+          "percent": 75,
+          "note": ""
+        },
+        {
+          "name": "Chin-up",
+          "sets": 3,
+          "reps": 6,
+          "weight_lb": 0,
+          "note": "add reps before weight"
+        },
+        {
+          "name": "Bulgarian split squat",
+          "sets": 3,
+          "reps": 8,
+          "note": "each leg, dumbbells"
+        }
+      ]
+    },
+    {
+      "week": 15,
+      "day": "fri",
+      "kind": "lift",
+      "title": "Volume day",
+      "exercises": [
+        {
+          "name": "Squat",
+          "lift": "squat",
+          "sets": 3,
+          "reps": 8,
+          "percent": 62.5
+        },
+        {
+          "name": "Bench press",
+          "lift": "bench",
+          "sets": 4,
+          "reps": 8,
+          "percent": 65
+        },
+        {
+          "name": "Overhead press",
+          "lift": "ohp",
+          "sets": 3,
+          "reps": 8,
+          "percent": 65
+        },
+        {
+          "name": "Romanian deadlift",
+          "lift": "deadlift",
+          "sets": 3,
+          "reps": 8,
+          "percent": 50
+        }
+      ]
+    },
+    {
+      "week": 16,
+      "day": "mon",
+      "kind": "lift",
+      "title": "Squat and bench",
+      "exercises": [
+        {
+          "name": "Squat",
+          "lift": "squat",
+          "sets": 4,
+          "reps": 3,
+          "percent": 82.5,
+          "note": "last set 1–2 reps in reserve"
+        },
+        {
+          "name": "Bench press",
+          "lift": "bench",
+          "sets": 4,
+          "reps": 3,
+          "percent": 82.5,
+          "note": "last set 1–2 reps in reserve"
+        },
+        {
+          "name": "One-arm dumbbell row",
+          "sets": 3,
+          "reps": 10,
+          "note": "each arm"
+        },
+        {
+          "name": "Plank",
+          "sets": 3,
+          "reps": 1,
+          "note": "30–45 seconds"
+        }
+      ]
+    },
+    {
+      "week": 16,
+      "day": "wed",
+      "kind": "lift",
+      "title": "Deadlift and press",
+      "exercises": [
+        {
+          "name": "Deadlift",
+          "lift": "deadlift",
+          "sets": 3,
+          "reps": 3,
+          "percent": 82.5,
+          "note": "last set 1–2 reps in reserve"
+        },
+        {
+          "name": "Overhead press",
+          "lift": "ohp",
+          "sets": 4,
+          "reps": 3,
+          "percent": 82.5,
+          "note": "last set 1–2 reps in reserve"
+        },
+        {
+          "name": "Chin-up",
+          "sets": 3,
+          "reps": 6,
+          "weight_lb": 0,
+          "note": "add reps before weight"
+        },
+        {
+          "name": "Bulgarian split squat",
+          "sets": 3,
+          "reps": 8,
+          "note": "each leg, dumbbells"
+        }
+      ]
+    },
+    {
+      "week": 16,
+      "day": "fri",
+      "kind": "lift",
+      "title": "Volume day",
+      "exercises": [
+        {
+          "name": "Squat",
+          "lift": "squat",
+          "sets": 3,
+          "reps": 8,
+          "percent": 62.5
+        },
+        {
+          "name": "Bench press",
+          "lift": "bench",
+          "sets": 4,
+          "reps": 8,
+          "percent": 65
+        },
+        {
+          "name": "Overhead press",
+          "lift": "ohp",
+          "sets": 3,
+          "reps": 8,
+          "percent": 65
+        },
+        {
+          "name": "Romanian deadlift",
+          "lift": "deadlift",
+          "sets": 3,
+          "reps": 8,
+          "percent": 50
+        }
+      ]
+    },
+    {
+      "week": 17,
+      "day": "mon",
+      "kind": "lift",
+      "title": "Squat and bench (deload)",
+      "exercises": [
+        {
+          "name": "Squat",
+          "lift": "squat",
+          "sets": 3,
+          "reps": 5,
+          "percent": 60,
+          "note": "deload, crisp and easy"
+        },
+        {
+          "name": "Bench press",
+          "lift": "bench",
+          "sets": 3,
+          "reps": 5,
+          "percent": 60,
+          "note": "deload, crisp and easy"
+        },
+        {
+          "name": "One-arm dumbbell row",
+          "sets": 2,
+          "reps": 10,
+          "note": "each arm"
+        },
+        {
+          "name": "Plank",
+          "sets": 3,
+          "reps": 1,
+          "note": "30–45 seconds"
+        }
+      ]
+    },
+    {
+      "week": 17,
+      "day": "wed",
+      "kind": "lift",
+      "title": "Deadlift and press (deload)",
+      "exercises": [
+        {
+          "name": "Deadlift",
+          "lift": "deadlift",
+          "sets": 2,
+          "reps": 5,
+          "percent": 60,
+          "note": "deload, crisp and easy"
+        },
+        {
+          "name": "Overhead press",
+          "lift": "ohp",
+          "sets": 3,
+          "reps": 5,
+          "percent": 60,
+          "note": "deload, crisp and easy"
+        },
+        {
+          "name": "Chin-up",
+          "sets": 3,
+          "reps": 6,
+          "weight_lb": 0,
+          "note": "add reps before weight"
+        },
+        {
+          "name": "Bulgarian split squat",
+          "sets": 2,
+          "reps": 8,
+          "note": "each leg, dumbbells"
+        }
+      ]
+    },
+    {
+      "week": 17,
+      "day": "fri",
+      "kind": "lift",
+      "title": "Volume day (deload)",
+      "exercises": [
+        {
+          "name": "Squat",
+          "lift": "squat",
+          "sets": 2,
+          "reps": 8,
+          "percent": 52.5,
+          "note": "deload"
+        },
+        {
+          "name": "Bench press",
+          "lift": "bench",
+          "sets": 2,
+          "reps": 8,
+          "percent": 55,
+          "note": "deload"
+        },
+        {
+          "name": "Overhead press",
+          "lift": "ohp",
+          "sets": 2,
+          "reps": 8,
+          "percent": 55,
+          "note": "deload"
+        },
+        {
+          "name": "Romanian deadlift",
+          "lift": "deadlift",
+          "sets": 2,
+          "reps": 8,
+          "percent": 40,
+          "note": "deload"
+        }
+      ]
+    },
+    {
+      "week": 18,
+      "day": "mon",
+      "kind": "lift",
+      "title": "Squat and bench",
+      "exercises": [
+        {
+          "name": "Squat",
+          "lift": "squat",
+          "sets": 4,
+          "reps": 6,
+          "percent": 72.5,
+          "note": ""
+        },
+        {
+          "name": "Bench press",
+          "lift": "bench",
+          "sets": 4,
+          "reps": 6,
+          "percent": 72.5,
+          "note": ""
+        },
+        {
+          "name": "One-arm dumbbell row",
+          "sets": 3,
+          "reps": 10,
+          "note": "each arm"
+        },
+        {
+          "name": "Plank",
+          "sets": 3,
+          "reps": 1,
+          "note": "30–45 seconds"
+        }
+      ]
+    },
+    {
+      "week": 18,
+      "day": "wed",
+      "kind": "lift",
+      "title": "Deadlift and press",
+      "exercises": [
+        {
+          "name": "Deadlift",
+          "lift": "deadlift",
+          "sets": 3,
+          "reps": 6,
+          "percent": 72.5,
+          "note": ""
+        },
+        {
+          "name": "Overhead press",
+          "lift": "ohp",
+          "sets": 4,
+          "reps": 6,
+          "percent": 72.5,
+          "note": ""
+        },
+        {
+          "name": "Chin-up",
+          "sets": 3,
+          "reps": 6,
+          "weight_lb": 0,
+          "note": "add reps before weight"
+        },
+        {
+          "name": "Bulgarian split squat",
+          "sets": 3,
+          "reps": 8,
+          "note": "each leg, dumbbells"
+        }
+      ]
+    },
+    {
+      "week": 18,
+      "day": "fri",
+      "kind": "lift",
+      "title": "Volume day",
+      "exercises": [
+        {
+          "name": "Squat",
+          "lift": "squat",
+          "sets": 3,
+          "reps": 8,
+          "percent": 65
+        },
+        {
+          "name": "Bench press",
+          "lift": "bench",
+          "sets": 4,
+          "reps": 8,
+          "percent": 67.5
+        },
+        {
+          "name": "Overhead press",
+          "lift": "ohp",
+          "sets": 3,
+          "reps": 8,
+          "percent": 67.5
+        },
+        {
+          "name": "Romanian deadlift",
+          "lift": "deadlift",
+          "sets": 3,
+          "reps": 8,
+          "percent": 52.5
+        }
+      ]
+    },
+    {
+      "week": 19,
+      "day": "mon",
+      "kind": "lift",
+      "title": "Squat and bench",
+      "exercises": [
+        {
+          "name": "Squat",
+          "lift": "squat",
+          "sets": 4,
+          "reps": 5,
+          "percent": 77.5,
+          "note": ""
+        },
+        {
+          "name": "Bench press",
+          "lift": "bench",
+          "sets": 4,
+          "reps": 5,
+          "percent": 77.5,
+          "note": ""
+        },
+        {
+          "name": "One-arm dumbbell row",
+          "sets": 3,
+          "reps": 10,
+          "note": "each arm"
+        },
+        {
+          "name": "Plank",
+          "sets": 3,
+          "reps": 1,
+          "note": "30–45 seconds"
+        }
+      ]
+    },
+    {
+      "week": 19,
+      "day": "wed",
+      "kind": "lift",
+      "title": "Deadlift and press",
+      "exercises": [
+        {
+          "name": "Deadlift",
+          "lift": "deadlift",
+          "sets": 3,
+          "reps": 5,
+          "percent": 77.5,
+          "note": ""
+        },
+        {
+          "name": "Overhead press",
+          "lift": "ohp",
+          "sets": 4,
+          "reps": 5,
+          "percent": 77.5,
+          "note": ""
+        },
+        {
+          "name": "Chin-up",
+          "sets": 3,
+          "reps": 6,
+          "weight_lb": 0,
+          "note": "add reps before weight"
+        },
+        {
+          "name": "Bulgarian split squat",
+          "sets": 3,
+          "reps": 8,
+          "note": "each leg, dumbbells"
+        }
+      ]
+    },
+    {
+      "week": 19,
+      "day": "fri",
+      "kind": "lift",
+      "title": "Volume day",
+      "exercises": [
+        {
+          "name": "Squat",
+          "lift": "squat",
+          "sets": 3,
+          "reps": 8,
+          "percent": 65
+        },
+        {
+          "name": "Bench press",
+          "lift": "bench",
+          "sets": 4,
+          "reps": 8,
+          "percent": 67.5
+        },
+        {
+          "name": "Overhead press",
+          "lift": "ohp",
+          "sets": 3,
+          "reps": 8,
+          "percent": 67.5
+        },
+        {
+          "name": "Romanian deadlift",
+          "lift": "deadlift",
+          "sets": 3,
+          "reps": 8,
+          "percent": 52.5
+        }
+      ]
+    },
+    {
+      "week": 20,
+      "day": "mon",
+      "kind": "lift",
+      "title": "Squat and bench",
+      "exercises": [
+        {
+          "name": "Squat",
+          "lift": "squat",
+          "sets": 4,
+          "reps": 3,
+          "percent": 85,
+          "note": "last set 1–2 reps in reserve"
+        },
+        {
+          "name": "Bench press",
+          "lift": "bench",
+          "sets": 4,
+          "reps": 3,
+          "percent": 85,
+          "note": "last set 1–2 reps in reserve"
+        },
+        {
+          "name": "One-arm dumbbell row",
+          "sets": 3,
+          "reps": 10,
+          "note": "each arm"
+        },
+        {
+          "name": "Plank",
+          "sets": 3,
+          "reps": 1,
+          "note": "30–45 seconds"
+        }
+      ]
+    },
+    {
+      "week": 20,
+      "day": "wed",
+      "kind": "lift",
+      "title": "Deadlift and press",
+      "exercises": [
+        {
+          "name": "Deadlift",
+          "lift": "deadlift",
+          "sets": 3,
+          "reps": 3,
+          "percent": 85,
+          "note": "last set 1–2 reps in reserve"
+        },
+        {
+          "name": "Overhead press",
+          "lift": "ohp",
+          "sets": 4,
+          "reps": 3,
+          "percent": 85,
+          "note": "last set 1–2 reps in reserve"
+        },
+        {
+          "name": "Chin-up",
+          "sets": 3,
+          "reps": 6,
+          "weight_lb": 0,
+          "note": "add reps before weight"
+        },
+        {
+          "name": "Bulgarian split squat",
+          "sets": 3,
+          "reps": 8,
+          "note": "each leg, dumbbells"
+        }
+      ]
+    },
+    {
+      "week": 20,
+      "day": "fri",
+      "kind": "lift",
+      "title": "Volume day",
+      "exercises": [
+        {
+          "name": "Squat",
+          "lift": "squat",
+          "sets": 3,
+          "reps": 8,
+          "percent": 65
+        },
+        {
+          "name": "Bench press",
+          "lift": "bench",
+          "sets": 4,
+          "reps": 8,
+          "percent": 67.5
+        },
+        {
+          "name": "Overhead press",
+          "lift": "ohp",
+          "sets": 3,
+          "reps": 8,
+          "percent": 67.5
+        },
+        {
+          "name": "Romanian deadlift",
+          "lift": "deadlift",
+          "sets": 3,
+          "reps": 8,
+          "percent": 52.5
+        }
+      ]
+    },
+    {
+      "week": 21,
+      "day": "mon",
+      "kind": "lift",
+      "title": "Squat and bench (deload)",
+      "exercises": [
+        {
+          "name": "Squat",
+          "lift": "squat",
+          "sets": 3,
+          "reps": 5,
+          "percent": 60,
+          "note": "deload, crisp and easy"
+        },
+        {
+          "name": "Bench press",
+          "lift": "bench",
+          "sets": 3,
+          "reps": 5,
+          "percent": 60,
+          "note": "deload, crisp and easy"
+        },
+        {
+          "name": "One-arm dumbbell row",
+          "sets": 2,
+          "reps": 10,
+          "note": "each arm"
+        },
+        {
+          "name": "Plank",
+          "sets": 3,
+          "reps": 1,
+          "note": "30–45 seconds"
+        }
+      ]
+    },
+    {
+      "week": 21,
+      "day": "wed",
+      "kind": "lift",
+      "title": "Deadlift and press (deload)",
+      "exercises": [
+        {
+          "name": "Deadlift",
+          "lift": "deadlift",
+          "sets": 2,
+          "reps": 5,
+          "percent": 60,
+          "note": "deload, crisp and easy"
+        },
+        {
+          "name": "Overhead press",
+          "lift": "ohp",
+          "sets": 3,
+          "reps": 5,
+          "percent": 60,
+          "note": "deload, crisp and easy"
+        },
+        {
+          "name": "Chin-up",
+          "sets": 3,
+          "reps": 6,
+          "weight_lb": 0,
+          "note": "add reps before weight"
+        },
+        {
+          "name": "Bulgarian split squat",
+          "sets": 2,
+          "reps": 8,
+          "note": "each leg, dumbbells"
+        }
+      ]
+    },
+    {
+      "week": 21,
+      "day": "fri",
+      "kind": "lift",
+      "title": "Volume day (deload)",
+      "exercises": [
+        {
+          "name": "Squat",
+          "lift": "squat",
+          "sets": 2,
+          "reps": 8,
+          "percent": 52.5,
+          "note": "deload"
+        },
+        {
+          "name": "Bench press",
+          "lift": "bench",
+          "sets": 2,
+          "reps": 8,
+          "percent": 55,
+          "note": "deload"
+        },
+        {
+          "name": "Overhead press",
+          "lift": "ohp",
+          "sets": 2,
+          "reps": 8,
+          "percent": 55,
+          "note": "deload"
+        },
+        {
+          "name": "Romanian deadlift",
+          "lift": "deadlift",
+          "sets": 2,
+          "reps": 8,
+          "percent": 40,
+          "note": "deload"
+        }
+      ]
+    },
+    {
+      "week": 22,
+      "day": "mon",
+      "kind": "lift",
+      "title": "Squat and bench",
+      "exercises": [
+        {
+          "name": "Squat",
+          "lift": "squat",
+          "sets": 4,
+          "reps": 6,
+          "percent": 75,
+          "note": ""
+        },
+        {
+          "name": "Bench press",
+          "lift": "bench",
+          "sets": 4,
+          "reps": 6,
+          "percent": 75,
+          "note": ""
+        },
+        {
+          "name": "One-arm dumbbell row",
+          "sets": 3,
+          "reps": 10,
+          "note": "each arm"
+        },
+        {
+          "name": "Plank",
+          "sets": 3,
+          "reps": 1,
+          "note": "30–45 seconds"
+        }
+      ]
+    },
+    {
+      "week": 22,
+      "day": "wed",
+      "kind": "lift",
+      "title": "Deadlift and press",
+      "exercises": [
+        {
+          "name": "Deadlift",
+          "lift": "deadlift",
+          "sets": 3,
+          "reps": 6,
+          "percent": 75,
+          "note": ""
+        },
+        {
+          "name": "Overhead press",
+          "lift": "ohp",
+          "sets": 4,
+          "reps": 6,
+          "percent": 75,
+          "note": ""
+        },
+        {
+          "name": "Chin-up",
+          "sets": 3,
+          "reps": 6,
+          "weight_lb": 0,
+          "note": "add reps before weight"
+        },
+        {
+          "name": "Bulgarian split squat",
+          "sets": 3,
+          "reps": 8,
+          "note": "each leg, dumbbells"
+        }
+      ]
+    },
+    {
+      "week": 22,
+      "day": "fri",
+      "kind": "lift",
+      "title": "Volume day",
+      "exercises": [
+        {
+          "name": "Squat",
+          "lift": "squat",
+          "sets": 3,
+          "reps": 8,
+          "percent": 67.5
+        },
+        {
+          "name": "Bench press",
+          "lift": "bench",
+          "sets": 4,
+          "reps": 8,
+          "percent": 70
+        },
+        {
+          "name": "Overhead press",
+          "lift": "ohp",
+          "sets": 3,
+          "reps": 8,
+          "percent": 70
+        },
+        {
+          "name": "Romanian deadlift",
+          "lift": "deadlift",
+          "sets": 3,
+          "reps": 8,
+          "percent": 55
+        }
+      ]
+    },
+    {
+      "week": 23,
+      "day": "mon",
+      "kind": "lift",
+      "title": "Squat and bench",
+      "exercises": [
+        {
+          "name": "Squat",
+          "lift": "squat",
+          "sets": 4,
+          "reps": 5,
+          "percent": 80,
+          "note": ""
+        },
+        {
+          "name": "Bench press",
+          "lift": "bench",
+          "sets": 4,
+          "reps": 5,
+          "percent": 80,
+          "note": ""
+        },
+        {
+          "name": "One-arm dumbbell row",
+          "sets": 3,
+          "reps": 10,
+          "note": "each arm"
+        },
+        {
+          "name": "Plank",
+          "sets": 3,
+          "reps": 1,
+          "note": "30–45 seconds"
+        }
+      ]
+    },
+    {
+      "week": 23,
+      "day": "wed",
+      "kind": "lift",
+      "title": "Deadlift and press",
+      "exercises": [
+        {
+          "name": "Deadlift",
+          "lift": "deadlift",
+          "sets": 3,
+          "reps": 5,
+          "percent": 80,
+          "note": ""
+        },
+        {
+          "name": "Overhead press",
+          "lift": "ohp",
+          "sets": 4,
+          "reps": 5,
+          "percent": 80,
+          "note": ""
+        },
+        {
+          "name": "Chin-up",
+          "sets": 3,
+          "reps": 6,
+          "weight_lb": 0,
+          "note": "add reps before weight"
+        },
+        {
+          "name": "Bulgarian split squat",
+          "sets": 3,
+          "reps": 8,
+          "note": "each leg, dumbbells"
+        }
+      ]
+    },
+    {
+      "week": 23,
+      "day": "fri",
+      "kind": "lift",
+      "title": "Volume day",
+      "exercises": [
+        {
+          "name": "Squat",
+          "lift": "squat",
+          "sets": 3,
+          "reps": 8,
+          "percent": 67.5
+        },
+        {
+          "name": "Bench press",
+          "lift": "bench",
+          "sets": 4,
+          "reps": 8,
+          "percent": 70
+        },
+        {
+          "name": "Overhead press",
+          "lift": "ohp",
+          "sets": 3,
+          "reps": 8,
+          "percent": 70
+        },
+        {
+          "name": "Romanian deadlift",
+          "lift": "deadlift",
+          "sets": 3,
+          "reps": 8,
+          "percent": 55
+        }
+      ]
+    },
+    {
+      "week": 24,
+      "day": "mon",
+      "kind": "lift",
+      "title": "Squat and bench",
+      "exercises": [
+        {
+          "name": "Squat",
+          "lift": "squat",
+          "sets": 4,
+          "reps": 3,
+          "percent": 87.5,
+          "note": "last set 1–2 reps in reserve"
+        },
+        {
+          "name": "Bench press",
+          "lift": "bench",
+          "sets": 4,
+          "reps": 3,
+          "percent": 87.5,
+          "note": "last set 1–2 reps in reserve"
+        },
+        {
+          "name": "One-arm dumbbell row",
+          "sets": 3,
+          "reps": 10,
+          "note": "each arm"
+        },
+        {
+          "name": "Plank",
+          "sets": 3,
+          "reps": 1,
+          "note": "30–45 seconds"
+        }
+      ]
+    },
+    {
+      "week": 24,
+      "day": "wed",
+      "kind": "lift",
+      "title": "Deadlift and press",
+      "exercises": [
+        {
+          "name": "Deadlift",
+          "lift": "deadlift",
+          "sets": 3,
+          "reps": 3,
+          "percent": 87.5,
+          "note": "last set 1–2 reps in reserve"
+        },
+        {
+          "name": "Overhead press",
+          "lift": "ohp",
+          "sets": 4,
+          "reps": 3,
+          "percent": 87.5,
+          "note": "last set 1–2 reps in reserve"
+        },
+        {
+          "name": "Chin-up",
+          "sets": 3,
+          "reps": 6,
+          "weight_lb": 0,
+          "note": "add reps before weight"
+        },
+        {
+          "name": "Bulgarian split squat",
+          "sets": 3,
+          "reps": 8,
+          "note": "each leg, dumbbells"
+        }
+      ]
+    },
+    {
+      "week": 24,
+      "day": "fri",
+      "kind": "lift",
+      "title": "Volume day",
+      "exercises": [
+        {
+          "name": "Squat",
+          "lift": "squat",
+          "sets": 3,
+          "reps": 8,
+          "percent": 67.5
+        },
+        {
+          "name": "Bench press",
+          "lift": "bench",
+          "sets": 4,
+          "reps": 8,
+          "percent": 70
+        },
+        {
+          "name": "Overhead press",
+          "lift": "ohp",
+          "sets": 3,
+          "reps": 8,
+          "percent": 70
+        },
+        {
+          "name": "Romanian deadlift",
+          "lift": "deadlift",
+          "sets": 3,
+          "reps": 8,
+          "percent": 55
+        }
+      ]
+    },
+    {
+      "week": 25,
+      "day": "mon",
+      "kind": "lift",
+      "title": "Squat and bench (deload)",
+      "exercises": [
+        {
+          "name": "Squat",
+          "lift": "squat",
+          "sets": 3,
+          "reps": 5,
+          "percent": 60,
+          "note": "deload, crisp and easy"
+        },
+        {
+          "name": "Bench press",
+          "lift": "bench",
+          "sets": 3,
+          "reps": 5,
+          "percent": 60,
+          "note": "deload, crisp and easy"
+        },
+        {
+          "name": "One-arm dumbbell row",
+          "sets": 2,
+          "reps": 10,
+          "note": "each arm"
+        },
+        {
+          "name": "Plank",
+          "sets": 3,
+          "reps": 1,
+          "note": "30–45 seconds"
+        }
+      ]
+    },
+    {
+      "week": 25,
+      "day": "wed",
+      "kind": "lift",
+      "title": "Deadlift and press (deload)",
+      "exercises": [
+        {
+          "name": "Deadlift",
+          "lift": "deadlift",
+          "sets": 2,
+          "reps": 5,
+          "percent": 60,
+          "note": "deload, crisp and easy"
+        },
+        {
+          "name": "Overhead press",
+          "lift": "ohp",
+          "sets": 3,
+          "reps": 5,
+          "percent": 60,
+          "note": "deload, crisp and easy"
+        },
+        {
+          "name": "Chin-up",
+          "sets": 3,
+          "reps": 6,
+          "weight_lb": 0,
+          "note": "add reps before weight"
+        },
+        {
+          "name": "Bulgarian split squat",
+          "sets": 2,
+          "reps": 8,
+          "note": "each leg, dumbbells"
+        }
+      ]
+    },
+    {
+      "week": 25,
+      "day": "fri",
+      "kind": "lift",
+      "title": "Volume day (deload)",
+      "exercises": [
+        {
+          "name": "Squat",
+          "lift": "squat",
+          "sets": 2,
+          "reps": 8,
+          "percent": 52.5,
+          "note": "deload"
+        },
+        {
+          "name": "Bench press",
+          "lift": "bench",
+          "sets": 2,
+          "reps": 8,
+          "percent": 55,
+          "note": "deload"
+        },
+        {
+          "name": "Overhead press",
+          "lift": "ohp",
+          "sets": 2,
+          "reps": 8,
+          "percent": 55,
+          "note": "deload"
+        },
+        {
+          "name": "Romanian deadlift",
+          "lift": "deadlift",
+          "sets": 2,
+          "reps": 8,
+          "percent": 40,
+          "note": "deload"
+        }
+      ]
+    },
+    {
+      "week": 26,
+      "day": "mon",
+      "kind": "lift",
+      "title": "Test day: squat and bench",
+      "exercises": [
+        {
+          "name": "Squat",
+          "lift": "squat",
+          "sets": 1,
+          "reps": 3,
+          "percent": 85,
+          "note": "then work up to a heavy single"
+        },
+        {
+          "name": "Bench press",
+          "lift": "bench",
+          "sets": 1,
+          "reps": 3,
+          "percent": 85,
+          "note": "then work up to a heavy single"
+        }
+      ],
+      "notes": "Warm up, then work up in small jumps to a heavy single you could repeat once more. Record it on the Strength page as a tested max so the next block uses it."
+    },
+    {
+      "week": 26,
+      "day": "wed",
+      "kind": "lift",
+      "title": "Test day: deadlift and press",
+      "exercises": [
+        {
+          "name": "Deadlift",
+          "lift": "deadlift",
+          "sets": 1,
+          "reps": 3,
+          "percent": 85,
+          "note": "then work up to a heavy single"
+        },
+        {
+          "name": "Overhead press",
+          "lift": "ohp",
+          "sets": 1,
+          "reps": 3,
+          "percent": 85,
+          "note": "then work up to a heavy single"
+        }
+      ],
+      "notes": "Warm up, then work up in small jumps to a heavy single you could repeat once more. Record it on the Strength page as a tested max so the next block uses it."
+    },
+    {
+      "week": 26,
+      "day": "fri",
+      "kind": "lift",
+      "title": "Light full body",
+      "exercises": [
+        {
+          "name": "Squat",
+          "lift": "squat",
+          "sets": 2,
+          "reps": 5,
+          "percent": 60
+        },
+        {
+          "name": "Bench press",
+          "lift": "bench",
+          "sets": 2,
+          "reps": 5,
+          "percent": 60
+        },
+        {
+          "name": "Chin-up",
+          "sets": 2,
+          "reps": 6,
+          "weight_lb": 0
+        }
+      ],
+      "notes": "Easy session. Next week starts a new block from your new maxes."
+    },
+    {
+      "week": 27,
+      "day": "mon",
+      "kind": "lift",
+      "title": "Squat and bench",
+      "exercises": [
+        {
+          "name": "Squat",
+          "lift": "squat",
+          "sets": 4,
+          "reps": 6,
+          "percent": 70,
+          "note": ""
+        },
+        {
+          "name": "Bench press",
+          "lift": "bench",
+          "sets": 4,
+          "reps": 6,
+          "percent": 70,
+          "note": ""
+        },
+        {
+          "name": "One-arm dumbbell row",
+          "sets": 3,
+          "reps": 10,
+          "note": "each arm"
+        },
+        {
+          "name": "Plank",
+          "sets": 3,
+          "reps": 1,
+          "note": "30–45 seconds"
+        }
+      ]
+    },
+    {
+      "week": 27,
+      "day": "wed",
+      "kind": "lift",
+      "title": "Deadlift and press",
+      "exercises": [
+        {
+          "name": "Deadlift",
+          "lift": "deadlift",
+          "sets": 3,
+          "reps": 6,
+          "percent": 70,
+          "note": ""
+        },
+        {
+          "name": "Overhead press",
+          "lift": "ohp",
+          "sets": 4,
+          "reps": 6,
+          "percent": 70,
+          "note": ""
+        },
+        {
+          "name": "Chin-up",
+          "sets": 3,
+          "reps": 6,
+          "weight_lb": 0,
+          "note": "add reps before weight"
+        },
+        {
+          "name": "Bulgarian split squat",
+          "sets": 3,
+          "reps": 8,
+          "note": "each leg, dumbbells"
+        }
+      ]
+    },
+    {
+      "week": 27,
+      "day": "fri",
+      "kind": "lift",
+      "title": "Volume day",
+      "exercises": [
+        {
+          "name": "Squat",
+          "lift": "squat",
+          "sets": 3,
+          "reps": 8,
+          "percent": 62.5
+        },
+        {
+          "name": "Bench press",
+          "lift": "bench",
+          "sets": 4,
+          "reps": 8,
+          "percent": 65
+        },
+        {
+          "name": "Overhead press",
+          "lift": "ohp",
+          "sets": 3,
+          "reps": 8,
+          "percent": 65
+        },
+        {
+          "name": "Romanian deadlift",
+          "lift": "deadlift",
+          "sets": 3,
+          "reps": 8,
+          "percent": 50
+        }
+      ]
+    },
+    {
+      "week": 28,
+      "day": "mon",
+      "kind": "lift",
+      "title": "Squat and bench",
+      "exercises": [
+        {
+          "name": "Squat",
+          "lift": "squat",
+          "sets": 4,
+          "reps": 5,
+          "percent": 75,
+          "note": ""
+        },
+        {
+          "name": "Bench press",
+          "lift": "bench",
+          "sets": 4,
+          "reps": 5,
+          "percent": 75,
+          "note": ""
+        },
+        {
+          "name": "One-arm dumbbell row",
+          "sets": 3,
+          "reps": 10,
+          "note": "each arm"
+        },
+        {
+          "name": "Plank",
+          "sets": 3,
+          "reps": 1,
+          "note": "30–45 seconds"
+        }
+      ]
+    },
+    {
+      "week": 28,
+      "day": "wed",
+      "kind": "lift",
+      "title": "Deadlift and press",
+      "exercises": [
+        {
+          "name": "Deadlift",
+          "lift": "deadlift",
+          "sets": 3,
+          "reps": 5,
+          "percent": 75,
+          "note": ""
+        },
+        {
+          "name": "Overhead press",
+          "lift": "ohp",
+          "sets": 4,
+          "reps": 5,
+          "percent": 75,
+          "note": ""
+        },
+        {
+          "name": "Chin-up",
+          "sets": 3,
+          "reps": 6,
+          "weight_lb": 0,
+          "note": "add reps before weight"
+        },
+        {
+          "name": "Bulgarian split squat",
+          "sets": 3,
+          "reps": 8,
+          "note": "each leg, dumbbells"
+        }
+      ]
+    },
+    {
+      "week": 28,
+      "day": "fri",
+      "kind": "lift",
+      "title": "Volume day",
+      "exercises": [
+        {
+          "name": "Squat",
+          "lift": "squat",
+          "sets": 3,
+          "reps": 8,
+          "percent": 62.5
+        },
+        {
+          "name": "Bench press",
+          "lift": "bench",
+          "sets": 4,
+          "reps": 8,
+          "percent": 65
+        },
+        {
+          "name": "Overhead press",
+          "lift": "ohp",
+          "sets": 3,
+          "reps": 8,
+          "percent": 65
+        },
+        {
+          "name": "Romanian deadlift",
+          "lift": "deadlift",
+          "sets": 3,
+          "reps": 8,
+          "percent": 50
+        }
+      ]
+    },
+    {
+      "week": 29,
+      "day": "mon",
+      "kind": "lift",
+      "title": "Squat and bench",
+      "exercises": [
+        {
+          "name": "Squat",
+          "lift": "squat",
+          "sets": 4,
+          "reps": 3,
+          "percent": 82.5,
+          "note": "last set 1–2 reps in reserve"
+        },
+        {
+          "name": "Bench press",
+          "lift": "bench",
+          "sets": 4,
+          "reps": 3,
+          "percent": 82.5,
+          "note": "last set 1–2 reps in reserve"
+        },
+        {
+          "name": "One-arm dumbbell row",
+          "sets": 3,
+          "reps": 10,
+          "note": "each arm"
+        },
+        {
+          "name": "Plank",
+          "sets": 3,
+          "reps": 1,
+          "note": "30–45 seconds"
+        }
+      ]
+    },
+    {
+      "week": 29,
+      "day": "wed",
+      "kind": "lift",
+      "title": "Deadlift and press",
+      "exercises": [
+        {
+          "name": "Deadlift",
+          "lift": "deadlift",
+          "sets": 3,
+          "reps": 3,
+          "percent": 82.5,
+          "note": "last set 1–2 reps in reserve"
+        },
+        {
+          "name": "Overhead press",
+          "lift": "ohp",
+          "sets": 4,
+          "reps": 3,
+          "percent": 82.5,
+          "note": "last set 1–2 reps in reserve"
+        },
+        {
+          "name": "Chin-up",
+          "sets": 3,
+          "reps": 6,
+          "weight_lb": 0,
+          "note": "add reps before weight"
+        },
+        {
+          "name": "Bulgarian split squat",
+          "sets": 3,
+          "reps": 8,
+          "note": "each leg, dumbbells"
+        }
+      ]
+    },
+    {
+      "week": 29,
+      "day": "fri",
+      "kind": "lift",
+      "title": "Volume day",
+      "exercises": [
+        {
+          "name": "Squat",
+          "lift": "squat",
+          "sets": 3,
+          "reps": 8,
+          "percent": 62.5
+        },
+        {
+          "name": "Bench press",
+          "lift": "bench",
+          "sets": 4,
+          "reps": 8,
+          "percent": 65
+        },
+        {
+          "name": "Overhead press",
+          "lift": "ohp",
+          "sets": 3,
+          "reps": 8,
+          "percent": 65
+        },
+        {
+          "name": "Romanian deadlift",
+          "lift": "deadlift",
+          "sets": 3,
+          "reps": 8,
+          "percent": 50
+        }
+      ]
+    },
+    {
+      "week": 30,
+      "day": "mon",
+      "kind": "lift",
+      "title": "Squat and bench (deload)",
+      "exercises": [
+        {
+          "name": "Squat",
+          "lift": "squat",
+          "sets": 3,
+          "reps": 5,
+          "percent": 60,
+          "note": "deload, crisp and easy"
+        },
+        {
+          "name": "Bench press",
+          "lift": "bench",
+          "sets": 3,
+          "reps": 5,
+          "percent": 60,
+          "note": "deload, crisp and easy"
+        },
+        {
+          "name": "One-arm dumbbell row",
+          "sets": 2,
+          "reps": 10,
+          "note": "each arm"
+        },
+        {
+          "name": "Plank",
+          "sets": 3,
+          "reps": 1,
+          "note": "30–45 seconds"
+        }
+      ]
+    },
+    {
+      "week": 30,
+      "day": "wed",
+      "kind": "lift",
+      "title": "Deadlift and press (deload)",
+      "exercises": [
+        {
+          "name": "Deadlift",
+          "lift": "deadlift",
+          "sets": 2,
+          "reps": 5,
+          "percent": 60,
+          "note": "deload, crisp and easy"
+        },
+        {
+          "name": "Overhead press",
+          "lift": "ohp",
+          "sets": 3,
+          "reps": 5,
+          "percent": 60,
+          "note": "deload, crisp and easy"
+        },
+        {
+          "name": "Chin-up",
+          "sets": 3,
+          "reps": 6,
+          "weight_lb": 0,
+          "note": "add reps before weight"
+        },
+        {
+          "name": "Bulgarian split squat",
+          "sets": 2,
+          "reps": 8,
+          "note": "each leg, dumbbells"
+        }
+      ]
+    },
+    {
+      "week": 30,
+      "day": "fri",
+      "kind": "lift",
+      "title": "Volume day (deload)",
+      "exercises": [
+        {
+          "name": "Squat",
+          "lift": "squat",
+          "sets": 2,
+          "reps": 8,
+          "percent": 52.5,
+          "note": "deload"
+        },
+        {
+          "name": "Bench press",
+          "lift": "bench",
+          "sets": 2,
+          "reps": 8,
+          "percent": 55,
+          "note": "deload"
+        },
+        {
+          "name": "Overhead press",
+          "lift": "ohp",
+          "sets": 2,
+          "reps": 8,
+          "percent": 55,
+          "note": "deload"
+        },
+        {
+          "name": "Romanian deadlift",
+          "lift": "deadlift",
+          "sets": 2,
+          "reps": 8,
+          "percent": 40,
+          "note": "deload"
+        }
+      ]
+    },
+    {
+      "week": 31,
+      "day": "mon",
+      "kind": "lift",
+      "title": "Squat and bench",
+      "exercises": [
+        {
+          "name": "Squat",
+          "lift": "squat",
+          "sets": 4,
+          "reps": 6,
+          "percent": 72.5,
+          "note": ""
+        },
+        {
+          "name": "Bench press",
+          "lift": "bench",
+          "sets": 4,
+          "reps": 6,
+          "percent": 72.5,
+          "note": ""
+        },
+        {
+          "name": "One-arm dumbbell row",
+          "sets": 3,
+          "reps": 10,
+          "note": "each arm"
+        },
+        {
+          "name": "Plank",
+          "sets": 3,
+          "reps": 1,
+          "note": "30–45 seconds"
+        }
+      ]
+    },
+    {
+      "week": 31,
+      "day": "wed",
+      "kind": "lift",
+      "title": "Deadlift and press",
+      "exercises": [
+        {
+          "name": "Deadlift",
+          "lift": "deadlift",
+          "sets": 3,
+          "reps": 6,
+          "percent": 72.5,
+          "note": ""
+        },
+        {
+          "name": "Overhead press",
+          "lift": "ohp",
+          "sets": 4,
+          "reps": 6,
+          "percent": 72.5,
+          "note": ""
+        },
+        {
+          "name": "Chin-up",
+          "sets": 3,
+          "reps": 6,
+          "weight_lb": 0,
+          "note": "add reps before weight"
+        },
+        {
+          "name": "Bulgarian split squat",
+          "sets": 3,
+          "reps": 8,
+          "note": "each leg, dumbbells"
+        }
+      ]
+    },
+    {
+      "week": 31,
+      "day": "fri",
+      "kind": "lift",
+      "title": "Volume day",
+      "exercises": [
+        {
+          "name": "Squat",
+          "lift": "squat",
+          "sets": 3,
+          "reps": 8,
+          "percent": 65
+        },
+        {
+          "name": "Bench press",
+          "lift": "bench",
+          "sets": 4,
+          "reps": 8,
+          "percent": 67.5
+        },
+        {
+          "name": "Overhead press",
+          "lift": "ohp",
+          "sets": 3,
+          "reps": 8,
+          "percent": 67.5
+        },
+        {
+          "name": "Romanian deadlift",
+          "lift": "deadlift",
+          "sets": 3,
+          "reps": 8,
+          "percent": 52.5
+        }
+      ]
+    },
+    {
+      "week": 32,
+      "day": "mon",
+      "kind": "lift",
+      "title": "Squat and bench",
+      "exercises": [
+        {
+          "name": "Squat",
+          "lift": "squat",
+          "sets": 4,
+          "reps": 5,
+          "percent": 77.5,
+          "note": ""
+        },
+        {
+          "name": "Bench press",
+          "lift": "bench",
+          "sets": 4,
+          "reps": 5,
+          "percent": 77.5,
+          "note": ""
+        },
+        {
+          "name": "One-arm dumbbell row",
+          "sets": 3,
+          "reps": 10,
+          "note": "each arm"
+        },
+        {
+          "name": "Plank",
+          "sets": 3,
+          "reps": 1,
+          "note": "30–45 seconds"
+        }
+      ]
+    },
+    {
+      "week": 32,
+      "day": "wed",
+      "kind": "lift",
+      "title": "Deadlift and press",
+      "exercises": [
+        {
+          "name": "Deadlift",
+          "lift": "deadlift",
+          "sets": 3,
+          "reps": 5,
+          "percent": 77.5,
+          "note": ""
+        },
+        {
+          "name": "Overhead press",
+          "lift": "ohp",
+          "sets": 4,
+          "reps": 5,
+          "percent": 77.5,
+          "note": ""
+        },
+        {
+          "name": "Chin-up",
+          "sets": 3,
+          "reps": 6,
+          "weight_lb": 0,
+          "note": "add reps before weight"
+        },
+        {
+          "name": "Bulgarian split squat",
+          "sets": 3,
+          "reps": 8,
+          "note": "each leg, dumbbells"
+        }
+      ]
+    },
+    {
+      "week": 32,
+      "day": "fri",
+      "kind": "lift",
+      "title": "Volume day",
+      "exercises": [
+        {
+          "name": "Squat",
+          "lift": "squat",
+          "sets": 3,
+          "reps": 8,
+          "percent": 65
+        },
+        {
+          "name": "Bench press",
+          "lift": "bench",
+          "sets": 4,
+          "reps": 8,
+          "percent": 67.5
+        },
+        {
+          "name": "Overhead press",
+          "lift": "ohp",
+          "sets": 3,
+          "reps": 8,
+          "percent": 67.5
+        },
+        {
+          "name": "Romanian deadlift",
+          "lift": "deadlift",
+          "sets": 3,
+          "reps": 8,
+          "percent": 52.5
+        }
+      ]
+    },
+    {
+      "week": 33,
+      "day": "mon",
+      "kind": "lift",
+      "title": "Squat and bench",
+      "exercises": [
+        {
+          "name": "Squat",
+          "lift": "squat",
+          "sets": 4,
+          "reps": 3,
+          "percent": 85,
+          "note": "last set 1–2 reps in reserve"
+        },
+        {
+          "name": "Bench press",
+          "lift": "bench",
+          "sets": 4,
+          "reps": 3,
+          "percent": 85,
+          "note": "last set 1–2 reps in reserve"
+        },
+        {
+          "name": "One-arm dumbbell row",
+          "sets": 3,
+          "reps": 10,
+          "note": "each arm"
+        },
+        {
+          "name": "Plank",
+          "sets": 3,
+          "reps": 1,
+          "note": "30–45 seconds"
+        }
+      ]
+    },
+    {
+      "week": 33,
+      "day": "wed",
+      "kind": "lift",
+      "title": "Deadlift and press",
+      "exercises": [
+        {
+          "name": "Deadlift",
+          "lift": "deadlift",
+          "sets": 3,
+          "reps": 3,
+          "percent": 85,
+          "note": "last set 1–2 reps in reserve"
+        },
+        {
+          "name": "Overhead press",
+          "lift": "ohp",
+          "sets": 4,
+          "reps": 3,
+          "percent": 85,
+          "note": "last set 1–2 reps in reserve"
+        },
+        {
+          "name": "Chin-up",
+          "sets": 3,
+          "reps": 6,
+          "weight_lb": 0,
+          "note": "add reps before weight"
+        },
+        {
+          "name": "Bulgarian split squat",
+          "sets": 3,
+          "reps": 8,
+          "note": "each leg, dumbbells"
+        }
+      ]
+    },
+    {
+      "week": 33,
+      "day": "fri",
+      "kind": "lift",
+      "title": "Volume day",
+      "exercises": [
+        {
+          "name": "Squat",
+          "lift": "squat",
+          "sets": 3,
+          "reps": 8,
+          "percent": 65
+        },
+        {
+          "name": "Bench press",
+          "lift": "bench",
+          "sets": 4,
+          "reps": 8,
+          "percent": 67.5
+        },
+        {
+          "name": "Overhead press",
+          "lift": "ohp",
+          "sets": 3,
+          "reps": 8,
+          "percent": 67.5
+        },
+        {
+          "name": "Romanian deadlift",
+          "lift": "deadlift",
+          "sets": 3,
+          "reps": 8,
+          "percent": 52.5
+        }
+      ]
+    },
+    {
+      "week": 34,
+      "day": "mon",
+      "kind": "lift",
+      "title": "Squat and bench (deload)",
+      "exercises": [
+        {
+          "name": "Squat",
+          "lift": "squat",
+          "sets": 3,
+          "reps": 5,
+          "percent": 60,
+          "note": "deload, crisp and easy"
+        },
+        {
+          "name": "Bench press",
+          "lift": "bench",
+          "sets": 3,
+          "reps": 5,
+          "percent": 60,
+          "note": "deload, crisp and easy"
+        },
+        {
+          "name": "One-arm dumbbell row",
+          "sets": 2,
+          "reps": 10,
+          "note": "each arm"
+        },
+        {
+          "name": "Plank",
+          "sets": 3,
+          "reps": 1,
+          "note": "30–45 seconds"
+        }
+      ]
+    },
+    {
+      "week": 34,
+      "day": "wed",
+      "kind": "lift",
+      "title": "Deadlift and press (deload)",
+      "exercises": [
+        {
+          "name": "Deadlift",
+          "lift": "deadlift",
+          "sets": 2,
+          "reps": 5,
+          "percent": 60,
+          "note": "deload, crisp and easy"
+        },
+        {
+          "name": "Overhead press",
+          "lift": "ohp",
+          "sets": 3,
+          "reps": 5,
+          "percent": 60,
+          "note": "deload, crisp and easy"
+        },
+        {
+          "name": "Chin-up",
+          "sets": 3,
+          "reps": 6,
+          "weight_lb": 0,
+          "note": "add reps before weight"
+        },
+        {
+          "name": "Bulgarian split squat",
+          "sets": 2,
+          "reps": 8,
+          "note": "each leg, dumbbells"
+        }
+      ]
+    },
+    {
+      "week": 34,
+      "day": "fri",
+      "kind": "lift",
+      "title": "Volume day (deload)",
+      "exercises": [
+        {
+          "name": "Squat",
+          "lift": "squat",
+          "sets": 2,
+          "reps": 8,
+          "percent": 52.5,
+          "note": "deload"
+        },
+        {
+          "name": "Bench press",
+          "lift": "bench",
+          "sets": 2,
+          "reps": 8,
+          "percent": 55,
+          "note": "deload"
+        },
+        {
+          "name": "Overhead press",
+          "lift": "ohp",
+          "sets": 2,
+          "reps": 8,
+          "percent": 55,
+          "note": "deload"
+        },
+        {
+          "name": "Romanian deadlift",
+          "lift": "deadlift",
+          "sets": 2,
+          "reps": 8,
+          "percent": 40,
+          "note": "deload"
+        }
+      ]
+    },
+    {
+      "week": 35,
+      "day": "mon",
+      "kind": "lift",
+      "title": "Squat and bench",
+      "exercises": [
+        {
+          "name": "Squat",
+          "lift": "squat",
+          "sets": 4,
+          "reps": 6,
+          "percent": 75,
+          "note": ""
+        },
+        {
+          "name": "Bench press",
+          "lift": "bench",
+          "sets": 4,
+          "reps": 6,
+          "percent": 75,
+          "note": ""
+        },
+        {
+          "name": "One-arm dumbbell row",
+          "sets": 3,
+          "reps": 10,
+          "note": "each arm"
+        },
+        {
+          "name": "Plank",
+          "sets": 3,
+          "reps": 1,
+          "note": "30–45 seconds"
+        }
+      ]
+    },
+    {
+      "week": 35,
+      "day": "wed",
+      "kind": "lift",
+      "title": "Deadlift and press",
+      "exercises": [
+        {
+          "name": "Deadlift",
+          "lift": "deadlift",
+          "sets": 3,
+          "reps": 6,
+          "percent": 75,
+          "note": ""
+        },
+        {
+          "name": "Overhead press",
+          "lift": "ohp",
+          "sets": 4,
+          "reps": 6,
+          "percent": 75,
+          "note": ""
+        },
+        {
+          "name": "Chin-up",
+          "sets": 3,
+          "reps": 6,
+          "weight_lb": 0,
+          "note": "add reps before weight"
+        },
+        {
+          "name": "Bulgarian split squat",
+          "sets": 3,
+          "reps": 8,
+          "note": "each leg, dumbbells"
+        }
+      ]
+    },
+    {
+      "week": 35,
+      "day": "fri",
+      "kind": "lift",
+      "title": "Volume day",
+      "exercises": [
+        {
+          "name": "Squat",
+          "lift": "squat",
+          "sets": 3,
+          "reps": 8,
+          "percent": 67.5
+        },
+        {
+          "name": "Bench press",
+          "lift": "bench",
+          "sets": 4,
+          "reps": 8,
+          "percent": 70
+        },
+        {
+          "name": "Overhead press",
+          "lift": "ohp",
+          "sets": 3,
+          "reps": 8,
+          "percent": 70
+        },
+        {
+          "name": "Romanian deadlift",
+          "lift": "deadlift",
+          "sets": 3,
+          "reps": 8,
+          "percent": 55
+        }
+      ]
+    },
+    {
+      "week": 36,
+      "day": "mon",
+      "kind": "lift",
+      "title": "Squat and bench",
+      "exercises": [
+        {
+          "name": "Squat",
+          "lift": "squat",
+          "sets": 4,
+          "reps": 5,
+          "percent": 80,
+          "note": ""
+        },
+        {
+          "name": "Bench press",
+          "lift": "bench",
+          "sets": 4,
+          "reps": 5,
+          "percent": 80,
+          "note": ""
+        },
+        {
+          "name": "One-arm dumbbell row",
+          "sets": 3,
+          "reps": 10,
+          "note": "each arm"
+        },
+        {
+          "name": "Plank",
+          "sets": 3,
+          "reps": 1,
+          "note": "30–45 seconds"
+        }
+      ]
+    },
+    {
+      "week": 36,
+      "day": "wed",
+      "kind": "lift",
+      "title": "Deadlift and press",
+      "exercises": [
+        {
+          "name": "Deadlift",
+          "lift": "deadlift",
+          "sets": 3,
+          "reps": 5,
+          "percent": 80,
+          "note": ""
+        },
+        {
+          "name": "Overhead press",
+          "lift": "ohp",
+          "sets": 4,
+          "reps": 5,
+          "percent": 80,
+          "note": ""
+        },
+        {
+          "name": "Chin-up",
+          "sets": 3,
+          "reps": 6,
+          "weight_lb": 0,
+          "note": "add reps before weight"
+        },
+        {
+          "name": "Bulgarian split squat",
+          "sets": 3,
+          "reps": 8,
+          "note": "each leg, dumbbells"
+        }
+      ]
+    },
+    {
+      "week": 36,
+      "day": "fri",
+      "kind": "lift",
+      "title": "Volume day",
+      "exercises": [
+        {
+          "name": "Squat",
+          "lift": "squat",
+          "sets": 3,
+          "reps": 8,
+          "percent": 67.5
+        },
+        {
+          "name": "Bench press",
+          "lift": "bench",
+          "sets": 4,
+          "reps": 8,
+          "percent": 70
+        },
+        {
+          "name": "Overhead press",
+          "lift": "ohp",
+          "sets": 3,
+          "reps": 8,
+          "percent": 70
+        },
+        {
+          "name": "Romanian deadlift",
+          "lift": "deadlift",
+          "sets": 3,
+          "reps": 8,
+          "percent": 55
+        }
+      ]
+    },
+    {
+      "week": 37,
+      "day": "mon",
+      "kind": "lift",
+      "title": "Squat and bench",
+      "exercises": [
+        {
+          "name": "Squat",
+          "lift": "squat",
+          "sets": 4,
+          "reps": 3,
+          "percent": 87.5,
+          "note": "last set 1–2 reps in reserve"
+        },
+        {
+          "name": "Bench press",
+          "lift": "bench",
+          "sets": 4,
+          "reps": 3,
+          "percent": 87.5,
+          "note": "last set 1–2 reps in reserve"
+        },
+        {
+          "name": "One-arm dumbbell row",
+          "sets": 3,
+          "reps": 10,
+          "note": "each arm"
+        },
+        {
+          "name": "Plank",
+          "sets": 3,
+          "reps": 1,
+          "note": "30–45 seconds"
+        }
+      ]
+    },
+    {
+      "week": 37,
+      "day": "wed",
+      "kind": "lift",
+      "title": "Deadlift and press",
+      "exercises": [
+        {
+          "name": "Deadlift",
+          "lift": "deadlift",
+          "sets": 3,
+          "reps": 3,
+          "percent": 87.5,
+          "note": "last set 1–2 reps in reserve"
+        },
+        {
+          "name": "Overhead press",
+          "lift": "ohp",
+          "sets": 4,
+          "reps": 3,
+          "percent": 87.5,
+          "note": "last set 1–2 reps in reserve"
+        },
+        {
+          "name": "Chin-up",
+          "sets": 3,
+          "reps": 6,
+          "weight_lb": 0,
+          "note": "add reps before weight"
+        },
+        {
+          "name": "Bulgarian split squat",
+          "sets": 3,
+          "reps": 8,
+          "note": "each leg, dumbbells"
+        }
+      ]
+    },
+    {
+      "week": 37,
+      "day": "fri",
+      "kind": "lift",
+      "title": "Volume day",
+      "exercises": [
+        {
+          "name": "Squat",
+          "lift": "squat",
+          "sets": 3,
+          "reps": 8,
+          "percent": 67.5
+        },
+        {
+          "name": "Bench press",
+          "lift": "bench",
+          "sets": 4,
+          "reps": 8,
+          "percent": 70
+        },
+        {
+          "name": "Overhead press",
+          "lift": "ohp",
+          "sets": 3,
+          "reps": 8,
+          "percent": 70
+        },
+        {
+          "name": "Romanian deadlift",
+          "lift": "deadlift",
+          "sets": 3,
+          "reps": 8,
+          "percent": 55
+        }
+      ]
+    },
+    {
+      "week": 38,
+      "day": "mon",
+      "kind": "lift",
+      "title": "Squat and bench (deload)",
+      "exercises": [
+        {
+          "name": "Squat",
+          "lift": "squat",
+          "sets": 3,
+          "reps": 5,
+          "percent": 60,
+          "note": "deload, crisp and easy"
+        },
+        {
+          "name": "Bench press",
+          "lift": "bench",
+          "sets": 3,
+          "reps": 5,
+          "percent": 60,
+          "note": "deload, crisp and easy"
+        },
+        {
+          "name": "One-arm dumbbell row",
+          "sets": 2,
+          "reps": 10,
+          "note": "each arm"
+        },
+        {
+          "name": "Plank",
+          "sets": 3,
+          "reps": 1,
+          "note": "30–45 seconds"
+        }
+      ]
+    },
+    {
+      "week": 38,
+      "day": "wed",
+      "kind": "lift",
+      "title": "Deadlift and press (deload)",
+      "exercises": [
+        {
+          "name": "Deadlift",
+          "lift": "deadlift",
+          "sets": 2,
+          "reps": 5,
+          "percent": 60,
+          "note": "deload, crisp and easy"
+        },
+        {
+          "name": "Overhead press",
+          "lift": "ohp",
+          "sets": 3,
+          "reps": 5,
+          "percent": 60,
+          "note": "deload, crisp and easy"
+        },
+        {
+          "name": "Chin-up",
+          "sets": 3,
+          "reps": 6,
+          "weight_lb": 0,
+          "note": "add reps before weight"
+        },
+        {
+          "name": "Bulgarian split squat",
+          "sets": 2,
+          "reps": 8,
+          "note": "each leg, dumbbells"
+        }
+      ]
+    },
+    {
+      "week": 38,
+      "day": "fri",
+      "kind": "lift",
+      "title": "Volume day (deload)",
+      "exercises": [
+        {
+          "name": "Squat",
+          "lift": "squat",
+          "sets": 2,
+          "reps": 8,
+          "percent": 52.5,
+          "note": "deload"
+        },
+        {
+          "name": "Bench press",
+          "lift": "bench",
+          "sets": 2,
+          "reps": 8,
+          "percent": 55,
+          "note": "deload"
+        },
+        {
+          "name": "Overhead press",
+          "lift": "ohp",
+          "sets": 2,
+          "reps": 8,
+          "percent": 55,
+          "note": "deload"
+        },
+        {
+          "name": "Romanian deadlift",
+          "lift": "deadlift",
+          "sets": 2,
+          "reps": 8,
+          "percent": 40,
+          "note": "deload"
+        }
+      ]
+    },
+    {
+      "week": 39,
+      "day": "mon",
+      "kind": "lift",
+      "title": "Final test: squat and bench",
+      "exercises": [
+        {
+          "name": "Squat",
+          "lift": "squat",
+          "sets": 1,
+          "reps": 3,
+          "percent": 85,
+          "note": "then work up to a heavy single"
+        },
+        {
+          "name": "Bench press",
+          "lift": "bench",
+          "sets": 1,
+          "reps": 3,
+          "percent": 85,
+          "note": "then work up to a heavy single"
+        }
+      ],
+      "notes": "Warm up, then work up in small jumps to a heavy single you could repeat once more. Record it on the Strength page as a tested max so the next block uses it."
+    },
+    {
+      "week": 39,
+      "day": "wed",
+      "kind": "lift",
+      "title": "Final test: deadlift and press",
+      "exercises": [
+        {
+          "name": "Deadlift",
+          "lift": "deadlift",
+          "sets": 1,
+          "reps": 3,
+          "percent": 85,
+          "note": "then work up to a heavy single"
+        },
+        {
+          "name": "Overhead press",
+          "lift": "ohp",
+          "sets": 1,
+          "reps": 3,
+          "percent": 85,
+          "note": "then work up to a heavy single"
+        }
+      ],
+      "notes": "Warm up, then work up in small jumps to a heavy single you could repeat once more. Record it on the Strength page as a tested max so the next block uses it."
+    },
+    {
+      "week": 39,
+      "day": "fri",
+      "kind": "recovery",
+      "title": "Mobility and a walk",
+      "notes": "Campaign lifting is done. Easy movement only before the final 5K."
+    }
+  ]
+}
