@@ -14,7 +14,8 @@
         "type": "race",
         "distance_miles": 3.1
       },
-      "notes": "Steady, honest effort to see where you start. Log it on Running as a measured 5K."
+      "notes": "Steady, honest effort to see where you start. Log it on Running as a measured 5K.",
+      "garmin_steps": "- Warmup 10m 12:00/mi-10:30/mi Pace\n- 5K effort 5km 10:30/mi-8:00/mi Pace\n- Cooldown 5m 12:00/mi-10:30/mi Pace"
     },
     {
       "week": 1,
@@ -26,7 +27,8 @@
         "distance_miles": 2.5,
         "pace": "11:00"
       },
-      "notes": "Conversational pace. Walk breaks are fine."
+      "notes": "Conversational pace. Walk breaks are fine.",
+      "garmin_steps": "- Easy 2.5mi 12:00/mi-10:30/mi Pace"
     },
     {
       "week": 1,
@@ -38,7 +40,8 @@
         "distance_miles": 3.5,
         "pace": "11:00"
       },
-      "notes": "Slow and relaxed. Time on feet matters more than pace."
+      "notes": "Slow and relaxed. Time on feet matters more than pace.",
+      "garmin_steps": "- Long run 3.5mi 12:00/mi-10:30/mi Pace"
     },
     {
       "week": 1,
@@ -50,7 +53,8 @@
         "distance_miles": 2,
         "pace": "11:00"
       },
-      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good."
+      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
+      "garmin_steps": "- Easy 2mi 12:00/mi-10:30/mi Pace"
     },
     {
       "week": 2,
@@ -62,7 +66,8 @@
         "distance_miles": 2.5,
         "pace": "11:00"
       },
-      "notes": "Finish with 4 × 20-second strides, walking back between."
+      "notes": "Finish with 4 × 20-second strides, walking back between.",
+      "garmin_steps": "- Easy 2.5mi 12:00/mi-10:30/mi Pace\n\n4x\n- Stride 20s 8:00/mi-7:00/mi Pace\n- Walk back 60s"
     },
     {
       "week": 2,
@@ -74,7 +79,8 @@
         "distance_miles": 2.5,
         "pace": "11:00"
       },
-      "notes": "Conversational pace."
+      "notes": "Conversational pace.",
+      "garmin_steps": "- Easy 2.5mi 12:00/mi-10:30/mi Pace"
     },
     {
       "week": 2,
@@ -86,7 +92,8 @@
         "distance_miles": 3.5,
         "pace": "11:00"
       },
-      "notes": "Slow and relaxed. Time on feet matters more than pace."
+      "notes": "Slow and relaxed. Time on feet matters more than pace.",
+      "garmin_steps": "- Long run 3.5mi 12:00/mi-10:30/mi Pace"
     },
     {
       "week": 2,
@@ -98,7 +105,8 @@
         "distance_miles": 2,
         "pace": "11:00"
       },
-      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good."
+      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
+      "garmin_steps": "- Easy 2mi 12:00/mi-10:30/mi Pace"
     },
     {
       "week": 3,
@@ -110,7 +118,8 @@
         "distance_miles": 2.5,
         "pace": "11:00"
       },
-      "notes": "Finish with 4 × 20-second strides, walking back between."
+      "notes": "Finish with 4 × 20-second strides, walking back between.",
+      "garmin_steps": "- Easy 2.5mi 12:00/mi-10:30/mi Pace\n\n4x\n- Stride 20s 8:00/mi-7:00/mi Pace\n- Walk back 60s"
     },
     {
       "week": 3,
@@ -122,7 +131,8 @@
         "distance_miles": 2.5,
         "pace": "11:00"
       },
-      "notes": "Conversational pace."
+      "notes": "Conversational pace.",
+      "garmin_steps": "- Easy 2.5mi 12:00/mi-10:30/mi Pace"
     },
     {
       "week": 3,
@@ -134,7 +144,8 @@
         "distance_miles": 4,
         "pace": "11:00"
       },
-      "notes": "Slow and relaxed. Time on feet matters more than pace."
+      "notes": "Slow and relaxed. Time on feet matters more than pace.",
+      "garmin_steps": "- Long run 4mi 12:00/mi-10:30/mi Pace"
     },
     {
       "week": 3,
@@ -146,7 +157,8 @@
         "distance_miles": 2,
         "pace": "11:00"
       },
-      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good."
+      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
+      "garmin_steps": "- Easy 2mi 12:00/mi-10:30/mi Pace"
     },
     {
       "week": 4,
@@ -158,7 +170,8 @@
         "distance_miles": 2,
         "pace": "11:00"
       },
-      "notes": "Finish with 4 × 20-second strides, walking back between."
+      "notes": "Finish with 4 × 20-second strides, walking back between.",
+      "garmin_steps": "- Easy 2mi 12:00/mi-10:30/mi Pace\n\n4x\n- Stride 20s 8:00/mi-7:00/mi Pace\n- Walk back 60s"
     },
     {
       "week": 4,
@@ -170,7 +183,8 @@
         "distance_miles": 2,
         "pace": "11:00"
       },
-      "notes": "Conversational pace."
+      "notes": "Conversational pace.",
+      "garmin_steps": "- Easy 2mi 12:00/mi-10:30/mi Pace"
     },
     {
       "week": 4,
@@ -182,7 +196,8 @@
         "distance_miles": 3,
         "pace": "11:00"
       },
-      "notes": "Slow and relaxed. Time on feet matters more than pace."
+      "notes": "Slow and relaxed. Time on feet matters more than pace.",
+      "garmin_steps": "- Long run 3mi 12:00/mi-10:30/mi Pace"
     },
     {
       "week": 4,
@@ -194,7 +209,8 @@
         "distance_miles": 2,
         "pace": "11:00"
       },
-      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good."
+      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
+      "garmin_steps": "- Easy 2mi 12:00/mi-10:30/mi Pace"
     },
     {
       "week": 5,
@@ -206,7 +222,8 @@
         "distance_miles": 2.5,
         "pace": "11:00"
       },
-      "notes": "Finish with 4 × 20-second strides, walking back between."
+      "notes": "Finish with 4 × 20-second strides, walking back between.",
+      "garmin_steps": "- Easy 2.5mi 12:00/mi-10:30/mi Pace\n\n4x\n- Stride 20s 8:00/mi-7:00/mi Pace\n- Walk back 60s"
     },
     {
       "week": 5,
@@ -218,7 +235,8 @@
         "distance_miles": 2.5,
         "pace": "11:00"
       },
-      "notes": "Conversational pace."
+      "notes": "Conversational pace.",
+      "garmin_steps": "- Easy 2.5mi 12:00/mi-10:30/mi Pace"
     },
     {
       "week": 5,
@@ -230,7 +248,8 @@
         "distance_miles": 4,
         "pace": "11:00"
       },
-      "notes": "Slow and relaxed. Time on feet matters more than pace."
+      "notes": "Slow and relaxed. Time on feet matters more than pace.",
+      "garmin_steps": "- Long run 4mi 12:00/mi-10:30/mi Pace"
     },
     {
       "week": 5,
@@ -242,7 +261,8 @@
         "distance_miles": 2,
         "pace": "11:00"
       },
-      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good."
+      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
+      "garmin_steps": "- Easy 2mi 12:00/mi-10:30/mi Pace"
     },
     {
       "week": 6,
@@ -254,7 +274,8 @@
         "distance_miles": 3,
         "pace": "11:00"
       },
-      "notes": "Finish with 4 × 20-second strides, walking back between."
+      "notes": "Finish with 4 × 20-second strides, walking back between.",
+      "garmin_steps": "- Easy 3mi 12:00/mi-10:30/mi Pace\n\n4x\n- Stride 20s 8:00/mi-7:00/mi Pace\n- Walk back 60s"
     },
     {
       "week": 6,
@@ -266,7 +287,8 @@
         "distance_miles": 3,
         "pace": "11:00"
       },
-      "notes": "Conversational pace."
+      "notes": "Conversational pace.",
+      "garmin_steps": "- Easy 3mi 12:00/mi-10:30/mi Pace"
     },
     {
       "week": 6,
@@ -278,7 +300,8 @@
         "distance_miles": 4.5,
         "pace": "11:00"
       },
-      "notes": "Slow and relaxed. Time on feet matters more than pace."
+      "notes": "Slow and relaxed. Time on feet matters more than pace.",
+      "garmin_steps": "- Long run 4.5mi 12:00/mi-10:30/mi Pace"
     },
     {
       "week": 6,
@@ -290,7 +313,8 @@
         "distance_miles": 2.5,
         "pace": "11:00"
       },
-      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good."
+      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
+      "garmin_steps": "- Easy 2.5mi 12:00/mi-10:30/mi Pace"
     },
     {
       "week": 7,
@@ -302,7 +326,8 @@
         "distance_miles": 3,
         "pace": "11:00"
       },
-      "notes": "Finish with 6 × 20-second strides, walking back between."
+      "notes": "Finish with 6 × 20-second strides, walking back between.",
+      "garmin_steps": "- Easy 3mi 12:00/mi-10:30/mi Pace\n\n6x\n- Stride 20s 8:00/mi-7:00/mi Pace\n- Walk back 60s"
     },
     {
       "week": 7,
@@ -314,7 +339,8 @@
         "distance_miles": 3,
         "pace": "11:00"
       },
-      "notes": "Conversational pace."
+      "notes": "Conversational pace.",
+      "garmin_steps": "- Easy 3mi 12:00/mi-10:30/mi Pace"
     },
     {
       "week": 7,
@@ -326,7 +352,8 @@
         "distance_miles": 4.5,
         "pace": "11:00"
       },
-      "notes": "Slow and relaxed. Time on feet matters more than pace."
+      "notes": "Slow and relaxed. Time on feet matters more than pace.",
+      "garmin_steps": "- Long run 4.5mi 12:00/mi-10:30/mi Pace"
     },
     {
       "week": 7,
@@ -338,7 +365,8 @@
         "distance_miles": 2.5,
         "pace": "11:00"
       },
-      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good."
+      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
+      "garmin_steps": "- Easy 2.5mi 12:00/mi-10:30/mi Pace"
     },
     {
       "week": 8,
@@ -350,7 +378,8 @@
         "distance_miles": 2,
         "pace": "11:00"
       },
-      "notes": "Finish with 6 × 20-second strides, walking back between."
+      "notes": "Finish with 6 × 20-second strides, walking back between.",
+      "garmin_steps": "- Easy 2mi 12:00/mi-10:30/mi Pace\n\n6x\n- Stride 20s 8:00/mi-7:00/mi Pace\n- Walk back 60s"
     },
     {
       "week": 8,
@@ -362,7 +391,8 @@
         "distance_miles": 2,
         "pace": "11:00"
       },
-      "notes": "Conversational pace."
+      "notes": "Conversational pace.",
+      "garmin_steps": "- Easy 2mi 12:00/mi-10:30/mi Pace"
     },
     {
       "week": 8,
@@ -374,7 +404,8 @@
         "distance_miles": 3.5,
         "pace": "11:00"
       },
-      "notes": "Slow and relaxed. Time on feet matters more than pace."
+      "notes": "Slow and relaxed. Time on feet matters more than pace.",
+      "garmin_steps": "- Long run 3.5mi 12:00/mi-10:30/mi Pace"
     },
     {
       "week": 8,
@@ -386,7 +417,8 @@
         "distance_miles": 2.5,
         "pace": "11:00"
       },
-      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good."
+      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
+      "garmin_steps": "- Easy 2.5mi 12:00/mi-10:30/mi Pace"
     },
     {
       "week": 9,
@@ -398,7 +430,8 @@
         "distance_miles": 3,
         "pace": "11:00"
       },
-      "notes": "Finish with 6 × 20-second strides, walking back between."
+      "notes": "Finish with 6 × 20-second strides, walking back between.",
+      "garmin_steps": "- Easy 3mi 12:00/mi-10:30/mi Pace\n\n6x\n- Stride 20s 8:00/mi-7:00/mi Pace\n- Walk back 60s"
     },
     {
       "week": 9,
@@ -410,7 +443,8 @@
         "distance_miles": 3,
         "pace": "11:00"
       },
-      "notes": "Conversational pace."
+      "notes": "Conversational pace.",
+      "garmin_steps": "- Easy 3mi 12:00/mi-10:30/mi Pace"
     },
     {
       "week": 9,
@@ -422,7 +456,8 @@
         "distance_miles": 4.5,
         "pace": "11:00"
       },
-      "notes": "Slow and relaxed. Time on feet matters more than pace."
+      "notes": "Slow and relaxed. Time on feet matters more than pace.",
+      "garmin_steps": "- Long run 4.5mi 12:00/mi-10:30/mi Pace"
     },
     {
       "week": 9,
@@ -434,7 +469,8 @@
         "distance_miles": 2.5,
         "pace": "11:00"
       },
-      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good."
+      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
+      "garmin_steps": "- Easy 2.5mi 12:00/mi-10:30/mi Pace"
     },
     {
       "week": 10,
@@ -446,7 +482,8 @@
         "distance_miles": 3,
         "pace": "11:00"
       },
-      "notes": "Finish with 6 × 20-second strides, walking back between."
+      "notes": "Finish with 6 × 20-second strides, walking back between.",
+      "garmin_steps": "- Easy 3mi 12:00/mi-10:30/mi Pace\n\n6x\n- Stride 20s 8:00/mi-7:00/mi Pace\n- Walk back 60s"
     },
     {
       "week": 10,
@@ -458,7 +495,8 @@
         "distance_miles": 3,
         "pace": "11:00"
       },
-      "notes": "Conversational pace."
+      "notes": "Conversational pace.",
+      "garmin_steps": "- Easy 3mi 12:00/mi-10:30/mi Pace"
     },
     {
       "week": 10,
@@ -470,7 +508,8 @@
         "distance_miles": 5,
         "pace": "11:00"
       },
-      "notes": "Slow and relaxed. Time on feet matters more than pace."
+      "notes": "Slow and relaxed. Time on feet matters more than pace.",
+      "garmin_steps": "- Long run 5mi 12:00/mi-10:30/mi Pace"
     },
     {
       "week": 10,
@@ -482,7 +521,8 @@
         "distance_miles": 2.5,
         "pace": "11:00"
       },
-      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good."
+      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
+      "garmin_steps": "- Easy 2.5mi 12:00/mi-10:30/mi Pace"
     },
     {
       "week": 11,
@@ -494,7 +534,8 @@
         "distance_miles": 3,
         "pace": "11:00"
       },
-      "notes": "Finish with 6 × 20-second strides, walking back between."
+      "notes": "Finish with 6 × 20-second strides, walking back between.",
+      "garmin_steps": "- Easy 3mi 12:00/mi-10:30/mi Pace\n\n6x\n- Stride 20s 8:00/mi-7:00/mi Pace\n- Walk back 60s"
     },
     {
       "week": 11,
@@ -506,7 +547,8 @@
         "distance_miles": 3,
         "pace": "11:00"
       },
-      "notes": "Conversational pace."
+      "notes": "Conversational pace.",
+      "garmin_steps": "- Easy 3mi 12:00/mi-10:30/mi Pace"
     },
     {
       "week": 11,
@@ -518,7 +560,8 @@
         "distance_miles": 5,
         "pace": "11:00"
       },
-      "notes": "Slow and relaxed. Time on feet matters more than pace."
+      "notes": "Slow and relaxed. Time on feet matters more than pace.",
+      "garmin_steps": "- Long run 5mi 12:00/mi-10:30/mi Pace"
     },
     {
       "week": 11,
@@ -530,7 +573,8 @@
         "distance_miles": 2.5,
         "pace": "11:00"
       },
-      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good."
+      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
+      "garmin_steps": "- Easy 2.5mi 12:00/mi-10:30/mi Pace"
     },
     {
       "week": 12,
@@ -542,7 +586,8 @@
         "distance_miles": 2.5,
         "pace": "11:00"
       },
-      "notes": "Finish with 6 × 20-second strides, walking back between."
+      "notes": "Finish with 6 × 20-second strides, walking back between.",
+      "garmin_steps": "- Easy 2.5mi 12:00/mi-10:30/mi Pace\n\n6x\n- Stride 20s 8:00/mi-7:00/mi Pace\n- Walk back 60s"
     },
     {
       "week": 12,
@@ -554,7 +599,8 @@
         "distance_miles": 2.5,
         "pace": "11:00"
       },
-      "notes": "Conversational pace."
+      "notes": "Conversational pace.",
+      "garmin_steps": "- Easy 2.5mi 12:00/mi-10:30/mi Pace"
     },
     {
       "week": 12,
@@ -566,7 +612,8 @@
         "distance_miles": 4,
         "pace": "11:00"
       },
-      "notes": "Slow and relaxed. Time on feet matters more than pace."
+      "notes": "Slow and relaxed. Time on feet matters more than pace.",
+      "garmin_steps": "- Long run 4mi 12:00/mi-10:30/mi Pace"
     },
     {
       "week": 12,
@@ -578,7 +625,8 @@
         "distance_miles": 2.5,
         "pace": "11:00"
       },
-      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good."
+      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
+      "garmin_steps": "- Easy 2.5mi 12:00/mi-10:30/mi Pace"
     },
     {
       "week": 13,
@@ -590,7 +638,8 @@
         "distance_miles": 2.5,
         "pace": "10:40"
       },
-      "notes": "Finish with 4 × 20-second relaxed strides. Sunday is a 5K time trial."
+      "notes": "Finish with 4 × 20-second relaxed strides. Sunday is a 5K time trial.",
+      "garmin_steps": "- Easy 2.5mi 11:40/mi-10:10/mi Pace\n\n4x\n- Stride 20s 8:00/mi-7:00/mi Pace\n- Walk back 60s"
     },
     {
       "week": 13,
@@ -602,7 +651,8 @@
         "distance_miles": 2.5,
         "pace": "10:40"
       },
-      "notes": "Conversational pace."
+      "notes": "Conversational pace.",
+      "garmin_steps": "- Easy 2.5mi 11:40/mi-10:10/mi Pace"
     },
     {
       "week": 13,
@@ -613,7 +663,8 @@
         "type": "race",
         "distance_miles": 3.1
       },
-      "notes": "Warm up a mile, then run 5K hard and even. Log it on Running as a measured 5K."
+      "notes": "Warm up a mile, then run 5K hard and even. Log it on Running as a measured 5K.",
+      "garmin_steps": "- Warmup 1mi 11:40/mi-10:10/mi Pace\n- 5K time trial 5km 9:30/mi-7:50/mi Pace\n- Cooldown 0.5mi 11:40/mi-10:10/mi Pace"
     },
     {
       "week": 13,
@@ -625,7 +676,8 @@
         "distance_miles": 2.5,
         "pace": "10:40"
       },
-      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good."
+      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
+      "garmin_steps": "- Easy 2.5mi 11:40/mi-10:10/mi Pace"
     },
     {
       "week": 14,
@@ -637,7 +689,8 @@
         "distance_miles": 4.5,
         "pace": "9:10"
       },
-      "notes": "1 mile easy, then 2 × 8 minutes at 9:10/mi with 2 minutes easy jog between, then easy to finish. Comfortably hard, not racing."
+      "notes": "1 mile easy, then 2 × 8 minutes at 9:10/mi with 2 minutes easy jog between, then easy to finish. Comfortably hard, not racing.",
+      "garmin_steps": "- Warmup 1mi 11:40/mi-10:10/mi Pace\n\n2x\n- Tempo 8m 9:20/mi-9:00/mi Pace\n- Recover 2m 11:40/mi-10:10/mi Pace\n\n- Cooldown 1.5mi 11:40/mi-10:10/mi Pace"
     },
     {
       "week": 14,
@@ -649,7 +702,8 @@
         "distance_miles": 3.5,
         "pace": "10:40"
       },
-      "notes": "Conversational pace."
+      "notes": "Conversational pace.",
+      "garmin_steps": "- Easy 3.5mi 11:40/mi-10:10/mi Pace"
     },
     {
       "week": 14,
@@ -661,7 +715,8 @@
         "distance_miles": 5.5,
         "pace": "10:40"
       },
-      "notes": "Slow and relaxed. Time on feet matters more than pace."
+      "notes": "Slow and relaxed. Time on feet matters more than pace.",
+      "garmin_steps": "- Long run 5.5mi 11:40/mi-10:10/mi Pace"
     },
     {
       "week": 14,
@@ -673,7 +728,8 @@
         "distance_miles": 2.5,
         "pace": "10:40"
       },
-      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good."
+      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
+      "garmin_steps": "- Easy 2.5mi 11:40/mi-10:10/mi Pace"
     },
     {
       "week": 15,
@@ -685,7 +741,8 @@
         "distance_miles": 4.5,
         "pace": "9:10"
       },
-      "notes": "1 mile easy, then 2 × 8 minutes at 9:10/mi with 2 minutes easy jog between, then easy to finish. Comfortably hard, not racing."
+      "notes": "1 mile easy, then 2 × 8 minutes at 9:10/mi with 2 minutes easy jog between, then easy to finish. Comfortably hard, not racing.",
+      "garmin_steps": "- Warmup 1mi 11:40/mi-10:10/mi Pace\n\n2x\n- Tempo 8m 9:20/mi-9:00/mi Pace\n- Recover 2m 11:40/mi-10:10/mi Pace\n\n- Cooldown 1.5mi 11:40/mi-10:10/mi Pace"
     },
     {
       "week": 15,
@@ -697,7 +754,8 @@
         "distance_miles": 3.5,
         "pace": "10:40"
       },
-      "notes": "Conversational pace."
+      "notes": "Conversational pace.",
+      "garmin_steps": "- Easy 3.5mi 11:40/mi-10:10/mi Pace"
     },
     {
       "week": 15,
@@ -709,7 +767,8 @@
         "distance_miles": 5.5,
         "pace": "10:40"
       },
-      "notes": "Slow and relaxed. Time on feet matters more than pace."
+      "notes": "Slow and relaxed. Time on feet matters more than pace.",
+      "garmin_steps": "- Long run 5.5mi 11:40/mi-10:10/mi Pace"
     },
     {
       "week": 15,
@@ -721,7 +780,8 @@
         "distance_miles": 2.5,
         "pace": "10:40"
       },
-      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good."
+      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
+      "garmin_steps": "- Easy 2.5mi 11:40/mi-10:10/mi Pace"
     },
     {
       "week": 16,
@@ -733,7 +793,8 @@
         "distance_miles": 3.5,
         "pace": "9:10"
       },
-      "notes": "1 mile easy, then 2 × 8 minutes at 9:10/mi with 2 minutes easy jog between, then easy to finish. Comfortably hard, not racing."
+      "notes": "1 mile easy, then 2 × 8 minutes at 9:10/mi with 2 minutes easy jog between, then easy to finish. Comfortably hard, not racing.",
+      "garmin_steps": "- Warmup 1mi 11:40/mi-10:10/mi Pace\n\n2x\n- Tempo 8m 9:20/mi-9:00/mi Pace\n- Recover 2m 11:40/mi-10:10/mi Pace\n\n- Cooldown 0.5mi 11:40/mi-10:10/mi Pace"
     },
     {
       "week": 16,
@@ -745,7 +806,8 @@
         "distance_miles": 2.5,
         "pace": "10:40"
       },
-      "notes": "Conversational pace."
+      "notes": "Conversational pace.",
+      "garmin_steps": "- Easy 2.5mi 11:40/mi-10:10/mi Pace"
     },
     {
       "week": 16,
@@ -757,7 +819,8 @@
         "distance_miles": 4.5,
         "pace": "10:40"
       },
-      "notes": "Slow and relaxed. Time on feet matters more than pace."
+      "notes": "Slow and relaxed. Time on feet matters more than pace.",
+      "garmin_steps": "- Long run 4.5mi 11:40/mi-10:10/mi Pace"
     },
     {
       "week": 16,
@@ -769,7 +832,8 @@
         "distance_miles": 3,
         "pace": "10:40"
       },
-      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good."
+      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
+      "garmin_steps": "- Easy 3mi 11:40/mi-10:10/mi Pace"
     },
     {
       "week": 17,
@@ -781,7 +845,8 @@
         "distance_miles": 4.5,
         "pace": "9:10"
       },
-      "notes": "1 mile easy, then 3 × 8 minutes at 9:10/mi with 2 minutes easy jog between, then easy to finish. Comfortably hard, not racing."
+      "notes": "1 mile easy, then 3 × 8 minutes at 9:10/mi with 2 minutes easy jog between, then easy to finish. Comfortably hard, not racing.",
+      "garmin_steps": "- Warmup 1mi 11:40/mi-10:10/mi Pace\n\n3x\n- Tempo 8m 9:20/mi-9:00/mi Pace\n- Recover 2m 11:40/mi-10:10/mi Pace\n\n- Cooldown 0.5mi 11:40/mi-10:10/mi Pace"
     },
     {
       "week": 17,
@@ -793,7 +858,8 @@
         "distance_miles": 3.5,
         "pace": "10:40"
       },
-      "notes": "Conversational pace."
+      "notes": "Conversational pace.",
+      "garmin_steps": "- Easy 3.5mi 11:40/mi-10:10/mi Pace"
     },
     {
       "week": 17,
@@ -805,7 +871,8 @@
         "distance_miles": 6,
         "pace": "10:40"
       },
-      "notes": "Slow and relaxed. Time on feet matters more than pace."
+      "notes": "Slow and relaxed. Time on feet matters more than pace.",
+      "garmin_steps": "- Long run 6mi 11:40/mi-10:10/mi Pace"
     },
     {
       "week": 17,
@@ -817,7 +884,8 @@
         "distance_miles": 3,
         "pace": "10:40"
       },
-      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good."
+      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
+      "garmin_steps": "- Easy 3mi 11:40/mi-10:10/mi Pace"
     },
     {
       "week": 18,
@@ -829,7 +897,8 @@
         "distance_miles": 4.5,
         "pace": "9:10"
       },
-      "notes": "1 mile easy, then 3 × 8 minutes at 9:10/mi with 2 minutes easy jog between, then easy to finish. Comfortably hard, not racing."
+      "notes": "1 mile easy, then 3 × 8 minutes at 9:10/mi with 2 minutes easy jog between, then easy to finish. Comfortably hard, not racing.",
+      "garmin_steps": "- Warmup 1mi 11:40/mi-10:10/mi Pace\n\n3x\n- Tempo 8m 9:20/mi-9:00/mi Pace\n- Recover 2m 11:40/mi-10:10/mi Pace\n\n- Cooldown 0.5mi 11:40/mi-10:10/mi Pace"
     },
     {
       "week": 18,
@@ -841,7 +910,8 @@
         "distance_miles": 3.5,
         "pace": "10:40"
       },
-      "notes": "Conversational pace."
+      "notes": "Conversational pace.",
+      "garmin_steps": "- Easy 3.5mi 11:40/mi-10:10/mi Pace"
     },
     {
       "week": 18,
@@ -853,7 +923,8 @@
         "distance_miles": 6,
         "pace": "10:40"
       },
-      "notes": "Slow and relaxed. Time on feet matters more than pace."
+      "notes": "Slow and relaxed. Time on feet matters more than pace.",
+      "garmin_steps": "- Long run 6mi 11:40/mi-10:10/mi Pace"
     },
     {
       "week": 18,
@@ -865,7 +936,8 @@
         "distance_miles": 3,
         "pace": "10:40"
       },
-      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good."
+      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
+      "garmin_steps": "- Easy 3mi 11:40/mi-10:10/mi Pace"
     },
     {
       "week": 19,
@@ -877,7 +949,8 @@
         "distance_miles": 4.5,
         "pace": "9:10"
       },
-      "notes": "1 mile easy, then 3 × 8 minutes at 9:10/mi with 2 minutes easy jog between, then easy to finish. Comfortably hard, not racing."
+      "notes": "1 mile easy, then 3 × 8 minutes at 9:10/mi with 2 minutes easy jog between, then easy to finish. Comfortably hard, not racing.",
+      "garmin_steps": "- Warmup 1mi 11:40/mi-10:10/mi Pace\n\n3x\n- Tempo 8m 9:20/mi-9:00/mi Pace\n- Recover 2m 11:40/mi-10:10/mi Pace\n\n- Cooldown 0.5mi 11:40/mi-10:10/mi Pace"
     },
     {
       "week": 19,
@@ -889,7 +962,8 @@
         "distance_miles": 3.5,
         "pace": "10:40"
       },
-      "notes": "Conversational pace."
+      "notes": "Conversational pace.",
+      "garmin_steps": "- Easy 3.5mi 11:40/mi-10:10/mi Pace"
     },
     {
       "week": 19,
@@ -901,7 +975,8 @@
         "distance_miles": 6,
         "pace": "10:40"
       },
-      "notes": "Slow and relaxed. Time on feet matters more than pace."
+      "notes": "Slow and relaxed. Time on feet matters more than pace.",
+      "garmin_steps": "- Long run 6mi 11:40/mi-10:10/mi Pace"
     },
     {
       "week": 19,
@@ -913,7 +988,8 @@
         "distance_miles": 3,
         "pace": "10:40"
       },
-      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good."
+      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
+      "garmin_steps": "- Easy 3mi 11:40/mi-10:10/mi Pace"
     },
     {
       "week": 20,
@@ -925,7 +1001,8 @@
         "distance_miles": 3.5,
         "pace": "8:50"
       },
-      "notes": "1 mile easy, then 2 × 8 minutes at 8:50/mi with 2 minutes easy jog between, then easy to finish. Comfortably hard, not racing."
+      "notes": "1 mile easy, then 2 × 8 minutes at 8:50/mi with 2 minutes easy jog between, then easy to finish. Comfortably hard, not racing.",
+      "garmin_steps": "- Warmup 1mi 11:40/mi-10:10/mi Pace\n\n2x\n- Tempo 8m 9:00/mi-8:40/mi Pace\n- Recover 2m 11:40/mi-10:10/mi Pace\n\n- Cooldown 0.5mi 11:40/mi-10:10/mi Pace"
     },
     {
       "week": 20,
@@ -937,7 +1014,8 @@
         "distance_miles": 2.5,
         "pace": "10:40"
       },
-      "notes": "Conversational pace."
+      "notes": "Conversational pace.",
+      "garmin_steps": "- Easy 2.5mi 11:40/mi-10:10/mi Pace"
     },
     {
       "week": 20,
@@ -949,7 +1027,8 @@
         "distance_miles": 5,
         "pace": "10:40"
       },
-      "notes": "Slow and relaxed. Time on feet matters more than pace."
+      "notes": "Slow and relaxed. Time on feet matters more than pace.",
+      "garmin_steps": "- Long run 5mi 11:40/mi-10:10/mi Pace"
     },
     {
       "week": 20,
@@ -961,7 +1040,8 @@
         "distance_miles": 3,
         "pace": "10:40"
       },
-      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good."
+      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
+      "garmin_steps": "- Easy 3mi 11:40/mi-10:10/mi Pace"
     },
     {
       "week": 21,
@@ -973,7 +1053,8 @@
         "distance_miles": 4.5,
         "pace": "8:50"
       },
-      "notes": "1 mile easy, then 4 × 8 minutes at 8:50/mi with 2 minutes easy jog between, then easy to finish. Comfortably hard, not racing."
+      "notes": "1 mile easy, then 4 × 8 minutes at 8:50/mi with 2 minutes easy jog between, then easy to finish. Comfortably hard, not racing.",
+      "garmin_steps": "- Warmup 1mi 11:40/mi-10:10/mi Pace\n\n4x\n- Tempo 8m 9:00/mi-8:40/mi Pace\n- Recover 2m 11:40/mi-10:10/mi Pace\n\n- Cooldown 0.5mi 11:40/mi-10:10/mi Pace"
     },
     {
       "week": 21,
@@ -985,7 +1066,8 @@
         "distance_miles": 3.5,
         "pace": "10:40"
       },
-      "notes": "Conversational pace."
+      "notes": "Conversational pace.",
+      "garmin_steps": "- Easy 3.5mi 11:40/mi-10:10/mi Pace"
     },
     {
       "week": 21,
@@ -997,7 +1079,8 @@
         "distance_miles": 6.5,
         "pace": "10:40"
       },
-      "notes": "Slow and relaxed. Time on feet matters more than pace."
+      "notes": "Slow and relaxed. Time on feet matters more than pace.",
+      "garmin_steps": "- Long run 6.5mi 11:40/mi-10:10/mi Pace"
     },
     {
       "week": 21,
@@ -1009,7 +1092,8 @@
         "distance_miles": 3,
         "pace": "10:40"
       },
-      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good."
+      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
+      "garmin_steps": "- Easy 3mi 11:40/mi-10:10/mi Pace"
     },
     {
       "week": 22,
@@ -1021,7 +1105,8 @@
         "distance_miles": 5,
         "pace": "8:50"
       },
-      "notes": "1 mile easy, then 4 × 8 minutes at 8:50/mi with 2 minutes easy jog between, then easy to finish. Comfortably hard, not racing."
+      "notes": "1 mile easy, then 4 × 8 minutes at 8:50/mi with 2 minutes easy jog between, then easy to finish. Comfortably hard, not racing.",
+      "garmin_steps": "- Warmup 1mi 11:40/mi-10:10/mi Pace\n\n4x\n- Tempo 8m 9:00/mi-8:40/mi Pace\n- Recover 2m 11:40/mi-10:10/mi Pace\n\n- Cooldown 0.5mi 11:40/mi-10:10/mi Pace"
     },
     {
       "week": 22,
@@ -1033,7 +1118,8 @@
         "distance_miles": 4,
         "pace": "10:40"
       },
-      "notes": "Conversational pace."
+      "notes": "Conversational pace.",
+      "garmin_steps": "- Easy 4mi 11:40/mi-10:10/mi Pace"
     },
     {
       "week": 22,
@@ -1045,7 +1131,8 @@
         "distance_miles": 6.5,
         "pace": "10:40"
       },
-      "notes": "Slow and relaxed. Time on feet matters more than pace."
+      "notes": "Slow and relaxed. Time on feet matters more than pace.",
+      "garmin_steps": "- Long run 6.5mi 11:40/mi-10:10/mi Pace"
     },
     {
       "week": 22,
@@ -1057,7 +1144,8 @@
         "distance_miles": 3,
         "pace": "10:40"
       },
-      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good."
+      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
+      "garmin_steps": "- Easy 3mi 11:40/mi-10:10/mi Pace"
     },
     {
       "week": 23,
@@ -1069,7 +1157,8 @@
         "distance_miles": 5,
         "pace": "8:50"
       },
-      "notes": "1 mile easy, then 4 × 8 minutes at 8:50/mi with 2 minutes easy jog between, then easy to finish. Comfortably hard, not racing."
+      "notes": "1 mile easy, then 4 × 8 minutes at 8:50/mi with 2 minutes easy jog between, then easy to finish. Comfortably hard, not racing.",
+      "garmin_steps": "- Warmup 1mi 11:40/mi-10:10/mi Pace\n\n4x\n- Tempo 8m 9:00/mi-8:40/mi Pace\n- Recover 2m 11:40/mi-10:10/mi Pace\n\n- Cooldown 0.5mi 11:40/mi-10:10/mi Pace"
     },
     {
       "week": 23,
@@ -1081,7 +1170,8 @@
         "distance_miles": 4,
         "pace": "10:40"
       },
-      "notes": "Conversational pace."
+      "notes": "Conversational pace.",
+      "garmin_steps": "- Easy 4mi 11:40/mi-10:10/mi Pace"
     },
     {
       "week": 23,
@@ -1093,7 +1183,8 @@
         "distance_miles": 7,
         "pace": "10:40"
       },
-      "notes": "Slow and relaxed. Time on feet matters more than pace."
+      "notes": "Slow and relaxed. Time on feet matters more than pace.",
+      "garmin_steps": "- Long run 7mi 11:40/mi-10:10/mi Pace"
     },
     {
       "week": 23,
@@ -1105,7 +1196,8 @@
         "distance_miles": 3,
         "pace": "10:40"
       },
-      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good."
+      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
+      "garmin_steps": "- Easy 3mi 11:40/mi-10:10/mi Pace"
     },
     {
       "week": 24,
@@ -1117,7 +1209,8 @@
         "distance_miles": 4,
         "pace": "8:50"
       },
-      "notes": "1 mile easy, then 2 × 8 minutes at 8:50/mi with 2 minutes easy jog between, then easy to finish. Comfortably hard, not racing."
+      "notes": "1 mile easy, then 2 × 8 minutes at 8:50/mi with 2 minutes easy jog between, then easy to finish. Comfortably hard, not racing.",
+      "garmin_steps": "- Warmup 1mi 11:40/mi-10:10/mi Pace\n\n2x\n- Tempo 8m 9:00/mi-8:40/mi Pace\n- Recover 2m 11:40/mi-10:10/mi Pace\n\n- Cooldown 1mi 11:40/mi-10:10/mi Pace"
     },
     {
       "week": 24,
@@ -1129,7 +1222,8 @@
         "distance_miles": 3,
         "pace": "10:40"
       },
-      "notes": "Conversational pace."
+      "notes": "Conversational pace.",
+      "garmin_steps": "- Easy 3mi 11:40/mi-10:10/mi Pace"
     },
     {
       "week": 24,
@@ -1141,7 +1235,8 @@
         "distance_miles": 5,
         "pace": "10:40"
       },
-      "notes": "Slow and relaxed. Time on feet matters more than pace."
+      "notes": "Slow and relaxed. Time on feet matters more than pace.",
+      "garmin_steps": "- Long run 5mi 11:40/mi-10:10/mi Pace"
     },
     {
       "week": 24,
@@ -1153,7 +1248,8 @@
         "distance_miles": 3,
         "pace": "10:40"
       },
-      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good."
+      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
+      "garmin_steps": "- Easy 3mi 11:40/mi-10:10/mi Pace"
     },
     {
       "week": 25,
@@ -1165,7 +1261,8 @@
         "distance_miles": 5,
         "pace": "8:50"
       },
-      "notes": "1 mile easy, then 4 × 8 minutes at 8:50/mi with 2 minutes easy jog between, then easy to finish. Comfortably hard, not racing."
+      "notes": "1 mile easy, then 4 × 8 minutes at 8:50/mi with 2 minutes easy jog between, then easy to finish. Comfortably hard, not racing.",
+      "garmin_steps": "- Warmup 1mi 11:40/mi-10:10/mi Pace\n\n4x\n- Tempo 8m 9:00/mi-8:40/mi Pace\n- Recover 2m 11:40/mi-10:10/mi Pace\n\n- Cooldown 0.5mi 11:40/mi-10:10/mi Pace"
     },
     {
       "week": 25,
@@ -1177,7 +1274,8 @@
         "distance_miles": 4,
         "pace": "10:40"
       },
-      "notes": "Conversational pace."
+      "notes": "Conversational pace.",
+      "garmin_steps": "- Easy 4mi 11:40/mi-10:10/mi Pace"
     },
     {
       "week": 25,
@@ -1189,7 +1287,8 @@
         "distance_miles": 7,
         "pace": "10:40"
       },
-      "notes": "Slow and relaxed. Time on feet matters more than pace."
+      "notes": "Slow and relaxed. Time on feet matters more than pace.",
+      "garmin_steps": "- Long run 7mi 11:40/mi-10:10/mi Pace"
     },
     {
       "week": 25,
@@ -1201,7 +1300,8 @@
         "distance_miles": 3,
         "pace": "10:40"
       },
-      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good."
+      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
+      "garmin_steps": "- Easy 3mi 11:40/mi-10:10/mi Pace"
     },
     {
       "week": 26,
@@ -1213,7 +1313,8 @@
         "distance_miles": 3,
         "pace": "10:40"
       },
-      "notes": "Finish with 4 × 20-second relaxed strides. Sunday is a 5K time trial."
+      "notes": "Finish with 4 × 20-second relaxed strides. Sunday is a 5K time trial.",
+      "garmin_steps": "- Easy 3mi 11:40/mi-10:10/mi Pace\n\n4x\n- Stride 20s 8:00/mi-7:00/mi Pace\n- Walk back 60s"
     },
     {
       "week": 26,
@@ -1225,7 +1326,8 @@
         "distance_miles": 3,
         "pace": "10:40"
       },
-      "notes": "Conversational pace."
+      "notes": "Conversational pace.",
+      "garmin_steps": "- Easy 3mi 11:40/mi-10:10/mi Pace"
     },
     {
       "week": 26,
@@ -1236,7 +1338,8 @@
         "type": "race",
         "distance_miles": 3.1
       },
-      "notes": "Warm up a mile, then run 5K hard and even. Log it on Running as a measured 5K."
+      "notes": "Warm up a mile, then run 5K hard and even. Log it on Running as a measured 5K.",
+      "garmin_steps": "- Warmup 1mi 11:40/mi-10:10/mi Pace\n- 5K time trial 5km 9:30/mi-7:50/mi Pace\n- Cooldown 0.5mi 11:40/mi-10:10/mi Pace"
     },
     {
       "week": 26,
@@ -1248,7 +1351,8 @@
         "distance_miles": 3.5,
         "pace": "10:40"
       },
-      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good."
+      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
+      "garmin_steps": "- Easy 3.5mi 11:40/mi-10:10/mi Pace"
     },
     {
       "week": 27,
@@ -1260,7 +1364,8 @@
         "distance_miles": 5.5,
         "pace": "8:00"
       },
-      "notes": "1 mile easy warm-up, then 5 × 800 m at 7:55/mi pace, 400 m jog between, then easy to finish. 8:03/mi is sub-25 pace."
+      "notes": "1 mile easy warm-up, then 5 × 800 m at 7:55/mi pace, 400 m jog between, then easy to finish. 8:03/mi is sub-25 pace.",
+      "garmin_steps": "- Warmup 1mi 11:20/mi-9:50/mi Pace\n\n5x\n- 800mtr 8:00/mi-7:50/mi Pace\n- Recover 400mtr 11:20/mi-9:50/mi Pace\n\n- Cooldown 2mi 11:20/mi-9:50/mi Pace"
     },
     {
       "week": 27,
@@ -1272,7 +1377,8 @@
         "distance_miles": 4,
         "pace": "10:20"
       },
-      "notes": "Conversational pace."
+      "notes": "Conversational pace.",
+      "garmin_steps": "- Easy 4mi 11:20/mi-9:50/mi Pace"
     },
     {
       "week": 27,
@@ -1284,7 +1390,8 @@
         "distance_miles": 7.5,
         "pace": "10:20"
       },
-      "notes": "Slow and relaxed. Time on feet matters more than pace."
+      "notes": "Slow and relaxed. Time on feet matters more than pace.",
+      "garmin_steps": "- Long run 7.5mi 11:20/mi-9:50/mi Pace"
     },
     {
       "week": 27,
@@ -1296,7 +1403,8 @@
         "distance_miles": 3.5,
         "pace": "10:20"
       },
-      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good."
+      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
+      "garmin_steps": "- Easy 3.5mi 11:20/mi-9:50/mi Pace"
     },
     {
       "week": 28,
@@ -1308,7 +1416,8 @@
         "distance_miles": 4.5,
         "pace": "8:00"
       },
-      "notes": "1 mile easy warm-up, then 4 × 400 m at 7:45/mi pace, full recovery, then easy to finish. 8:03/mi is sub-25 pace."
+      "notes": "1 mile easy warm-up, then 4 × 400 m at 7:45/mi pace, full recovery, then easy to finish. 8:03/mi is sub-25 pace.",
+      "garmin_steps": "- Warmup 1mi 11:20/mi-9:50/mi Pace\n\n4x\n- 400mtr 7:50/mi-7:40/mi Pace\n- Recover 2m 11:20/mi-9:50/mi Pace\n\n- Cooldown 1.5mi 11:20/mi-9:50/mi Pace"
     },
     {
       "week": 28,
@@ -1320,7 +1429,8 @@
         "distance_miles": 3,
         "pace": "10:20"
       },
-      "notes": "Conversational pace."
+      "notes": "Conversational pace.",
+      "garmin_steps": "- Easy 3mi 11:20/mi-9:50/mi Pace"
     },
     {
       "week": 28,
@@ -1332,7 +1442,8 @@
         "distance_miles": 5.5,
         "pace": "10:20"
       },
-      "notes": "Slow and relaxed. Time on feet matters more than pace."
+      "notes": "Slow and relaxed. Time on feet matters more than pace.",
+      "garmin_steps": "- Long run 5.5mi 11:20/mi-9:50/mi Pace"
     },
     {
       "week": 28,
@@ -1344,7 +1455,8 @@
         "distance_miles": 3.5,
         "pace": "10:20"
       },
-      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good."
+      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
+      "garmin_steps": "- Easy 3.5mi 11:20/mi-9:50/mi Pace"
     },
     {
       "week": 29,
@@ -1356,7 +1468,8 @@
         "distance_miles": 5.5,
         "pace": "8:00"
       },
-      "notes": "1 mile easy warm-up, then 4 × 1 km at 8:00/mi pace, 2 minutes jog between, then easy to finish. 8:03/mi is sub-25 pace."
+      "notes": "1 mile easy warm-up, then 4 × 1 km at 8:00/mi pace, 2 minutes jog between, then easy to finish. 8:03/mi is sub-25 pace.",
+      "garmin_steps": "- Warmup 1mi 11:20/mi-9:50/mi Pace\n\n4x\n- 1km 8:05/mi-7:55/mi Pace\n- Recover 2m 11:20/mi-9:50/mi Pace\n\n- Cooldown 2.5mi 11:20/mi-9:50/mi Pace"
     },
     {
       "week": 29,
@@ -1368,7 +1481,8 @@
         "distance_miles": 4,
         "pace": "10:20"
       },
-      "notes": "Conversational pace."
+      "notes": "Conversational pace.",
+      "garmin_steps": "- Easy 4mi 11:20/mi-9:50/mi Pace"
     },
     {
       "week": 29,
@@ -1380,7 +1494,8 @@
         "distance_miles": 7.5,
         "pace": "10:20"
       },
-      "notes": "Slow and relaxed. Time on feet matters more than pace."
+      "notes": "Slow and relaxed. Time on feet matters more than pace.",
+      "garmin_steps": "- Long run 7.5mi 11:20/mi-9:50/mi Pace"
     },
     {
       "week": 29,
@@ -1392,7 +1507,8 @@
         "distance_miles": 3.5,
         "pace": "10:20"
       },
-      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good."
+      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
+      "garmin_steps": "- Easy 3.5mi 11:20/mi-9:50/mi Pace"
     },
     {
       "week": 30,
@@ -1404,7 +1520,8 @@
         "distance_miles": 5.5,
         "pace": "8:00"
       },
-      "notes": "1 mile easy warm-up, then 5 × 1 km at 8:00/mi pace, 2 minutes jog between, then easy to finish. 8:03/mi is sub-25 pace."
+      "notes": "1 mile easy warm-up, then 5 × 1 km at 8:00/mi pace, 2 minutes jog between, then easy to finish. 8:03/mi is sub-25 pace.",
+      "garmin_steps": "- Warmup 1mi 11:20/mi-9:50/mi Pace\n\n5x\n- 1km 8:05/mi-7:55/mi Pace\n- Recover 2m 11:20/mi-9:50/mi Pace\n\n- Cooldown 2mi 11:20/mi-9:50/mi Pace"
     },
     {
       "week": 30,
@@ -1416,7 +1533,8 @@
         "distance_miles": 4,
         "pace": "10:20"
       },
-      "notes": "Conversational pace."
+      "notes": "Conversational pace.",
+      "garmin_steps": "- Easy 4mi 11:20/mi-9:50/mi Pace"
     },
     {
       "week": 30,
@@ -1428,7 +1546,8 @@
         "distance_miles": 8,
         "pace": "10:20"
       },
-      "notes": "Slow and relaxed. Time on feet matters more than pace."
+      "notes": "Slow and relaxed. Time on feet matters more than pace.",
+      "garmin_steps": "- Long run 8mi 11:20/mi-9:50/mi Pace"
     },
     {
       "week": 30,
@@ -1440,7 +1559,8 @@
         "distance_miles": 3.5,
         "pace": "10:20"
       },
-      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good."
+      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
+      "garmin_steps": "- Easy 3.5mi 11:20/mi-9:50/mi Pace"
     },
     {
       "week": 31,
@@ -1452,7 +1572,8 @@
         "distance_miles": 6,
         "pace": "8:00"
       },
-      "notes": "1 mile easy warm-up, then 3 × 1 mile at 8:05/mi, 3 minutes jog between, then easy to finish. 8:03/mi is sub-25 pace."
+      "notes": "1 mile easy warm-up, then 3 × 1 mile at 8:05/mi, 3 minutes jog between, then easy to finish. 8:03/mi is sub-25 pace.",
+      "garmin_steps": "- Warmup 1mi 11:20/mi-9:50/mi Pace\n\n3x\n- 1mi 8:10/mi-8:00/mi Pace\n- Recover 3m 11:20/mi-9:50/mi Pace\n\n- Cooldown 3.5mi 11:20/mi-9:50/mi Pace"
     },
     {
       "week": 31,
@@ -1464,7 +1585,8 @@
         "distance_miles": 4.5,
         "pace": "10:20"
       },
-      "notes": "Conversational pace."
+      "notes": "Conversational pace.",
+      "garmin_steps": "- Easy 4.5mi 11:20/mi-9:50/mi Pace"
     },
     {
       "week": 31,
@@ -1476,7 +1598,8 @@
         "distance_miles": 8,
         "pace": "10:20"
       },
-      "notes": "Slow and relaxed. Time on feet matters more than pace."
+      "notes": "Slow and relaxed. Time on feet matters more than pace.",
+      "garmin_steps": "- Long run 8mi 11:20/mi-9:50/mi Pace"
     },
     {
       "week": 31,
@@ -1488,7 +1611,8 @@
         "distance_miles": 3.5,
         "pace": "10:20"
       },
-      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good."
+      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
+      "garmin_steps": "- Easy 3.5mi 11:20/mi-9:50/mi Pace"
     },
     {
       "week": 32,
@@ -1500,7 +1624,8 @@
         "distance_miles": 5,
         "pace": "8:00"
       },
-      "notes": "1 mile easy warm-up, then 4 × 400 m at 7:45/mi pace, full recovery, then easy to finish. 8:03/mi is sub-25 pace."
+      "notes": "1 mile easy warm-up, then 4 × 400 m at 7:45/mi pace, full recovery, then easy to finish. 8:03/mi is sub-25 pace.",
+      "garmin_steps": "- Warmup 1mi 11:20/mi-9:50/mi Pace\n\n4x\n- 400mtr 7:50/mi-7:40/mi Pace\n- Recover 2m 11:20/mi-9:50/mi Pace\n\n- Cooldown 2mi 11:20/mi-9:50/mi Pace"
     },
     {
       "week": 32,
@@ -1512,7 +1637,8 @@
         "distance_miles": 3.5,
         "pace": "10:20"
       },
-      "notes": "Conversational pace."
+      "notes": "Conversational pace.",
+      "garmin_steps": "- Easy 3.5mi 11:20/mi-9:50/mi Pace"
     },
     {
       "week": 32,
@@ -1524,7 +1650,8 @@
         "distance_miles": 6,
         "pace": "10:20"
       },
-      "notes": "Slow and relaxed. Time on feet matters more than pace."
+      "notes": "Slow and relaxed. Time on feet matters more than pace.",
+      "garmin_steps": "- Long run 6mi 11:20/mi-9:50/mi Pace"
     },
     {
       "week": 32,
@@ -1536,7 +1663,8 @@
         "distance_miles": 3.5,
         "pace": "10:20"
       },
-      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good."
+      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
+      "garmin_steps": "- Easy 3.5mi 11:20/mi-9:50/mi Pace"
     },
     {
       "week": 33,
@@ -1548,7 +1676,8 @@
         "distance_miles": 6,
         "pace": "8:00"
       },
-      "notes": "1 mile easy warm-up, then 6 × 800 m at 7:55/mi pace, 400 m jog between, then easy to finish. 8:03/mi is sub-25 pace."
+      "notes": "1 mile easy warm-up, then 6 × 800 m at 7:55/mi pace, 400 m jog between, then easy to finish. 8:03/mi is sub-25 pace.",
+      "garmin_steps": "- Warmup 1mi 11:20/mi-9:50/mi Pace\n\n6x\n- 800mtr 8:00/mi-7:50/mi Pace\n- Recover 400mtr 11:20/mi-9:50/mi Pace\n\n- Cooldown 2mi 11:20/mi-9:50/mi Pace"
     },
     {
       "week": 33,
@@ -1560,7 +1689,8 @@
         "distance_miles": 4.5,
         "pace": "10:20"
       },
-      "notes": "Conversational pace."
+      "notes": "Conversational pace.",
+      "garmin_steps": "- Easy 4.5mi 11:20/mi-9:50/mi Pace"
     },
     {
       "week": 33,
@@ -1572,7 +1702,8 @@
         "distance_miles": 8,
         "pace": "10:20"
       },
-      "notes": "Slow and relaxed. Time on feet matters more than pace."
+      "notes": "Slow and relaxed. Time on feet matters more than pace.",
+      "garmin_steps": "- Long run 8mi 11:20/mi-9:50/mi Pace"
     },
     {
       "week": 33,
@@ -1584,7 +1715,8 @@
         "distance_miles": 3.5,
         "pace": "10:20"
       },
-      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good."
+      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
+      "garmin_steps": "- Easy 3.5mi 11:20/mi-9:50/mi Pace"
     },
     {
       "week": 34,
@@ -1596,7 +1728,8 @@
         "distance_miles": 6,
         "pace": "8:00"
       },
-      "notes": "1 mile easy warm-up, then 4 × 1 km at 8:00/mi pace, 2 minutes jog between, then easy to finish. 8:03/mi is sub-25 pace."
+      "notes": "1 mile easy warm-up, then 4 × 1 km at 8:00/mi pace, 2 minutes jog between, then easy to finish. 8:03/mi is sub-25 pace.",
+      "garmin_steps": "- Warmup 1mi 11:20/mi-9:50/mi Pace\n\n4x\n- 1km 8:05/mi-7:55/mi Pace\n- Recover 2m 11:20/mi-9:50/mi Pace\n\n- Cooldown 3mi 11:20/mi-9:50/mi Pace"
     },
     {
       "week": 34,
@@ -1608,7 +1741,8 @@
         "distance_miles": 4.5,
         "pace": "10:20"
       },
-      "notes": "Conversational pace."
+      "notes": "Conversational pace.",
+      "garmin_steps": "- Easy 4.5mi 11:20/mi-9:50/mi Pace"
     },
     {
       "week": 34,
@@ -1620,7 +1754,8 @@
         "distance_miles": 8,
         "pace": "10:20"
       },
-      "notes": "Slow and relaxed. Time on feet matters more than pace."
+      "notes": "Slow and relaxed. Time on feet matters more than pace.",
+      "garmin_steps": "- Long run 8mi 11:20/mi-9:50/mi Pace"
     },
     {
       "week": 34,
@@ -1632,7 +1767,8 @@
         "distance_miles": 3.5,
         "pace": "10:20"
       },
-      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good."
+      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
+      "garmin_steps": "- Easy 3.5mi 11:20/mi-9:50/mi Pace"
     },
     {
       "week": 35,
@@ -1644,7 +1780,8 @@
         "distance_miles": 6,
         "pace": "8:00"
       },
-      "notes": "1 mile easy warm-up, then 5 × 1 km at 8:00/mi pace, 2 minutes jog between, then easy to finish. 8:03/mi is sub-25 pace."
+      "notes": "1 mile easy warm-up, then 5 × 1 km at 8:00/mi pace, 2 minutes jog between, then easy to finish. 8:03/mi is sub-25 pace.",
+      "garmin_steps": "- Warmup 1mi 11:20/mi-9:50/mi Pace\n\n5x\n- 1km 8:05/mi-7:55/mi Pace\n- Recover 2m 11:20/mi-9:50/mi Pace\n\n- Cooldown 2.5mi 11:20/mi-9:50/mi Pace"
     },
     {
       "week": 35,
@@ -1656,7 +1793,8 @@
         "distance_miles": 4.5,
         "pace": "10:20"
       },
-      "notes": "Conversational pace."
+      "notes": "Conversational pace.",
+      "garmin_steps": "- Easy 4.5mi 11:20/mi-9:50/mi Pace"
     },
     {
       "week": 35,
@@ -1668,7 +1806,8 @@
         "distance_miles": 8,
         "pace": "10:20"
       },
-      "notes": "Slow and relaxed. Time on feet matters more than pace."
+      "notes": "Slow and relaxed. Time on feet matters more than pace.",
+      "garmin_steps": "- Long run 8mi 11:20/mi-9:50/mi Pace"
     },
     {
       "week": 35,
@@ -1680,7 +1819,8 @@
         "distance_miles": 3.5,
         "pace": "10:20"
       },
-      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good."
+      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
+      "garmin_steps": "- Easy 3.5mi 11:20/mi-9:50/mi Pace"
     },
     {
       "week": 36,
@@ -1692,7 +1832,8 @@
         "distance_miles": 5,
         "pace": "8:00"
       },
-      "notes": "1 mile easy warm-up, then 4 × 400 m at 7:45/mi pace, full recovery, then easy to finish. 8:03/mi is sub-25 pace."
+      "notes": "1 mile easy warm-up, then 4 × 400 m at 7:45/mi pace, full recovery, then easy to finish. 8:03/mi is sub-25 pace.",
+      "garmin_steps": "- Warmup 1mi 11:20/mi-9:50/mi Pace\n\n4x\n- 400mtr 7:50/mi-7:40/mi Pace\n- Recover 2m 11:20/mi-9:50/mi Pace\n\n- Cooldown 2mi 11:20/mi-9:50/mi Pace"
     },
     {
       "week": 36,
@@ -1704,7 +1845,8 @@
         "distance_miles": 3.5,
         "pace": "10:20"
       },
-      "notes": "Conversational pace."
+      "notes": "Conversational pace.",
+      "garmin_steps": "- Easy 3.5mi 11:20/mi-9:50/mi Pace"
     },
     {
       "week": 36,
@@ -1716,7 +1858,8 @@
         "distance_miles": 6,
         "pace": "10:20"
       },
-      "notes": "Slow and relaxed. Time on feet matters more than pace."
+      "notes": "Slow and relaxed. Time on feet matters more than pace.",
+      "garmin_steps": "- Long run 6mi 11:20/mi-9:50/mi Pace"
     },
     {
       "week": 36,
@@ -1728,7 +1871,8 @@
         "distance_miles": 3.5,
         "pace": "10:20"
       },
-      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good."
+      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
+      "garmin_steps": "- Easy 3.5mi 11:20/mi-9:50/mi Pace"
     },
     {
       "week": 37,
@@ -1740,7 +1884,8 @@
         "distance_miles": 6,
         "pace": "8:00"
       },
-      "notes": "1 mile easy warm-up, then 5 × 800 m at 7:55/mi pace, 400 m jog between, then easy to finish. 8:03/mi is sub-25 pace."
+      "notes": "1 mile easy warm-up, then 5 × 800 m at 7:55/mi pace, 400 m jog between, then easy to finish. 8:03/mi is sub-25 pace.",
+      "garmin_steps": "- Warmup 1mi 11:20/mi-9:50/mi Pace\n\n5x\n- 800mtr 8:00/mi-7:50/mi Pace\n- Recover 400mtr 11:20/mi-9:50/mi Pace\n\n- Cooldown 2.5mi 11:20/mi-9:50/mi Pace"
     },
     {
       "week": 37,
@@ -1752,7 +1897,8 @@
         "distance_miles": 4.5,
         "pace": "10:20"
       },
-      "notes": "Conversational pace."
+      "notes": "Conversational pace.",
+      "garmin_steps": "- Easy 4.5mi 11:20/mi-9:50/mi Pace"
     },
     {
       "week": 37,
@@ -1764,7 +1910,8 @@
         "distance_miles": 8,
         "pace": "10:20"
       },
-      "notes": "Slow and relaxed. Time on feet matters more than pace."
+      "notes": "Slow and relaxed. Time on feet matters more than pace.",
+      "garmin_steps": "- Long run 8mi 11:20/mi-9:50/mi Pace"
     },
     {
       "week": 37,
@@ -1776,7 +1923,8 @@
         "distance_miles": 3.5,
         "pace": "10:20"
       },
-      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good."
+      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
+      "garmin_steps": "- Easy 3.5mi 11:20/mi-9:50/mi Pace"
     },
     {
       "week": 38,
@@ -1788,7 +1936,8 @@
         "distance_miles": 6,
         "pace": "8:00"
       },
-      "notes": "1 mile easy warm-up, then 6 × 800 m at 7:55/mi pace, 400 m jog between, then easy to finish. 8:03/mi is sub-25 pace."
+      "notes": "1 mile easy warm-up, then 6 × 800 m at 7:55/mi pace, 400 m jog between, then easy to finish. 8:03/mi is sub-25 pace.",
+      "garmin_steps": "- Warmup 1mi 11:20/mi-9:50/mi Pace\n\n6x\n- 800mtr 8:00/mi-7:50/mi Pace\n- Recover 400mtr 11:20/mi-9:50/mi Pace\n\n- Cooldown 2mi 11:20/mi-9:50/mi Pace"
     },
     {
       "week": 38,
@@ -1800,7 +1949,8 @@
         "distance_miles": 4.5,
         "pace": "10:20"
       },
-      "notes": "Conversational pace."
+      "notes": "Conversational pace.",
+      "garmin_steps": "- Easy 4.5mi 11:20/mi-9:50/mi Pace"
     },
     {
       "week": 38,
@@ -1812,7 +1962,8 @@
         "distance_miles": 8,
         "pace": "10:20"
       },
-      "notes": "Slow and relaxed. Time on feet matters more than pace."
+      "notes": "Slow and relaxed. Time on feet matters more than pace.",
+      "garmin_steps": "- Long run 8mi 11:20/mi-9:50/mi Pace"
     },
     {
       "week": 38,
@@ -1824,7 +1975,8 @@
         "distance_miles": 3.5,
         "pace": "10:20"
       },
-      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good."
+      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
+      "garmin_steps": "- Easy 3.5mi 11:20/mi-9:50/mi Pace"
     },
     {
       "week": 39,
@@ -1836,7 +1988,8 @@
         "distance_miles": 3.5,
         "pace": "10:20"
       },
-      "notes": "Finish with 4 × 20-second relaxed strides. Sunday is a 5K time trial."
+      "notes": "Finish with 4 × 20-second relaxed strides. Sunday is a 5K time trial.",
+      "garmin_steps": "- Easy 3.5mi 11:20/mi-9:50/mi Pace\n\n4x\n- Stride 20s 8:00/mi-7:00/mi Pace\n- Walk back 60s"
     },
     {
       "week": 39,
@@ -1848,7 +2001,8 @@
         "distance_miles": 3.5,
         "pace": "10:20"
       },
-      "notes": "Conversational pace."
+      "notes": "Conversational pace.",
+      "garmin_steps": "- Easy 3.5mi 11:20/mi-9:50/mi Pace"
     },
     {
       "week": 39,
@@ -1860,7 +2014,8 @@
         "distance_miles": 3.1,
         "pace": "8:00"
       },
-      "notes": "Goal: under 25:00. Even splits around 8:00/mi, push the last kilometre. Log it as a measured 5K."
+      "notes": "Goal: under 25:00. Even splits around 8:00/mi, push the last kilometre. Log it as a measured 5K.",
+      "garmin_steps": "- Warmup 1mi 11:20/mi-9:50/mi Pace\n- 5K 5km 8:05/mi-7:50/mi Pace\n- Cooldown 0.5mi 11:20/mi-9:50/mi Pace"
     }
   ]
 }
