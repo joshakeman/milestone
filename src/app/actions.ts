@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { requireCampaign } from "@/lib/data";
 import { M_PER_MILE } from "@/lib/domain";
 import { createClient } from "@/lib/supabase/server";
+import { parseProgram, type ParsedProgram } from "@/lib/program";
 
 export type ActionResult = { ok: boolean; message: string };
 
@@ -269,6 +270,18 @@ export async function saveSession(
           "This weekly order is unavailable. Reload the schedule.",
         );
     }
+    const planned_workout_id =
+      String(form.get("planned_workout_id") ?? "") || null;
+    if (planned_workout_id) {
+      const ownership = await db
+        .from("planned_workouts")
+        .select("id")
+        .eq("id", planned_workout_id)
+        .eq("campaign_id", campaign.id)
+        .maybeSingle();
+      if (ownership.error || !ownership.data)
+        throw new Error("This planned workout is unavailable. Reload.");
+    }
     const exercises = form
       .getAll("exercise")
       .map((name, index) => {
@@ -304,6 +317,7 @@ export async function saveSession(
       actual_notes: limited(form, "actual_notes", 2000),
       performed_exercises: exercises,
       source_plan_id,
+      planned_workout_id,
     };
     const id = String(form.get("id") ?? "");
     const revision = Number(form.get("revision") ?? 0);
@@ -509,4 +523,129 @@ export async function deleteEntry(form: FormData) {
     .eq("campaign_id", campaign.id);
   if (result.error) throw new Error(result.error.message);
   refresh();
+}
+
+export type ProgramPreview = {
+  name: string;
+  start_date: string;
+  end_date: string;
+  weeks: number;
+  counts: Record<string, number>;
+  sample: Array<{ local_date: string; title: string; prescription: string }>;
+  warnings: string[];
+};
+export type ProgramState = ActionResult & {
+  errors?: string[];
+  preview?: ProgramPreview;
+};
+
+function programSource(form: FormData) {
+  const pasted = String(form.get("source") ?? "").trim();
+  if (!pasted) throw new Error("Choose a program file or paste its JSON.");
+  if (pasted.length > 900_000)
+    throw new Error("That program is too large (900 KB maximum).");
+  return pasted;
+}
+
+function summarize(program: ParsedProgram, warnings: string[]): ProgramPreview {
+  const counts: Record<string, number> = { lift: 0, run: 0, recovery: 0 };
+  program.workouts.forEach((w) => (counts[w.kind] += 1));
+  return {
+    name: program.name,
+    start_date: program.workouts[0].local_date,
+    end_date: program.workouts.at(-1)!.local_date,
+    weeks: Math.max(...program.workouts.map((w) => w.week)),
+    counts,
+    sample: program.workouts.slice(0, 8).map((w) => ({
+      local_date: w.local_date,
+      title: w.title,
+      prescription: w.prescription,
+    })),
+    warnings,
+  };
+}
+
+export async function importProgram(
+  _state: ProgramState,
+  form: FormData,
+): Promise<ProgramState> {
+  try {
+    const { db, campaign, today } = await requireCampaign();
+    const source = programSource(form);
+    const parsed = parseProgram(source, {
+      defaultStart: today,
+      campaignEnd: campaign.target_date,
+    });
+    if (!parsed.ok)
+      return {
+        ok: false,
+        message: "The program has problems. Fix them and preview again.",
+        errors: parsed.errors,
+      };
+    const preview = summarize(parsed.program, parsed.warnings);
+    if (form.get("intent") !== "import")
+      return { ok: false, message: "", preview };
+
+    const id = String(form.get("new_id") ?? "");
+    if (!/^[0-9a-f-]{36}$/i.test(id)) throw new Error("Reload and try again.");
+    const created = await db.from("programs").insert({
+      id,
+      campaign_id: campaign.id,
+      name: parsed.program.name,
+      description: parsed.program.description,
+      start_date: parsed.program.start_date,
+      source: JSON.parse(source),
+    });
+    if (created.error?.code === "23505")
+      throw new Error("This program was already imported.");
+    if (created.error) throw new Error(created.error.message);
+    const rows = parsed.program.workouts.map((w) => ({
+      ...w,
+      campaign_id: campaign.id,
+      program_id: id,
+    }));
+    for (let i = 0; i < rows.length; i += 500) {
+      const batch = await db
+        .from("planned_workouts")
+        .insert(rows.slice(i, i + 500));
+      if (batch.error) {
+        await db.from("programs").delete().eq("id", id);
+        throw new Error(batch.error.message);
+      }
+    }
+    refresh();
+    revalidatePath("/training/program");
+    return {
+      ok: true,
+      message: `Imported ${rows.length} workouts. Reloading…`,
+      preview,
+    };
+  } catch (error) {
+    return withError(error);
+  }
+}
+
+// Ends a program: future workouts are removed, past ones stay as history.
+export async function endProgram(form: FormData) {
+  const { db, campaign, today } = await requireCampaign();
+  const id = String(form.get("id") ?? "");
+  if (!/^[0-9a-f-]{36}$/i.test(id)) return;
+  const ended = await db
+    .from("programs")
+    .update({ archived_at: new Date().toISOString() })
+    .eq("id", id)
+    .eq("campaign_id", campaign.id)
+    .is("archived_at", null)
+    .select("id");
+  if (ended.error) throw new Error(ended.error.message);
+  if (!ended.data?.length) return;
+  const removed = await db
+    .from("planned_workouts")
+    .delete()
+    .eq("program_id", id)
+    .eq("campaign_id", campaign.id)
+    .gte("local_date", today);
+  if (removed.error) throw new Error(removed.error.message);
+  refresh();
+  revalidatePath("/training/program");
 }

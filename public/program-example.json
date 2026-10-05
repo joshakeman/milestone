@@ -1,0 +1,74 @@
+{
+  "format": "campaign-hq-program",
+  "version": 1,
+  "name": "Example: two-week starter",
+  "description": "A short sample showing every field. Replace with a real program.",
+  "start_date": "2026-01-12",
+  "workouts": [
+    {
+      "week": 1,
+      "day": "mon",
+      "kind": "lift",
+      "title": "Upper A",
+      "exercises": [
+        { "name": "Bench press", "sets": 3, "reps": 5, "weight_lb": 155 },
+        { "name": "Barbell row", "sets": 3, "reps": 8, "weight_lb": 115 },
+        {
+          "name": "Pull-up",
+          "sets": 3,
+          "reps": 6,
+          "weight_lb": 0,
+          "note": "add reps before weight"
+        }
+      ]
+    },
+    {
+      "week": 1,
+      "day": "tue",
+      "kind": "run",
+      "title": "Easy run",
+      "run": { "type": "easy", "distance_miles": 3, "pace": "11:00" }
+    },
+    {
+      "week": 1,
+      "day": "thu",
+      "kind": "lift",
+      "title": "Lower A",
+      "exercises": [
+        { "name": "Squat", "sets": 3, "reps": 5, "weight_lb": 235 },
+        {
+          "name": "Romanian deadlift",
+          "sets": 3,
+          "reps": 8,
+          "weight_lb": 185,
+          "note": "RPE 7"
+        }
+      ]
+    },
+    {
+      "week": 1,
+      "day": "sat",
+      "kind": "run",
+      "title": "Long run",
+      "run": { "type": "long", "minutes": 45 },
+      "notes": "Conversational pace throughout."
+    },
+    {
+      "week": 1,
+      "day": "sun",
+      "kind": "recovery",
+      "title": "Mobility",
+      "notes": "20 minutes of hips and thoracic spine."
+    },
+    {
+      "week": 2,
+      "day": "mon",
+      "kind": "lift",
+      "title": "Upper A",
+      "exercises": [
+        { "name": "Bench press", "sets": 3, "reps": 5, "weight_lb": 160 },
+        { "name": "Barbell row", "sets": 3, "reps": 8, "weight_lb": 120 }
+      ]
+    }
+  ]
+}

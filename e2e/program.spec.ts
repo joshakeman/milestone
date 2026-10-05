@@ -1,0 +1,98 @@
+import { expect, test } from "@playwright/test";
+
+function isoToday() {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/New_York",
+  }).format(new Date());
+}
+
+test("a program previews, imports, shows today's workout, records and ends", async ({
+  page,
+}) => {
+  const today = isoToday();
+  const weekday = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"][
+    new Date(`${today}T00:00:00Z`).getUTCDay()
+  ];
+  const name = `E2E program ${Date.now().toString().slice(-6)}`;
+  const program = {
+    format: "campaign-hq-program",
+    version: 1,
+    name,
+    start_date: today,
+    workouts: [
+      {
+        week: 1,
+        day: weekday,
+        kind: "lift",
+        title: `${name} lift`,
+        exercises: [
+          { name: "Bench press", sets: 3, reps: 5, weight_lb: 155 },
+          { name: "Pull-up", sets: 3, reps: 6, weight_lb: 0, note: "RPE 8" },
+        ],
+      },
+      {
+        week: 2,
+        day: "tue",
+        kind: "run",
+        title: `${name} run`,
+        run: { type: "easy", distance_miles: 3, pace: "11:00" },
+      },
+    ],
+  };
+
+  await page.goto("/training/program");
+  const source = page.getByLabel("Or paste the program JSON");
+  await source.fill('{"format":"campaign-hq-program","version":1}');
+  await page.getByRole("button", { name: "Preview" }).click();
+  await expect(page.locator("form .callout[role=alert]")).toContainText('"name" is required');
+  await expect(
+    page.getByRole("button", { name: "Import program" }),
+  ).toHaveCount(0);
+
+  await source.fill(JSON.stringify(program));
+  await page.getByRole("button", { name: "Preview" }).click();
+  await expect(page.locator(".program-preview")).toContainText(name);
+  await expect(page.locator(".program-preview")).toContainText(
+    "1 lifts, 1 runs",
+  );
+  await page.getByRole("button", { name: "Import program" }).click();
+  await expect(page.getByRole("status")).toContainText("Imported 2 workouts");
+  await expect(page.locator("li", { hasText: name }).first()).toContainText(
+    "workouts ahead",
+  );
+
+  await page.goto("/");
+  const todays = page.locator(".todays-workout", { hasText: `${name} lift` });
+  await expect(todays).toContainText("Bench press · 3 × 5 @ 155 lb");
+  await expect(todays).toContainText("Pull-up · 3 × 6 @ bodyweight · RPE 8");
+  await todays.getByRole("link", { name: "Record" }).click();
+
+  const form = page.locator("#session-form + div form");
+  await expect(form.getByLabel("Title")).toHaveValue(`${name} lift`);
+  await expect(form.getByLabel("Outcome")).toHaveValue("completed");
+  await expect(form.getByLabel("Exercise").first()).toHaveValue("Bench press");
+  await expect(form.getByLabel("Weight / lb").first()).toHaveValue("155");
+  await form.getByRole("button", { name: "Add session" }).click();
+  await expect(form.getByRole("status")).toContainText("saved");
+
+  await page.goto("/");
+  await expect(
+    page.locator(".todays-workout", { hasText: `${name} lift` }),
+  ).toContainText("completed");
+
+  await page.goto("/training/program");
+  await page
+    .locator("li", { hasText: name })
+    .first()
+    .getByRole("button", { name: "End program" })
+    .click();
+  await expect(page.locator("h2", { hasText: "ENDED" })).toBeVisible();
+  await page.goto("/");
+  await expect(
+    page.locator(".todays-workout", { hasText: `${name} lift` }),
+  ).toHaveCount(0);
+  await page.goto("/training");
+  await expect(
+    page.locator(".log-list li", { hasText: `${name} lift` }),
+  ).toBeVisible();
+});

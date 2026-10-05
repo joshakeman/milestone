@@ -5,6 +5,18 @@ import { SessionForm } from "@/components/record-forms";
 import { WeeklyPlanForm } from "@/components/weekly-plan-form";
 import { retireWeeklyPlan } from "@/app/actions";
 import { DeleteEntry } from "@/components/delete-entry";
+import type { LiftTarget } from "@/lib/program";
+
+function targetsToExercises(targets: unknown) {
+  return Array.isArray(targets)
+    ? (targets as LiftTarget[]).map((t) => ({
+        exercise: t.exercise,
+        sets: t.sets,
+        reps: t.reps,
+        weight_lb: t.weight_lb ?? 0,
+      }))
+    : [];
+}
 
 export default async function TrainingPage({
   searchParams,
@@ -13,6 +25,7 @@ export default async function TrainingPage({
     date?: string;
     edit?: string;
     plan?: string;
+    workout?: string;
     editPlan?: string;
   }>;
 }) {
@@ -21,7 +34,7 @@ export default async function TrainingPage({
   const date = /^\d{4}-\d{2}-\d{2}$/.test(params.date ?? "")
     ? params.date!
     : today;
-  const [result, edited, plans] = await Promise.all([
+  const [result, edited, plans, programmed] = await Promise.all([
     db
       .from("training_sessions")
       .select("*")
@@ -44,11 +57,33 @@ export default async function TrainingPage({
       .eq("campaign_id", campaign.id)
       .lte("effective_from", shiftDate(date, 10))
       .order("weekday"),
+    db
+      .from("planned_workouts")
+      .select("*")
+      .eq("campaign_id", campaign.id)
+      .gte("local_date", date)
+      .lte("local_date", shiftDate(date, 6))
+      .order("local_date")
+      .order("position"),
   ]);
-  if (result.error || edited.error || plans.error)
+  if (result.error || edited.error || plans.error || programmed.error)
     throw new Error(
-      result.error?.message ?? edited.error?.message ?? plans.error?.message,
+      result.error?.message ??
+        edited.error?.message ??
+        plans.error?.message ??
+        programmed.error?.message,
     );
+  let pickedWorkout =
+    (programmed.data ?? []).find((w) => w.id === params.workout) ?? null;
+  if (params.workout && !pickedWorkout) {
+    const lookup = await db
+      .from("planned_workouts")
+      .select("*")
+      .eq("campaign_id", campaign.id)
+      .eq("id", params.workout)
+      .maybeSingle();
+    pickedWorkout = lookup.data ?? null;
+  }
   const sessions = result.data ?? [];
   const activePlans = (plans.data ?? []).filter(
     (p) => p.effective_until == null || p.effective_until > date,
@@ -66,6 +101,7 @@ export default async function TrainingPage({
           (!p.effective_until || p.effective_until > day),
       ),
       recorded: sessions.filter((s) => s.local_date === day),
+      workouts: (programmed.data ?? []).filter((w) => w.local_date === day),
     };
   });
   return (
@@ -88,20 +124,24 @@ export default async function TrainingPage({
           <button className="button button-secondary">Open date</button>
         </form>
       </details>
-      {activePlans.length === 0 && (
+      {activePlans.length === 0 && !programmed.data?.length && (
         <div className="callout">
-          No standing training week yet.{" "}
-          <a href="#weekly-orders">Add your first weekly order →</a>
+          Nothing scheduled this week.{" "}
+          <Link href="/training/program">Import a training program →</Link> or{" "}
+          <a href="#weekly-orders">add a weekly order</a>.
         </div>
       )}
       <div className="section-head">
         <h2>NEXT SEVEN DAYS</h2>
-        <a href="#weekly-orders">Edit standing week →</a>
+        <span>
+          <Link href="/training/program">Programs</Link> ·{" "}
+          <a href="#weekly-orders">Standing week</a>
+        </span>
       </div>
       <div className="training-week">
-        {upcoming.map(({ day, planned, recorded }) => (
+        {upcoming.map(({ day, planned, recorded, workouts }) => (
           <section
-            className={`training-day panel ${planned.length || recorded.length ? "" : "training-day-empty"}`}
+            className={`training-day panel ${planned.length || recorded.length || workouts.length ? "" : "training-day-empty"}`}
             key={day}
           >
             <div className="training-day-head">
@@ -121,9 +161,11 @@ export default async function TrainingPage({
                 + Add session
               </Link>
             </div>
-            {planned.length === 0 && recorded.length === 0 && (
-              <p className="subtle">No session planned or recorded.</p>
-            )}
+            {planned.length === 0 &&
+              recorded.length === 0 &&
+              workouts.length === 0 && (
+                <p className="subtle">No session planned or recorded.</p>
+              )}
             {planned.map((p) => {
               const matching = recorded.find((s) => s.source_plan_id === p.id);
               return (
@@ -149,11 +191,41 @@ export default async function TrainingPage({
                 </div>
               );
             })}
+            {workouts.map((w) => {
+              const matching = recorded.find(
+                (s) => s.planned_workout_id === w.id,
+              );
+              return (
+                <div className="training-day-entry" key={w.id}>
+                  <strong>{w.title}</strong>
+                  <span
+                    className={`stamp ${matching?.outcome === "completed" ? "stamp-good" : "stamp-neutral"}`}
+                  >
+                    {matching?.outcome ?? `week ${w.week}`}
+                  </span>
+                  <p>
+                    {w.kind.toUpperCase()} · {w.prescription}
+                  </p>
+                  <Link
+                    className="mini-link"
+                    href={
+                      matching
+                        ? `/training?date=${day}&edit=${matching.id}#session-form`
+                        : `/training?date=${day}&workout=${w.id}#session-form`
+                    }
+                  >
+                    {matching ? "Edit record →" : "Record workout →"}
+                  </Link>
+                </div>
+              );
+            })}
             {recorded
               .filter(
                 (s) =>
-                  !s.source_plan_id ||
-                  !planned.some((p) => p.id === s.source_plan_id),
+                  (!s.source_plan_id ||
+                    !planned.some((p) => p.id === s.source_plan_id)) &&
+                  (!s.planned_workout_id ||
+                    !workouts.some((w) => w.id === s.planned_workout_id)),
               )
               .map((s) => (
                 <div className="training-day-entry" key={s.id}>
@@ -234,7 +306,7 @@ export default async function TrainingPage({
         <h2>
           {edited.data
             ? "EDIT SESSION"
-            : pickedPlan
+            : pickedPlan || pickedWorkout
               ? "RECORD PLANNED SESSION"
               : "ADD A SESSION"}
         </h2>
@@ -250,15 +322,18 @@ export default async function TrainingPage({
             key={
               edited.data
                 ? `${edited.data.id}-${edited.data.revision}`
-                : `${date}-${pickedPlan?.id ?? "new"}`
+                : `${date}-${pickedPlan?.id ?? pickedWorkout?.id ?? "new"}`
             }
-            date={date}
+            date={pickedWorkout?.local_date ?? date}
             current={edited.data}
             template={pickedPlan}
+            workout={pickedWorkout}
             exercises={
               Array.isArray(edited.data?.performed_exercises)
                 ? edited.data.performed_exercises
-                : []
+                : pickedWorkout
+                  ? targetsToExercises(pickedWorkout.targets)
+                  : []
             }
           />
         </div>

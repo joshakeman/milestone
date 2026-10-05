@@ -13,8 +13,8 @@ import {
 
 export default async function Home() {
   const { db, campaign, today } = await requireCampaign();
-  const [checkins, runs, lifts, sessions, weekly, versions] = await Promise.all(
-    [
+  const [checkins, runs, lifts, sessions, weekly, versions, programmed] =
+    await Promise.all([
       db
         .from("daily_check_ins")
         .select("*")
@@ -47,9 +47,14 @@ export default async function Home() {
         .eq("weekday", new Date(`${today}T00:00:00Z`).getUTCDay())
         .lte("effective_from", today),
       getOrders(campaign.id, db),
-    ],
-  );
-  for (const result of [checkins, runs, lifts, sessions, weekly])
+      db
+        .from("planned_workouts")
+        .select("*")
+        .eq("campaign_id", campaign.id)
+        .eq("local_date", today)
+        .order("position"),
+    ]);
+  for (const result of [checkins, runs, lifts, sessions, weekly, programmed])
     if (result.error) throw new Error(result.error.message);
   const todayCheckin =
     checkins.data?.find((c) => c.local_date === today) ?? null;
@@ -195,24 +200,88 @@ export default async function Home() {
             <Link href="/training">Open schedule →</Link>
           </div>
           <div className="panel">
-            {sessions.data?.length || plannedToday.length ? (
+            {sessions.data?.length ||
+            plannedToday.length ||
+            programmed.data?.length ? (
               <ul className="log-list">
-                {sessions.data?.map((s) => (
-                  <li key={s.id}>
-                    <div>
-                      <strong>{s.title}</strong>
-                      <p>
-                        {s.kind.toUpperCase()} ·{" "}
-                        {s.prescription || "No prescription entered"}
-                      </p>
-                    </div>
-                    <span
-                      className={`stamp ${s.outcome === "completed" ? "stamp-good" : "stamp-neutral"}`}
-                    >
-                      {s.outcome ?? "planned"}
-                    </span>
-                  </li>
-                ))}
+                {programmed.data?.map((w) => {
+                  const done = sessions.data?.find(
+                    (s) => s.planned_workout_id === w.id,
+                  );
+                  return (
+                    <li key={w.id} className="todays-workout">
+                      <div>
+                        <span className="eyebrow">
+                          Today&apos;s workout · week {w.week}
+                        </span>
+                        <strong>{w.title}</strong>
+                        {Array.isArray(w.targets) && w.targets.length ? (
+                          <ul className="target-list">
+                            {(
+                              w.targets as Array<{
+                                exercise: string;
+                                sets: number;
+                                reps: number;
+                                weight_lb: number | null;
+                                note: string;
+                              }>
+                            ).map((t, i) => (
+                              <li key={i}>
+                                {t.exercise} · {t.sets} × {t.reps}
+                                {t.weight_lb
+                                  ? ` @ ${t.weight_lb} lb`
+                                  : t.weight_lb === 0
+                                    ? " @ bodyweight"
+                                    : ""}
+                                {t.note ? ` · ${t.note}` : ""}
+                              </li>
+                            ))}
+                          </ul>
+                        ) : (
+                          <p>{w.prescription}</p>
+                        )}
+                      </div>
+                      {done ? (
+                        <span
+                          className={`stamp ${done.outcome === "completed" ? "stamp-good" : "stamp-neutral"}`}
+                        >
+                          {done.outcome ?? "planned"}
+                        </span>
+                      ) : (
+                        <Link
+                          className="button button-gold"
+                          href={`/training?date=${today}&workout=${w.id}#session-form`}
+                        >
+                          Record
+                        </Link>
+                      )}
+                    </li>
+                  );
+                })}
+                {sessions.data
+                  ?.filter(
+                    (s) =>
+                      !s.planned_workout_id ||
+                      !programmed.data?.some(
+                        (w) => w.id === s.planned_workout_id,
+                      ),
+                  )
+                  .map((s) => (
+                    <li key={s.id}>
+                      <div>
+                        <strong>{s.title}</strong>
+                        <p>
+                          {s.kind.toUpperCase()} ·{" "}
+                          {s.prescription || "No prescription entered"}
+                        </p>
+                      </div>
+                      <span
+                        className={`stamp ${s.outcome === "completed" ? "stamp-good" : "stamp-neutral"}`}
+                      >
+                        {s.outcome ?? "planned"}
+                      </span>
+                    </li>
+                  ))}
                 {plannedToday.map((p) => (
                   <li key={p.id}>
                     <div>

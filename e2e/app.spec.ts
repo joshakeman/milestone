@@ -128,6 +128,8 @@ test("the test account can't see or write anyone else's records", async () => {
     "weekly_plan_entries",
     "journal_entries",
     "daily_order_versions",
+    "programs",
+    "planned_workouts",
   ]) {
     const rows = await db.from(table).select("campaign_id");
     expect(rows.error, table).toBeNull();

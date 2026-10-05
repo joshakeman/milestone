@@ -736,3 +736,19 @@ fieldset.field {
     grid-column: 1/-1;
   }
 }
+
+.target-list {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  color: var(--ink2);
+}
+.target-list li {
+  margin: 3px 0;
+}
+.todays-workout strong {
+  display: block;
+  font-size: 1.15rem;
+}
+.program-preview h3 {
+  margin: 4px 0;
+}

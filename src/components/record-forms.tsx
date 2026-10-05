@@ -206,6 +206,7 @@ export function SessionForm({
   current = null,
   template,
   exercises = [],
+  workout = null,
 }: {
   date: string;
   current?: Existing;
@@ -216,10 +217,17 @@ export function SessionForm({
     prescription: string;
   } | null;
   exercises?: Exercise[];
+  workout?: {
+    id: string;
+    kind: string;
+    title: string;
+    prescription: string;
+  } | null;
 }) {
   const [state, action] = useActionState(saveSession, initialActionState);
   const { id: newId, form } = useNewId(state, Boolean(current));
-  const [kind, setKind] = useState(current?.kind ?? template?.kind ?? "lift");
+  const plan = template ?? workout;
+  const [kind, setKind] = useState(current?.kind ?? plan?.kind ?? "lift");
   const [rows, setRows] = useState<Exercise[]>(exercises);
   return (
     <form ref={form} action={action} className="panel panel-gold">
@@ -228,6 +236,11 @@ export function SessionForm({
         type="hidden"
         name="source_plan_id"
         value={current?.source_plan_id ?? template?.id ?? ""}
+      />
+      <input
+        type="hidden"
+        name="planned_workout_id"
+        value={current?.planned_workout_id ?? workout?.id ?? ""}
       />
       <div className="field-grid">
         <label className="field">
@@ -248,7 +261,7 @@ export function SessionForm({
             name="title"
             maxLength={100}
             required
-            defaultValue={current?.title ?? template?.title ?? ""}
+            defaultValue={current?.title ?? plan?.title ?? ""}
             placeholder="e.g. Lower body A"
           />
         </label>
@@ -259,7 +272,7 @@ export function SessionForm({
           <textarea
             name="prescription"
             maxLength={2000}
-            defaultValue={current?.prescription ?? template?.prescription ?? ""}
+            defaultValue={current?.prescription ?? plan?.prescription ?? ""}
             placeholder="e.g. Squat 3 × 5; easy run 3 miles"
           />
         </label>
@@ -268,7 +281,10 @@ export function SessionForm({
         <div className="field-grid">
           <label className="field">
             <span>Outcome</span>
-            <select name="outcome" defaultValue={current?.outcome ?? ""}>
+            <select
+              name="outcome"
+              defaultValue={current?.outcome ?? (plan ? "completed" : "")}
+            >
               <option value="">Planned / pending</option>
               <option value="completed">Completed</option>
               <option value="modified">Modified</option>
