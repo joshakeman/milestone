@@ -1,0 +1,85 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import {
+  daysBetween,
+  DEFAULT_ORDERS,
+  evaluateOrders,
+  ordersForDate,
+  pace,
+  shiftDate,
+  weightSituation,
+  type Checkin,
+} from "../src/lib/domain.ts";
+
+test("campaign date math stays calendar based", () => {
+  assert.equal(daysBetween("2026-01-05", "2026-10-04"), 272);
+  assert.equal(daysBetween("2026-02-01", "2026-02-02"), 1);
+  assert.equal(shiftDate("2026-02-01", -1), "2026-01-31");
+});
+
+test("unrecorded behavior does not count as success or failure", () => {
+  const c: Checkin = {
+    local_date: "2026-01-05",
+    weight_lb: 200,
+    calories: null,
+    protein_g: null,
+    fiber_g: null,
+    sweets: null,
+    soda: false,
+    reading: false,
+    training_status: null,
+    notes: "",
+  };
+  const byKey = Object.fromEntries(
+    evaluateOrders(c, DEFAULT_ORDERS).map((o) => [o.key, o.status]),
+  );
+  assert.equal(byKey.weight, "met");
+  assert.equal(byKey.sweets, "unrecorded");
+  assert.equal(byKey.soda, "met");
+  assert.equal(byKey.reading, "missed");
+  assert.equal(byKey.training, "unrecorded");
+});
+
+test("an order threshold revision preserves earlier dates", () => {
+  const versions = [
+    {
+      order_key: "calories",
+      effective_from: "2026-02-01",
+      threshold: 2100,
+      active: true,
+    },
+  ];
+  const before = ordersForDate(versions, "2026-01-31").find(
+    (o) => o.key === "calories",
+  );
+  const after = ordersForDate(versions, "2026-02-01").find(
+    (o) => o.key === "calories",
+  );
+  assert.equal(before?.threshold, 2000);
+  assert.equal(after?.threshold, 2100);
+});
+
+test("weight course waits for sufficient current observations", () => {
+  const sparse = weightSituation(
+    [{ local_date: "2026-01-05", weight_lb: 200 }],
+    "2026-01-05",
+  );
+  assert.equal(sparse.status, "Establishing trend");
+  const stale = weightSituation(
+    [{ local_date: "2026-01-05", weight_lb: 200 }],
+    "2026-01-12",
+  );
+  assert.equal(stale.status, "Update weigh-in");
+  const onCourse = weightSituation(
+    ["05", "06", "07"].map((day) => ({
+      local_date: `2026-01-${day}`,
+      weight_lb: 200,
+    })),
+    "2026-01-07",
+  );
+  assert.equal(onCourse.status, "Near planned course");
+});
+
+test("pace is derived from distance and time", () => {
+  assert.equal(pace(1800, 3 * 1609.344), "10:00/mi");
+});

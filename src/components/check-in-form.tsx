@@ -1,0 +1,218 @@
+"use client";
+import { useActionState, useEffect, useRef } from "react";
+import { saveCheckin } from "@/app/actions";
+import { initialActionState } from "@/lib/action-state";
+import { FormStatus } from "@/components/form-status";
+import type { Checkin } from "@/lib/domain";
+
+function Choice({
+  name,
+  value,
+  label,
+  current,
+}: {
+  name: string;
+  value: string;
+  label: string;
+  current: string;
+}) {
+  return (
+    <label>
+      <input
+        name={name}
+        type="radio"
+        value={value}
+        defaultChecked={value === current}
+      />
+      {label}
+    </label>
+  );
+}
+
+export function CheckInForm({
+  date,
+  current,
+}: {
+  date: string;
+  current: Checkin | null;
+}) {
+  const [state, action] = useActionState(saveCheckin, initialActionState);
+  const dirty = useRef(false);
+  useEffect(() => {
+    if (state.ok) dirty.current = false;
+  }, [state]);
+  useEffect(() => {
+    const warn = (event: BeforeUnloadEvent) => {
+      if (dirty.current) event.preventDefault();
+    };
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, []);
+  const tri = (value: boolean | null | undefined) =>
+    value == null ? "" : value ? "yes" : "no";
+  return (
+    <form
+      action={action}
+      onChange={() => {
+        dirty.current = true;
+      }}
+      className="panel panel-gold"
+    >
+      <input type="hidden" name="date" value={date} />
+      <input type="hidden" name="id" value={current?.id ?? ""} />
+      <input type="hidden" name="revision" value={current?.revision ?? 0} />
+      <div className="field-grid">
+        <label className="field">
+          <span>Weight / lb</span>
+          <input
+            type="number"
+            inputMode="decimal"
+            step="0.1"
+            min="50"
+            max="1000"
+            name="weight_lb"
+            defaultValue={current?.weight_lb ?? ""}
+            placeholder="e.g. 184.2"
+          />
+        </label>
+        <label className="field">
+          <span>Calories</span>
+          <input
+            type="number"
+            inputMode="numeric"
+            min="0"
+            max="20000"
+            name="calories"
+            defaultValue={current?.calories ?? ""}
+            placeholder="Total today"
+          />
+        </label>
+        <label className="field">
+          <span>Protein / g</span>
+          <input
+            type="number"
+            inputMode="decimal"
+            step="0.1"
+            min="0"
+            name="protein_g"
+            defaultValue={current?.protein_g ?? ""}
+          />
+        </label>
+        <label className="field">
+          <span>Fiber / g</span>
+          <input
+            type="number"
+            inputMode="decimal"
+            step="0.1"
+            min="0"
+            name="fiber_g"
+            defaultValue={current?.fiber_g ?? ""}
+          />
+        </label>
+      </div>
+      <div className="form-section">
+        <h2>Conduct</h2>
+        <div className="grid two">
+          <fieldset className="field">
+            <legend>Sweets consumed?</legend>
+            <div className="choice-row">
+              <Choice
+                name="sweets"
+                value=""
+                label="Unrecorded"
+                current={tri(current?.sweets)}
+              />
+              <Choice
+                name="sweets"
+                value="no"
+                label="No"
+                current={tri(current?.sweets)}
+              />
+              <Choice
+                name="sweets"
+                value="yes"
+                label="Yes"
+                current={tri(current?.sweets)}
+              />
+            </div>
+          </fieldset>
+          <fieldset className="field">
+            <legend>Soda consumed?</legend>
+            <div className="choice-row">
+              <Choice
+                name="soda"
+                value=""
+                label="Unrecorded"
+                current={tri(current?.soda)}
+              />
+              <Choice
+                name="soda"
+                value="no"
+                label="No"
+                current={tri(current?.soda)}
+              />
+              <Choice
+                name="soda"
+                value="yes"
+                label="Yes"
+                current={tri(current?.soda)}
+              />
+            </div>
+          </fieldset>
+          <fieldset className="field">
+            <legend>Reading done?</legend>
+            <div className="choice-row">
+              <Choice
+                name="reading"
+                value=""
+                label="Unrecorded"
+                current={tri(current?.reading)}
+              />
+              <Choice
+                name="reading"
+                value="yes"
+                label="Yes"
+                current={tri(current?.reading)}
+              />
+              <Choice
+                name="reading"
+                value="no"
+                label="No"
+                current={tri(current?.reading)}
+              />
+            </div>
+          </fieldset>
+          <label className="field">
+            <span>Training / recovery plan</span>
+            <select
+              name="training_status"
+              defaultValue={current?.training_status ?? ""}
+            >
+              <option value="">Unrecorded</option>
+              <option value="completed">Completed</option>
+              <option value="recovery">Recovery followed</option>
+              <option value="modified">Modified as needed</option>
+              <option value="missed">Missed</option>
+            </select>
+            <small>Mark what happened across the full day.</small>
+          </label>
+        </div>
+      </div>
+      <div className="form-section">
+        <label className="field">
+          <span>Field notes / optional</span>
+          <textarea
+            name="notes"
+            maxLength={3000}
+            defaultValue={current?.notes ?? ""}
+            placeholder="What mattered today?"
+          />
+        </label>
+      </div>
+      <FormStatus
+        state={state}
+        label={current ? "Update check-in" : "Save check-in"}
+      />
+    </form>
+  );
+}

@@ -1,0 +1,467 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
+import { requireCampaign } from "@/lib/data";
+import { M_PER_MILE } from "@/lib/domain";
+import { createClient } from "@/lib/supabase/server";
+
+export type ActionResult = { ok: boolean; message: string };
+
+function date(form: FormData, key = "date") {
+  const value = String(form.get(key) ?? "");
+  if (
+    !/^\d{4}-\d{2}-\d{2}$/.test(value) ||
+    Number.isNaN(Date.parse(`${value}T00:00:00Z`))
+  )
+    throw new Error("Choose a valid date.");
+  return value;
+}
+function optionalNumber(form: FormData, key: string, min: number, max: number) {
+  const raw = String(form.get(key) ?? "").trim();
+  if (!raw) return null;
+  const value = Number(raw);
+  if (!Number.isFinite(value) || value < min || value > max)
+    throw new Error(`Enter a valid ${key.replaceAll("_", " ")}.`);
+  return value;
+}
+function requiredNumber(form: FormData, key: string, min: number, max: number) {
+  const number = optionalNumber(form, key, min, max);
+  if (number == null || number <= 0)
+    throw new Error(`Enter a valid ${key.replaceAll("_", " ")}.`);
+  return number;
+}
+function triState(form: FormData, key: string) {
+  const value = form.get(key);
+  if (value === "yes") return true;
+  if (value === "no") return false;
+  if (value === "") return null;
+  throw new Error(`Choose a valid ${key} answer.`);
+}
+function limited(form: FormData, key: string, max: number) {
+  const value = String(form.get(key) ?? "").trim();
+  if (value.length > max) throw new Error(`${key} is too long.`);
+  return value;
+}
+function withError(error: unknown): ActionResult {
+  return {
+    ok: false,
+    message: error instanceof Error ? error.message : "Save failed. Try again.",
+  };
+}
+function refresh() {
+  [
+    "/",
+    "/check-in",
+    "/objectives/weight",
+    "/objectives/running",
+    "/objectives/strength",
+    "/training",
+    "/log",
+    "/settings",
+  ].forEach((path) => revalidatePath(path));
+}
+
+export async function signIn(
+  _state: ActionResult,
+  form: FormData,
+): Promise<ActionResult> {
+  try {
+    const db = await createClient();
+    const email = String(form.get("email") ?? "").trim();
+    const password = String(form.get("password") ?? "");
+    const { error } = await db.auth.signInWithPassword({ email, password });
+    if (error) return { ok: false, message: error.message };
+  } catch (error) {
+    return withError(error);
+  }
+  redirect("/");
+}
+
+export async function signOut() {
+  const db = await createClient();
+  await db.auth.signOut();
+  redirect("/login");
+}
+
+export async function saveCheckin(
+  _state: ActionResult,
+  form: FormData,
+): Promise<ActionResult> {
+  try {
+    const { db, campaign } = await requireCampaign();
+    const local_date = date(form);
+    const training_status = String(form.get("training_status") ?? "") || null;
+    if (
+      training_status &&
+      !["completed", "recovery", "modified", "missed"].includes(training_status)
+    )
+      throw new Error("Invalid training status.");
+    const record = {
+      campaign_id: campaign.id,
+      local_date,
+      weight_lb: optionalNumber(form, "weight_lb", 50, 1000),
+      calories: optionalNumber(form, "calories", 0, 20000),
+      protein_g: optionalNumber(form, "protein_g", 0, 1000),
+      fiber_g: optionalNumber(form, "fiber_g", 0, 300),
+      sweets: triState(form, "sweets"),
+      soda: triState(form, "soda"),
+      reading: triState(form, "reading"),
+      training_status,
+      notes: limited(form, "notes", 3000),
+    };
+    const id = String(form.get("id") ?? "");
+    const revision = Number(form.get("revision") ?? 0);
+    if (id) {
+      const result = await db
+        .from("daily_check_ins")
+        .update({ ...record, revision: revision + 1 })
+        .eq("id", id)
+        .eq("campaign_id", campaign.id)
+        .eq("revision", revision)
+        .select("id");
+      if (result.error) throw new Error(result.error.message);
+      if (!result.data?.length)
+        throw new Error(
+          "This check-in changed on another device. Reload before saving.",
+        );
+    } else {
+      const result = await db.from("daily_check_ins").insert(record);
+      if (result.error?.code === "23505")
+        throw new Error(
+          "A check-in for this date already exists. Reload to edit it.",
+        );
+      if (result.error) throw new Error(result.error.message);
+    }
+    refresh();
+    return { ok: true, message: "Check-in saved. Reloading…" };
+  } catch (error) {
+    return withError(error);
+  }
+}
+
+export async function saveRun(
+  _state: ActionResult,
+  form: FormData,
+): Promise<ActionResult> {
+  try {
+    const { db, campaign } = await requireCampaign();
+    const kind = String(form.get("kind") ?? "easy");
+    const benchmark = String(form.get("benchmark") ?? "") || null;
+    if (!["easy", "long", "tempo", "interval", "race", "other"].includes(kind))
+      throw new Error("Invalid run type.");
+    if (benchmark && !["5k", "10k"].includes(benchmark))
+      throw new Error("Invalid benchmark.");
+    const miles = requiredNumber(form, "distance_miles", 0.01, 600);
+    const minutes = requiredNumber(form, "duration_minutes", 0.01, 10080);
+    if (benchmark === "5k" && miles * M_PER_MILE < 4990)
+      throw new Error("A 5K benchmark needs at least 5 km.");
+    if (benchmark === "10k" && miles * M_PER_MILE < 9990)
+      throw new Error("A 10K benchmark needs at least 10 km.");
+    if (benchmark === "10k" && kind !== "race")
+      throw new Error("Choose Race as the run type for a 10K race milestone.");
+    const record = {
+      campaign_id: campaign.id,
+      local_date: date(form),
+      distance_m: Math.round(miles * M_PER_MILE * 100) / 100,
+      duration_seconds: Math.round(minutes * 60),
+      kind,
+      benchmark,
+      notes: limited(form, "notes", 3000),
+    };
+    const id = String(form.get("id") ?? "");
+    const revision = Number(form.get("revision") ?? 0);
+    const result = id
+      ? await db
+          .from("runs")
+          .update({ ...record, revision: revision + 1 })
+          .eq("id", id)
+          .eq("campaign_id", campaign.id)
+          .eq("revision", revision)
+          .select("id")
+      : await db
+          .from("runs")
+          .insert({ id: String(form.get("new_id")), ...record })
+          .select("id");
+    if (result.error) throw new Error(result.error.message);
+    if (!result.data?.length)
+      throw new Error(
+        "This run changed on another device. Reload before saving.",
+      );
+    refresh();
+    return { ok: true, message: "Run saved. Reloading…" };
+  } catch (error) {
+    return withError(error);
+  }
+}
+
+export async function saveStrength(
+  _state: ActionResult,
+  form: FormData,
+): Promise<ActionResult> {
+  try {
+    const { db, campaign } = await requireCampaign();
+    const lift = String(form.get("lift") ?? "");
+    const basis = String(form.get("basis") ?? "");
+    if (
+      !["bench", "ohp", "squat", "deadlift"].includes(lift) ||
+      !["estimated", "tested"].includes(basis)
+    )
+      throw new Error("Invalid lift or measurement.");
+    const record = {
+      campaign_id: campaign.id,
+      local_date: date(form),
+      lift,
+      benchmark_lb: requiredNumber(form, "benchmark_lb", 1, 2000),
+      basis,
+      notes: limited(form, "notes", 3000),
+    };
+    const id = String(form.get("id") ?? "");
+    const revision = Number(form.get("revision") ?? 0);
+    const result = id
+      ? await db
+          .from("strength_entries")
+          .update({ ...record, revision: revision + 1 })
+          .eq("id", id)
+          .eq("campaign_id", campaign.id)
+          .eq("revision", revision)
+          .select("id")
+      : await db
+          .from("strength_entries")
+          .insert({ id: String(form.get("new_id")), ...record })
+          .select("id");
+    if (result.error) throw new Error(result.error.message);
+    if (!result.data?.length)
+      throw new Error(
+        "This benchmark changed on another device. Reload before saving.",
+      );
+    refresh();
+    return { ok: true, message: "Strength benchmark saved. Reloading…" };
+  } catch (error) {
+    return withError(error);
+  }
+}
+
+export async function saveSession(
+  _state: ActionResult,
+  form: FormData,
+): Promise<ActionResult> {
+  try {
+    const { db, campaign } = await requireCampaign();
+    const kind = String(form.get("kind") ?? "");
+    const outcome = String(form.get("outcome") ?? "") || null;
+    if (!["lift", "run", "recovery"].includes(kind))
+      throw new Error("Invalid session type.");
+    if (outcome && !["completed", "modified", "missed"].includes(outcome))
+      throw new Error("Invalid outcome.");
+    const title = limited(form, "title", 100);
+    if (!title) throw new Error("Give the session a title.");
+    const source_plan_id = String(form.get("source_plan_id") ?? "") || null;
+    if (source_plan_id) {
+      const ownership = await db
+        .from("weekly_plan_entries")
+        .select("id")
+        .eq("id", source_plan_id)
+        .eq("campaign_id", campaign.id)
+        .maybeSingle();
+      if (ownership.error || !ownership.data)
+        throw new Error(
+          "This weekly order is unavailable. Reload the schedule.",
+        );
+    }
+    const exercises = form
+      .getAll("exercise")
+      .map((name, index) => {
+        const exercise = String(name).trim();
+        const sets = Number(form.getAll("sets")[index]);
+        const reps = Number(form.getAll("reps")[index]);
+        const weight = Number(form.getAll("weight")[index]);
+        if (!exercise && !sets && !reps && !weight) return null;
+        if (
+          !exercise ||
+          exercise.length > 100 ||
+          !Number.isInteger(sets) ||
+          sets < 1 ||
+          sets > 30 ||
+          !Number.isInteger(reps) ||
+          reps < 0 ||
+          reps > 100 ||
+          !Number.isFinite(weight) ||
+          weight < 0 ||
+          weight > 2000
+        )
+          throw new Error("Check exercise, sets, reps, and weight.");
+        return { exercise, sets, reps, weight_lb: weight };
+      })
+      .filter((exercise) => exercise !== null);
+    const record = {
+      campaign_id: campaign.id,
+      local_date: date(form),
+      kind,
+      title,
+      prescription: limited(form, "prescription", 2000),
+      outcome,
+      actual_notes: limited(form, "actual_notes", 2000),
+      performed_exercises: exercises,
+      source_plan_id,
+    };
+    const id = String(form.get("id") ?? "");
+    const revision = Number(form.get("revision") ?? 0);
+    const result = id
+      ? await db
+          .from("training_sessions")
+          .update({ ...record, revision: revision + 1 })
+          .eq("id", id)
+          .eq("campaign_id", campaign.id)
+          .eq("revision", revision)
+          .select("id")
+      : await db
+          .from("training_sessions")
+          .insert({ id: String(form.get("new_id")), ...record })
+          .select("id");
+    if (result.error) throw new Error(result.error.message);
+    if (!result.data?.length)
+      throw new Error(
+        "This session changed on another device. Reload before saving.",
+      );
+    refresh();
+    return { ok: true, message: "Training session saved. Reloading…" };
+  } catch (error) {
+    return withError(error);
+  }
+}
+
+export async function saveWeeklyPlan(
+  _state: ActionResult,
+  form: FormData,
+): Promise<ActionResult> {
+  try {
+    const { db, campaign, today } = await requireCampaign();
+    const weekday = Number(form.get("weekday"));
+    const kind = String(form.get("kind") ?? "");
+    const title = limited(form, "title", 100);
+    if (
+      !Number.isInteger(weekday) ||
+      weekday < 0 ||
+      weekday > 6 ||
+      !["lift", "run", "recovery"].includes(kind) ||
+      !title
+    )
+      throw new Error("Choose a day, type, and title.");
+    const result = await db
+      .from("weekly_plan_entries")
+      .insert({
+        id: String(form.get("new_id")),
+        campaign_id: campaign.id,
+        weekday,
+        kind,
+        title,
+        prescription: limited(form, "prescription", 2000),
+        effective_from: today,
+      });
+    if (result.error) throw new Error(result.error.message);
+    refresh();
+    return { ok: true, message: "Weekly order added. Reloading…" };
+  } catch (error) {
+    return withError(error);
+  }
+}
+
+export async function retireWeeklyPlan(form: FormData) {
+  const { db, campaign, today } = await requireCampaign();
+  const id = String(form.get("id") ?? "");
+  if (!/^[0-9a-f-]{36}$/i.test(id)) return;
+  const result = await db
+    .from("weekly_plan_entries")
+    .update({ effective_until: today })
+    .eq("id", id)
+    .eq("campaign_id", campaign.id)
+    .is("effective_until", null);
+  if (result.error) throw new Error(result.error.message);
+  refresh();
+}
+
+export async function saveJournal(
+  _state: ActionResult,
+  form: FormData,
+): Promise<ActionResult> {
+  try {
+    const { db, campaign } = await requireCampaign();
+    const body = limited(form, "body", 3000);
+    const kind = String(form.get("kind") ?? "note");
+    if (!body || !["note", "milestone"].includes(kind))
+      throw new Error("Enter a note or milestone.");
+    const result = await db
+      .from("journal_entries")
+      .insert({
+        id: String(form.get("new_id")),
+        campaign_id: campaign.id,
+        local_date: date(form),
+        kind,
+        body,
+      });
+    if (result.error) throw new Error(result.error.message);
+    refresh();
+    return { ok: true, message: "Entry saved. Reloading…" };
+  } catch (error) {
+    return withError(error);
+  }
+}
+
+export async function saveOrders(
+  _state: ActionResult,
+  form: FormData,
+): Promise<ActionResult> {
+  try {
+    const { db, campaign, today } = await requireCampaign();
+    const rows = [
+      "weight",
+      "training",
+      "calories",
+      "protein",
+      "fiber",
+      "sweets",
+      "soda",
+      "reading",
+    ].map((key) => ({
+      campaign_id: campaign.id,
+      order_key: key,
+      effective_from: today,
+      active: form.get(`${key}_active`) === "on",
+      threshold: ["calories", "protein", "fiber"].includes(key)
+        ? requiredNumber(form, `${key}_threshold`, 1, 20000)
+        : null,
+    }));
+    const result = await db
+      .from("daily_order_versions")
+      .upsert(rows, { onConflict: "campaign_id,order_key,effective_from" });
+    if (result.error) throw new Error(result.error.message);
+    refresh();
+    return { ok: true, message: "Orders updated. Reloading…" };
+  } catch (error) {
+    return withError(error);
+  }
+}
+
+export async function deleteEntry(form: FormData) {
+  const { db, campaign } = await requireCampaign();
+  const table = String(form.get("table") ?? "");
+  const id = String(form.get("id") ?? "");
+  if (
+    ![
+      "runs",
+      "strength_entries",
+      "training_sessions",
+      "journal_entries",
+    ].includes(table) ||
+    !/^[0-9a-f-]{36}$/i.test(id)
+  )
+    return;
+  const result = await db
+    .from(table)
+    .delete()
+    .eq("id", id)
+    .eq("campaign_id", campaign.id);
+  if (result.error) throw new Error(result.error.message);
+  refresh();
+}
