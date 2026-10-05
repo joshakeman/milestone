@@ -6,6 +6,7 @@ const TABS = [
   ["/objectives/weight", "Weight"],
   ["/objectives/strength", "Strength"],
   ["/objectives/running", "Running"],
+  ["/objectives/streaks", "Streaks"],
   ["/objectives/photos", "Photos"],
 ] as const;
 

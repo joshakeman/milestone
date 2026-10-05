@@ -3,6 +3,7 @@ import Link from "next/link";
 import {
   requireCampaign,
   getMaxes,
+  getGoals,
   getOrders,
   maxesByLift,
   workoutContext,
@@ -19,59 +20,85 @@ import {
   shortDate,
   weightSituation,
   outcomeStamp,
+  campaignDays,
+  streakStats,
 } from "@/lib/domain";
+import { CampaignGrid } from "@/components/campaign-grid";
 
 export default async function Home() {
   const { db, campaign, today } = await requireCampaign();
   await syncRunsQuietly(db, campaign);
-  const [checkins, runs, lifts, sessions, weekly, versions, programmed, maxes] =
-    await Promise.all([
-      db
-        .from("daily_check_ins")
-        .select("*")
-        .eq("campaign_id", campaign.id)
-        .order("local_date", { ascending: false })
-        .limit(60),
-      db
-        .from("runs")
-        .select("*")
-        .eq("campaign_id", campaign.id)
-        .gte("local_date", campaign.start_date)
-        .lte("local_date", today)
-        .order("local_date", { ascending: false })
-        .limit(1000),
-      db
-        .from("strength_entries")
-        .select("*")
-        .eq("campaign_id", campaign.id)
-        .order("local_date", { ascending: false })
-        .limit(100),
-      db
-        .from("training_sessions")
-        .select("*")
-        .eq("campaign_id", campaign.id)
-        .eq("local_date", today),
-      db
-        .from("weekly_plan_entries")
-        .select("*")
-        .eq("campaign_id", campaign.id)
-        .eq("weekday", new Date(`${today}T00:00:00Z`).getUTCDay())
-        .lte("effective_from", today),
-      getOrders(campaign.id, db),
-      db
-        .from("planned_workouts")
-        .select("*, programs(training_maxes,assistance)")
-        .eq("campaign_id", campaign.id)
-        .eq("local_date", today)
-        .order("position"),
-      getMaxes(campaign.id, db),
-    ]);
+  const [
+    checkins,
+    runs,
+    lifts,
+    sessions,
+    weekly,
+    versions,
+    programmed,
+    maxes,
+    goals,
+  ] = await Promise.all([
+    db
+      .from("daily_check_ins")
+      .select("*")
+      .eq("campaign_id", campaign.id)
+      .gte("local_date", campaign.start_date)
+      .order("local_date", { ascending: false })
+      .limit(400),
+    db
+      .from("runs")
+      .select("*")
+      .eq("campaign_id", campaign.id)
+      .gte("local_date", campaign.start_date)
+      .lte("local_date", today)
+      .order("local_date", { ascending: false })
+      .limit(1000),
+    db
+      .from("strength_entries")
+      .select("*")
+      .eq("campaign_id", campaign.id)
+      .order("local_date", { ascending: false })
+      .limit(100),
+    db
+      .from("training_sessions")
+      .select("*")
+      .eq("campaign_id", campaign.id)
+      .eq("local_date", today),
+    db
+      .from("weekly_plan_entries")
+      .select("*")
+      .eq("campaign_id", campaign.id)
+      .eq("weekday", new Date(`${today}T00:00:00Z`).getUTCDay())
+      .lte("effective_from", today),
+    getOrders(campaign.id, db),
+    db
+      .from("planned_workouts")
+      .select("*, programs(training_maxes,assistance)")
+      .eq("campaign_id", campaign.id)
+      .eq("local_date", today)
+      .order("position"),
+    getMaxes(campaign.id, db),
+    getGoals(campaign.id, db),
+  ]);
   const currentMaxes = maxesByLift(maxes);
   for (const result of [checkins, runs, lifts, sessions, weekly, programmed])
     if (result.error) throw new Error(result.error.message);
   const todayCheckin =
     checkins.data?.find((c) => c.local_date === today) ?? null;
-  const orders = evaluateOrders(todayCheckin, ordersForDate(versions, today));
+  const orders = evaluateOrders(
+    todayCheckin,
+    ordersForDate(versions, today, false, goals),
+  );
+  const days = campaignDays(
+    campaign.start_date,
+    campaign.target_date,
+    today,
+    checkins.data ?? [],
+    versions,
+    goals,
+  );
+  const streak = streakStats(days, today);
   const weight = weightSituation(
     checkins.data ?? [],
     today,
@@ -252,6 +279,41 @@ export default async function Home() {
           </div>
         </section>
       </div>
+      <section style={{ marginTop: 32 }}>
+        <div className="section-head">
+          <h2>CAMPAIGN GRID</h2>
+          <Link href="/objectives/streaks">Goal by goal →</Link>
+        </div>
+        <div className="panel">
+          <div className="streak-stats">
+            <div>
+              <strong>{streak.current}</strong>
+              <span>Day streak</span>
+            </div>
+            <div>
+              <strong>{streak.best}</strong>
+              <span>Best streak</span>
+            </div>
+            <div>
+              <strong>{streak.perfect}</strong>
+              <span>Perfect days</span>
+            </div>
+            <div>
+              <strong>
+                {streak.average == null
+                  ? "–"
+                  : `${Math.round(streak.average * 100)}%`}
+              </strong>
+              <span>Average day</span>
+            </div>
+          </div>
+          <CampaignGrid days={days} today={today} />
+          <p className="subtle" style={{ marginTop: 8 }}>
+            A streak counts days where you hit at least 75% of your goals. Tap a
+            day to open its check-in.
+          </p>
+        </div>
+      </section>
       <div className="grid three" style={{ marginTop: 32 }}>
         <section className="panel panel-dark">
           <p className="eyebrow">Current position / weight</p>

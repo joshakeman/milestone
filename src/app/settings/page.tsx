@@ -12,8 +12,9 @@ import { getIntervals } from "@/lib/intervals";
 import { StravaSyncForm } from "@/components/strava-sync-form";
 import { getConnection, stravaConfigured } from "@/lib/strava";
 import { OrdersForm } from "@/components/orders-form";
-import { requireCampaign, getOrders } from "@/lib/data";
-import { ordersForDate, shortDate } from "@/lib/domain";
+import { requireCampaign, getGoals, getOrders } from "@/lib/data";
+import { goalLabel, ordersForDate, shortDate } from "@/lib/domain";
+import { GoalsEditor } from "@/components/goals-editor";
 
 const STRAVA_MESSAGES: Record<string, string> = {
   connected:
@@ -45,7 +46,13 @@ export default async function SettingsPage({
           timeStyle: "short",
         })
       : "never";
-  const versions = await getOrders(campaign.id, db);
+  const [versions, allGoals] = await Promise.all([
+    getOrders(campaign.id, db),
+    getGoals(campaign.id, db),
+  ]);
+  const currentGoals = allGoals
+    .filter((g) => g.effective_until == null)
+    .map((goal) => ({ goal, label: goalLabel(goal) }));
   const active = ordersForDate(versions, today, true);
   return (
     <>
@@ -55,6 +62,10 @@ export default async function SettingsPage({
         <section>
           <h2>DAILY ORDERS</h2>
           <OrdersForm orders={active} />
+          <h2 style={{ marginTop: 28 }} id="goals">
+            YOUR GOALS
+          </h2>
+          <GoalsEditor goals={currentGoals} />
         </section>
         <section className="panel" id="intervals">
           <p className="eyebrow">Garmin via Intervals.icu</p>

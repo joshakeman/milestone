@@ -2,8 +2,8 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { requireCampaign } from "@/lib/data";
-import { M_PER_MILE } from "@/lib/domain";
+import { getGoals, requireCampaign } from "@/lib/data";
+import { goalsForDate, M_PER_MILE } from "@/lib/domain";
 import { createClient } from "@/lib/supabase/server";
 import { disconnectStrava, syncStrava } from "@/lib/strava";
 import {
@@ -97,6 +97,32 @@ export async function signOut() {
   redirect("/login");
 }
 
+// Answers for the custom goals that apply on the check-in's date.
+async function customAnswers(
+  db: Awaited<ReturnType<typeof createClient>>,
+  campaignId: string,
+  date: string,
+  form: FormData,
+) {
+  const goals = goalsForDate(await getGoals(campaignId, db), date);
+  const answers: Record<string, boolean | number> = {};
+  for (const goal of goals) {
+    const raw = String(form.get(`custom_${goal.key}`) ?? "").trim();
+    if (!raw) continue;
+    if (goal.kind === "check") {
+      if (raw !== "yes" && raw !== "no")
+        throw new Error(`Choose an answer for ${goal.label}.`);
+      answers[goal.key] = raw === "yes";
+    } else {
+      const value = Number(raw);
+      if (!Number.isFinite(value) || value < 0 || value > 1_000_000)
+        throw new Error(`Enter a valid number for ${goal.label}.`);
+      answers[goal.key] = value;
+    }
+  }
+  return answers;
+}
+
 export async function saveCheckin(
   _state: ActionResult,
   form: FormData,
@@ -122,6 +148,7 @@ export async function saveCheckin(
       reading: triState(form, "reading"),
       training_status,
       notes: limited(form, "notes", 3000),
+      custom: await customAnswers(db, campaign.id, local_date, form),
     };
     const id = String(form.get("id") ?? "");
     const revision = Number(form.get("revision") ?? 0);
@@ -881,5 +908,126 @@ export async function syncIntervalsNow(): Promise<ActionResult> {
 export async function disconnectIntervalsAction() {
   const { db, campaign } = await requireCampaign();
   await disconnectIntervals(db, campaign.id);
+  refresh();
+}
+
+function goalFields(form: FormData) {
+  const label = limited(form, "label", 80);
+  if (!label) throw new Error("Give the goal a name.");
+  const kind = String(form.get("kind") ?? "check");
+  if (!["check", "at_least", "at_most"].includes(kind))
+    throw new Error("Choose how the goal is measured.");
+  const target =
+    kind === "check" ? null : requiredNumber(form, "target", 0.01, 1_000_000);
+  const unit = kind === "check" ? "" : limited(form, "unit", 20);
+  return { label, kind, target, unit };
+}
+
+async function activeGoal(
+  db: Awaited<ReturnType<typeof createClient>>,
+  campaignId: string,
+  goalKey: string,
+) {
+  if (!/^[0-9a-f-]{36}$/i.test(goalKey))
+    throw new Error("Reload and try again.");
+  const { data, error } = await db
+    .from("daily_goals")
+    .select("*")
+    .eq("campaign_id", campaignId)
+    .eq("goal_key", goalKey)
+    .is("effective_until", null)
+    .maybeSingle();
+  if (error) throw new Error(error.message);
+  if (!data) throw new Error("That goal has changed. Reload and try again.");
+  return data;
+}
+
+export async function addGoal(
+  _state: ActionResult,
+  form: FormData,
+): Promise<ActionResult> {
+  try {
+    const { db, campaign, today } = await requireCampaign();
+    const fields = goalFields(form);
+    const last = await db
+      .from("daily_goals")
+      .select("position")
+      .eq("campaign_id", campaign.id)
+      .order("position", { ascending: false })
+      .limit(1)
+      .maybeSingle();
+    const result = await db.from("daily_goals").insert({
+      ...fields,
+      campaign_id: campaign.id,
+      goal_key: crypto.randomUUID(),
+      position: (last.data?.position ?? 0) + 1,
+      effective_from: today,
+    });
+    if (result.error) throw new Error(result.error.message);
+    refresh();
+    return { ok: true, message: "Goal added. It counts from today." };
+  } catch (error) {
+    return withError(error);
+  }
+}
+
+// Edits apply from today: a goal that started earlier ends today and a new
+// version takes over, so past days keep the goal they were scored against.
+export async function updateGoal(
+  _state: ActionResult,
+  form: FormData,
+): Promise<ActionResult> {
+  try {
+    const { db, campaign, today } = await requireCampaign();
+    const fields = goalFields(form);
+    const current = await activeGoal(
+      db,
+      campaign.id,
+      String(form.get("goal_key") ?? ""),
+    );
+    if (current.effective_from >= today) {
+      const result = await db
+        .from("daily_goals")
+        .update(fields)
+        .eq("id", current.id);
+      if (result.error) throw new Error(result.error.message);
+    } else {
+      const ended = await db
+        .from("daily_goals")
+        .update({ effective_until: today })
+        .eq("id", current.id)
+        .is("effective_until", null);
+      if (ended.error) throw new Error(ended.error.message);
+      const result = await db.from("daily_goals").insert({
+        ...fields,
+        campaign_id: campaign.id,
+        goal_key: current.goal_key,
+        position: current.position,
+        effective_from: today,
+      });
+      if (result.error) throw new Error(result.error.message);
+    }
+    refresh();
+    return { ok: true, message: "Goal updated from today." };
+  } catch (error) {
+    return withError(error);
+  }
+}
+
+export async function retireGoal(form: FormData) {
+  const { db, campaign, today } = await requireCampaign();
+  const current = await activeGoal(
+    db,
+    campaign.id,
+    String(form.get("goal_key") ?? ""),
+  );
+  const result =
+    current.effective_from >= today
+      ? await db.from("daily_goals").delete().eq("id", current.id)
+      : await db
+          .from("daily_goals")
+          .update({ effective_until: today })
+          .eq("id", current.id);
+  if (result.error) throw new Error(result.error.message);
   refresh();
 }

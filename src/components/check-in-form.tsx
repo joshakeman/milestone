@@ -3,7 +3,7 @@ import { useActionState, useEffect, useRef } from "react";
 import { saveCheckin } from "@/app/actions";
 import { initialActionState } from "@/lib/action-state";
 import { FormStatus } from "@/components/form-status";
-import type { Checkin } from "@/lib/domain";
+import type { Checkin, Order } from "@/lib/domain";
 
 function Choice({
   name,
@@ -32,9 +32,11 @@ function Choice({
 export function CheckInForm({
   date,
   current,
+  goals = [],
 }: {
   date: string;
   current: Checkin | null;
+  goals?: Order[];
 }) {
   const [state, action] = useActionState(saveCheckin, initialActionState);
   const dirty = useRef(false);
@@ -198,6 +200,49 @@ export function CheckInForm({
           </label>
         </div>
       </div>
+      {goals.length > 0 && (
+        <div className="form-section">
+          <h2>Your goals</h2>
+          <div className="grid two">
+            {goals.map((goal) => {
+              const answer = current?.custom?.[goal.key];
+              return goal.kind === "check" ? (
+                <fieldset className="field" key={goal.key}>
+                  <legend>{goal.label}</legend>
+                  <div className="choice-row">
+                    {[
+                      ["", "Unrecorded"],
+                      ["yes", "Yes"],
+                      ["no", "No"],
+                    ].map(([value, label]) => (
+                      <Choice
+                        key={value}
+                        name={`custom_${goal.key}`}
+                        value={value}
+                        label={label}
+                        current={answer == null ? "" : answer ? "yes" : "no"}
+                      />
+                    ))}
+                  </div>
+                </fieldset>
+              ) : (
+                <label className="field" key={goal.key}>
+                  <span>{goal.label}</span>
+                  <input
+                    type="number"
+                    inputMode="decimal"
+                    step="any"
+                    min="0"
+                    name={`custom_${goal.key}`}
+                    defaultValue={typeof answer === "number" ? answer : ""}
+                    placeholder={goal.unit ? `In ${goal.unit}` : "Amount"}
+                  />
+                </label>
+              );
+            })}
+          </div>
+        </div>
+      )}
       <div className="form-section">
         <label className="field">
           <span>Field notes / optional</span>

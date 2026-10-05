@@ -4,6 +4,7 @@ import { createClient, isConfigured } from "@/lib/supabase/server";
 import {
   DEFAULT_ORDERS,
   LIFTS,
+  type Goal,
   START,
   TARGET,
   ZONE,
@@ -121,4 +122,20 @@ export function workoutContext(
     trainingMaxes: program.training_maxes ?? {},
     assistance: program.assistance ?? {},
   };
+}
+
+// Every version of the custom daily goals; callers pick by date.
+export async function getGoals(
+  campaignId: string,
+  db: Awaited<ReturnType<typeof createClient>>,
+) {
+  const { data, error } = await db
+    .from("daily_goals")
+    .select(
+      "goal_key,label,kind,target,unit,position,effective_from,effective_until",
+    )
+    .eq("campaign_id", campaignId)
+    .order("position");
+  if (error) throw new Error(error.message);
+  return (data ?? []) as Goal[];
 }

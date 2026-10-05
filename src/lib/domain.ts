@@ -22,6 +22,7 @@ export type Checkin = {
   training_status: string | null;
   notes: string;
   revision?: number;
+  custom?: Record<string, boolean | number | null> | null;
 };
 
 export function todayInZone(timezone = ZONE) {
@@ -62,7 +63,49 @@ export type Order = {
   label: string;
   threshold: number | null;
   active: boolean;
+  // Custom goals only: yes/no, or a number compared with the threshold.
+  kind?: GoalKind;
+  unit?: string;
+  custom?: boolean;
 };
+export type GoalKind = "check" | "at_least" | "at_most";
+export type Goal = {
+  goal_key: string;
+  label: string;
+  kind: GoalKind;
+  target: number | string | null;
+  unit: string;
+  position: number;
+  effective_from: string;
+  effective_until: string | null;
+};
+
+export function goalLabel(
+  goal: Pick<Goal, "label" | "kind" | "target" | "unit">,
+) {
+  if (goal.kind === "check" || goal.target == null) return goal.label;
+  const amount = `${Number(goal.target).toLocaleString()}${goal.unit ? ` ${goal.unit}` : ""}`;
+  return `${goal.label} ${goal.kind === "at_least" ? "at least" : "at most"} ${amount}`;
+}
+
+export function goalsForDate(goals: Goal[], date: string): Order[] {
+  return goals
+    .filter(
+      (g) =>
+        g.effective_from <= date &&
+        (!g.effective_until || g.effective_until > date),
+    )
+    .sort((a, b) => a.position - b.position)
+    .map((g) => ({
+      key: g.goal_key,
+      label: goalLabel(g),
+      threshold: g.target == null ? null : Number(g.target),
+      active: true,
+      kind: g.kind,
+      unit: g.unit,
+      custom: true,
+    }));
+}
 export const DEFAULT_ORDERS: Order[] = [
   { key: "weight", label: "Weight logged", threshold: null, active: true },
   {
@@ -98,6 +141,23 @@ export function ordersForDate(
   }>,
   date: string,
   includeInactive = false,
+  goals: Goal[] = [],
+): Order[] {
+  return [
+    ...builtinOrdersForDate(versions, date, includeInactive),
+    ...goalsForDate(goals, date),
+  ];
+}
+
+function builtinOrdersForDate(
+  versions: Array<{
+    order_key: string;
+    effective_from: string;
+    threshold: number | null;
+    active: boolean;
+  }>,
+  date: string,
+  includeInactive: boolean,
 ): Order[] {
   return DEFAULT_ORDERS.map((order) => {
     const version = versions
@@ -155,6 +215,17 @@ export function evaluateOrders(checkin: Checkin | null, orders: Order[]) {
         break;
       case "reading":
         value = c.reading;
+        break;
+      default: {
+        const answer = c.custom?.[order.key];
+        if (answer == null) value = null;
+        else if (order.kind === "check") value = answer === true;
+        else if (typeof answer === "number" && order.threshold != null)
+          value =
+            order.kind === "at_most"
+              ? answer <= order.threshold
+              : answer >= order.threshold;
+      }
     }
     return {
       ...order,
@@ -297,4 +368,136 @@ export function outcomeStamp(outcome: string | null | undefined) {
       : outcome === "missed"
         ? "stamp stamp-warn"
         : "stamp stamp-neutral";
+}
+
+// Share of the day's active goals that were met. Unrecorded goals count as
+// not met; a day with no check-in at all has no score.
+export function dayScore(evaluated: Array<{ status: string }>) {
+  const total = evaluated.length;
+  const met = evaluated.filter((o) => o.status === "met").length;
+  return { met, total, score: total ? met / total : null };
+}
+
+// Red (0) through yellow (0.5) to green (1).
+export function scoreColor(score: number) {
+  const clamped = Math.min(1, Math.max(0, score));
+  const hue = Math.round(4 + clamped * 116);
+  const lightness = Math.round(46 - clamped * 10);
+  return `hsl(${hue} 62% ${lightness}%)`;
+}
+
+export const GOOD_DAY = 0.75;
+
+// Streaks of good days (75% or more). Today only breaks the current streak
+// once it has a check-in; until then the streak runs through yesterday.
+export function streakStats(
+  days: Array<{ date: string; score: number | null }>,
+  today: string,
+) {
+  const past = days
+    .filter((d) => d.date <= today)
+    .sort((a, b) => a.date.localeCompare(b.date));
+  let best = 0;
+  let run = 0;
+  for (const d of past) {
+    run = d.score != null && d.score >= GOOD_DAY ? run + 1 : 0;
+    best = Math.max(best, run);
+  }
+  let current = 0;
+  for (let i = past.length - 1; i >= 0; i--) {
+    const d = past[i];
+    if (d.date === today && d.score == null) continue;
+    if (d.score != null && d.score >= GOOD_DAY) current++;
+    else break;
+  }
+  const scored = past.filter((d) => d.score != null);
+  return {
+    current,
+    best,
+    perfect: scored.filter((d) => d.score === 1).length,
+    reported: scored.length,
+    average: scored.length
+      ? scored.reduce((sum, d) => sum + d.score!, 0) / scored.length
+      : null,
+  };
+}
+
+// One entry per campaign day for the grid: score from that day's check-in
+// against the goals that applied that day.
+export function campaignDays(
+  start: string,
+  end: string,
+  today: string,
+  checkins: Checkin[],
+  versions: Parameters<typeof ordersForDate>[0],
+  goals: Goal[],
+) {
+  const byDate = new Map(checkins.map((c) => [c.local_date, c]));
+  const days = [];
+  for (let date = start; date <= end; date = shiftDate(date, 1)) {
+    const checkin = byDate.get(date) ?? null;
+    const future = date > today;
+    const result =
+      checkin && !future
+        ? dayScore(
+            evaluateOrders(
+              checkin,
+              ordersForDate(versions, date, false, goals),
+            ),
+          )
+        : { met: 0, total: 0, score: null };
+    days.push({ date, future, ...result });
+  }
+  return days;
+}
+export type CampaignDay = ReturnType<typeof campaignDays>[number];
+
+// Per-goal record for the Streaks page: each day's status for every goal
+// that applied, plus hit rates over the campaign and the last seven days.
+export function goalHistory(
+  start: string,
+  today: string,
+  checkins: Checkin[],
+  versions: Parameters<typeof ordersForDate>[0],
+  goals: Goal[],
+) {
+  const byDate = new Map(checkins.map((c) => [c.local_date, c]));
+  const rows = new Map<
+    string,
+    { key: string; label: string; days: Map<string, string> }
+  >();
+  for (let date = start; date <= today; date = shiftDate(date, 1)) {
+    const evaluated = evaluateOrders(
+      byDate.get(date) ?? null,
+      ordersForDate(versions, date, false, goals),
+    );
+    for (const order of evaluated) {
+      const row = rows.get(order.key) ?? {
+        key: order.key,
+        label: order.label,
+        days: new Map(),
+      };
+      row.label = order.label;
+      row.days.set(date, order.status);
+      rows.set(order.key, row);
+    }
+  }
+  const weekAgo = shiftDate(today, -6);
+  return [...rows.values()].map((row) => {
+    const rate = (from: string) => {
+      const counted = [...row.days].filter(
+        ([date, status]) =>
+          date >= from && (date < today || status !== "unrecorded"),
+      );
+      const met = counted.filter(([, status]) => status === "met").length;
+      return counted.length ? met / counted.length : null;
+    };
+    return {
+      key: row.key,
+      label: row.label,
+      days: row.days,
+      overall: rate(start),
+      week: rate(weekAgo),
+    };
+  });
 }

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { CheckInForm } from "@/components/check-in-form";
-import { requireCampaign, getOrders } from "@/lib/data";
+import { requireCampaign, getGoals, getOrders } from "@/lib/data";
 import { evaluateOrders, ordersForDate, shortDate } from "@/lib/domain";
 
 export default async function CheckinPage({
@@ -13,7 +13,7 @@ export default async function CheckinPage({
   const date = /^\d{4}-\d{2}-\d{2}$/.test(params.date ?? "")
     ? params.date!
     : today;
-  const [checkinResult, versions] = await Promise.all([
+  const [checkinResult, versions, goals] = await Promise.all([
     db
       .from("daily_check_ins")
       .select("*")
@@ -21,10 +21,12 @@ export default async function CheckinPage({
       .eq("local_date", date)
       .maybeSingle(),
     getOrders(campaign.id, db),
+    getGoals(campaign.id, db),
   ]);
   if (checkinResult.error) throw new Error(checkinResult.error.message);
   const current = checkinResult.data;
-  const orders = evaluateOrders(current, ordersForDate(versions, date));
+  const dayOrders = ordersForDate(versions, date, false, goals);
+  const orders = evaluateOrders(current, dayOrders);
   return (
     <>
       <div className="hero">
@@ -66,6 +68,7 @@ export default async function CheckinPage({
             key={date}
             date={date}
             current={current}
+            goals={dayOrders.filter((o) => o.custom)}
           />
         </div>
         <aside className="panel panel-dark">
