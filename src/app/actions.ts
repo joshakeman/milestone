@@ -7,6 +7,12 @@ import { M_PER_MILE } from "@/lib/domain";
 import { createClient } from "@/lib/supabase/server";
 import { disconnectStrava, syncStrava } from "@/lib/strava";
 import {
+  connectIntervals,
+  disconnectIntervals,
+  pullRuns,
+  pushPlannedRuns,
+} from "@/lib/intervals";
+import {
   parseAssistanceText,
   parseProgram,
   PROGRAM_LIFTS,
@@ -621,11 +627,21 @@ export async function importProgram(
         throw new Error(batch.error.message);
       }
     }
+    let garmin = "";
+    if (rows.some((w) => w.kind === "run")) {
+      try {
+        const pushed = await pushPlannedRuns(db, campaign);
+        if (pushed)
+          garmin = ` Sent ${pushed.pushed} upcoming runs to Garmin via Intervals.icu.`;
+      } catch (error) {
+        garmin = ` Couldn't send runs to Intervals.icu: ${error instanceof Error ? error.message : "unknown error"} Use Sync now in Settings.`;
+      }
+    }
     refresh();
     revalidatePath("/training/program");
     return {
       ok: true,
-      message: `Imported ${rows.length} workouts. Reloading…`,
+      message: `Imported ${rows.length} workouts.${garmin}`,
       preview,
     };
   } catch (error) {
@@ -653,6 +669,11 @@ export async function endProgram(form: FormData) {
     .eq("campaign_id", campaign.id)
     .is("archived_at", null);
   if (ended.error) throw new Error(ended.error.message);
+  try {
+    await pushPlannedRuns(db, campaign);
+  } catch {
+    // Settings → Sync now will catch Intervals.icu up.
+  }
   refresh();
   revalidatePath("/training/program");
 }
@@ -814,4 +835,48 @@ export async function deletePhoto(form: FormData) {
   const paths = (removed.data ?? []).map((p) => p.storage_path);
   if (paths.length) await db.storage.from("photos").remove(paths);
   revalidatePath("/objectives/photos");
+}
+
+export async function saveIntervalsKey(
+  _state: ActionResult,
+  form: FormData,
+): Promise<ActionResult> {
+  try {
+    const { db, campaign } = await requireCampaign();
+    const key = String(form.get("api_key") ?? "").trim();
+    if (key.length < 10 || key.length > 200 || /\s/.test(key))
+      throw new Error("Paste the API key from Intervals.icu settings.");
+    await connectIntervals(db, campaign.id, key);
+    const pushed = await pushPlannedRuns(db, campaign);
+    const pulled = await pullRuns(db, campaign, { force: true });
+    refresh();
+    return {
+      ok: true,
+      message: `Connected. Sent ${pushed?.pushed ?? 0} upcoming runs; imported ${pulled?.added ?? 0} completed runs.`,
+    };
+  } catch (error) {
+    return withError(error);
+  }
+}
+
+export async function syncIntervalsNow(): Promise<ActionResult> {
+  try {
+    const { db, campaign } = await requireCampaign();
+    const pushed = await pushPlannedRuns(db, campaign);
+    if (!pushed) throw new Error("Intervals.icu isn't connected.");
+    const pulled = await pullRuns(db, campaign, { force: true });
+    refresh();
+    return {
+      ok: true,
+      message: `Sent ${pushed.pushed} upcoming runs${pushed.removed ? ` (removed ${pushed.removed} old)` : ""}; imported ${pulled?.added ?? 0} completed runs.`,
+    };
+  } catch (error) {
+    return withError(error);
+  }
+}
+
+export async function disconnectIntervalsAction() {
+  const { db, campaign } = await requireCampaign();
+  await disconnectIntervals(db, campaign.id);
+  refresh();
 }

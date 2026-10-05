@@ -1,5 +1,14 @@
 import Link from "next/link";
-import { disconnectStravaAction, signOut } from "@/app/actions";
+import {
+  disconnectIntervalsAction,
+  disconnectStravaAction,
+  signOut,
+} from "@/app/actions";
+import {
+  IntervalsKeyForm,
+  IntervalsSyncForm,
+} from "@/components/intervals-forms";
+import { getIntervals } from "@/lib/intervals";
 import { StravaSyncForm } from "@/components/strava-sync-form";
 import { getConnection, stravaConfigured } from "@/lib/strava";
 import { OrdersForm } from "@/components/orders-form";
@@ -24,7 +33,18 @@ export default async function SettingsPage({
 }) {
   const { db, campaign, today, user } = await requireCampaign();
   const { strava: stravaStatus } = await searchParams;
-  const strava = await getConnection(db, campaign.id);
+  const [strava, intervals] = await Promise.all([
+    getConnection(db, campaign.id),
+    getIntervals(db, campaign.id),
+  ]);
+  const when = (iso: string | null) =>
+    iso
+      ? new Date(iso).toLocaleString("en-US", {
+          timeZone: campaign.timezone,
+          dateStyle: "medium",
+          timeStyle: "short",
+        })
+      : "never";
   const versions = await getOrders(campaign.id, db);
   const active = ordersForDate(versions, today, true);
   return (
@@ -36,8 +56,40 @@ export default async function SettingsPage({
           <h2>DAILY ORDERS</h2>
           <OrdersForm orders={active} />
         </section>
+        <section className="panel" id="intervals">
+          <p className="eyebrow">Garmin via Intervals.icu</p>
+          <h2>INTERVALS.ICU</h2>
+          <p>
+            Your planned runs go to Intervals.icu, which puts them on your
+            Garmin calendar and watch. Runs your watch records come back into
+            the Running log and mark that day&apos;s planned run done.
+          </p>
+          {intervals ? (
+            <>
+              <p>
+                Connected
+                {intervals.athlete_name ? ` as ${intervals.athlete_name}` : ""}.
+                Plan last sent {when(intervals.last_pushed_at)}; runs last
+                checked {when(intervals.last_pulled_at)}. Runs are checked
+                automatically when you open HQ or Running.
+              </p>
+              <IntervalsSyncForm />
+              <details>
+                <summary>Replace key or disconnect</summary>
+                <IntervalsKeyForm replacing />
+                <form action={disconnectIntervalsAction}>
+                  <button className="button button-secondary">
+                    Disconnect Intervals.icu
+                  </button>
+                </form>
+              </details>
+            </>
+          ) : (
+            <IntervalsKeyForm replacing={false} />
+          )}
+        </section>
         <section className="panel" id="strava">
-          <p className="eyebrow">Garmin via Strava</p>
+          <p className="eyebrow">Optional</p>
           <h2>STRAVA</h2>
           {stravaStatus && STRAVA_MESSAGES[stravaStatus] && (
             <p role="status">{STRAVA_MESSAGES[stravaStatus]}</p>
@@ -61,9 +113,9 @@ export default async function SettingsPage({
           ) : stravaConfigured() ? (
             <>
               <p>
-                Runs your Garmin sends to Strava are imported into the Running
-                log and count toward 500 miles. Imported runs can be edited like
-                any other.
+                Not needed when Intervals.icu is connected. Strava runs are
+                imported into the Running log; the same run arriving from both
+                is only counted once.
               </p>
               <Link
                 className="button button-gold"

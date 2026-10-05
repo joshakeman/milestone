@@ -132,6 +132,9 @@ test("Strava runs map onto campaign runs; other sports are skipped", async () =>
     external_id: "42",
   });
   assert.equal(activityToRun({ ...base }, "2026-01-05")?.benchmark, null);
-  assert.equal(activityToRun({ ...base, sport_type: "Ride" }, "2026-01-05"), null);
+  assert.equal(
+    activityToRun({ ...base, sport_type: "Ride" }, "2026-01-05"),
+    null,
+  );
   assert.equal(activityToRun(base, "2026-01-08"), null);
 });

@@ -35,6 +35,8 @@ export type RunTarget = {
   distance_miles: number | null;
   minutes: number | null;
   pace: string | null;
+  // Intervals.icu workout text for the watch (warm-up, reps, pace targets).
+  steps?: string | null;
 };
 export type PlannedWorkout = {
   local_date: string;
@@ -343,7 +345,20 @@ export function parseProgram(
           errors.push(`${where}: a run needs "distance_miles" or "minutes".`);
         if (pace && !/^\d{1,2}:[0-5]\d$/.test(pace))
           errors.push(`${where}: "pace" must look like 10:30.`);
-        run_target = { type, distance_miles: distance, minutes, pace };
+        const stepsRaw = raw.steps ?? raw.garmin_steps;
+        const steps = stepsRaw == null ? null : text(stepsRaw);
+        if (
+          stepsRaw != null &&
+          (typeof stepsRaw !== "string" || steps!.length > 3000)
+        )
+          errors.push(`${where}: "steps" must be text up to 3,000 characters.`);
+        run_target = {
+          type,
+          distance_miles: distance,
+          minutes,
+          pace,
+          ...(steps ? { steps } : {}),
+        };
       }
     }
     if (kind === "run" && !run_target)

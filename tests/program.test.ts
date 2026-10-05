@@ -261,3 +261,37 @@ test("assistance text round-trips and reports bad lines", () => {
     "Dumbbell row 4 x 12 @ 40 lb (each arm)\nLateral raise 3 x 15",
   );
 });
+
+test("run steps for the watch are kept with the run target", () => {
+  const result = parseProgram(
+    {
+      ...base,
+      workouts: [
+        {
+          week: 1,
+          day: "wed",
+          kind: "run",
+          title: "Strides",
+          run: { type: "easy", distance_miles: 3 },
+          steps: "- Easy 3mi 12:00/mi-10:30/mi Pace",
+        },
+        {
+          week: 1,
+          day: "fri",
+          kind: "run",
+          title: "Old field name",
+          run: { type: "easy", minutes: 20 },
+          garmin_steps: "- Easy 20m",
+        },
+      ],
+    },
+    options,
+  );
+  assert.equal(result.ok, true);
+  if (!result.ok) return;
+  assert.equal(
+    result.program.workouts[0].run_target?.steps,
+    "- Easy 3mi 12:00/mi-10:30/mi Pace",
+  );
+  assert.equal(result.program.workouts[1].run_target?.steps, "- Easy 20m");
+});

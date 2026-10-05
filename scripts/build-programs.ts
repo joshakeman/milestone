@@ -20,7 +20,7 @@ type Exercise = {
 };
 type Workout = {
   slot?: string;
-  garmin_steps?: string;
+  steps?: string;
   week: number;
   day: string;
   kind: "lift" | "run" | "recovery";
@@ -198,8 +198,8 @@ function easyPace(week: number) {
   return week <= 12 ? "11:00" : week <= 26 ? "10:40" : "10:20";
 }
 
-// Intervals.icu workout text, pushed to Garmin by scripts/push-intervals.ts.
-// The app ignores this field.
+// Intervals.icu workout text. The app pushes it to Intervals.icu, which sends
+// it to Garmin as a structured workout.
 const sec = (pace: string) => {
   const [m, s2] = pace.split(":").map(Number);
   return m * 60 + s2;
@@ -251,7 +251,7 @@ function runningWeek(week: number): Workout[] {
       run: { type: "race", distance_miles: 3.1 },
       notes:
         "Steady, honest effort to see where you start. Log it on Running as a measured 5K.",
-      garmin_steps: block(
+      steps: block(
         `- Warmup 10m ${easyTarget(pace)}`,
         "- 5K effort 5km 10:30/mi-8:00/mi Pace",
         `- Cooldown 5m ${easyTarget(pace)}`,
@@ -266,7 +266,7 @@ function runningWeek(week: number): Workout[] {
       run: { type: "easy", distance_miles: easy, pace },
       notes:
         "Finish with 4 × 20-second relaxed strides. Sunday is a 5K time trial.",
-      garmin_steps: withStrides(easy, 4),
+      steps: withStrides(easy, 4),
     });
   } else if (week <= 12) {
     const count = week < 7 ? 4 : 6;
@@ -277,7 +277,7 @@ function runningWeek(week: number): Workout[] {
       title: "Easy run with strides",
       run: { type: "easy", distance_miles: easy, pace },
       notes: `Finish with ${count} × 20-second strides, walking back between.`,
-      garmin_steps: withStrides(easy, count),
+      steps: withStrides(easy, count),
     });
   } else if (week <= 26) {
     const count = deload ? 2 : Math.min(4, 2 + Math.floor((week - 13) / 4));
@@ -290,7 +290,7 @@ function runningWeek(week: number): Workout[] {
       title: "Tempo intervals",
       run: { type: "tempo", distance_miles: total, pace: tempo },
       notes: `1 mile easy, then ${count} × 8 minutes at ${tempo}/mi with 2 minutes easy jog between, then easy to finish. Comfortably hard, not racing.`,
-      garmin_steps: block(
+      steps: block(
         `- Warmup 1mi ${easyTarget(pace)}`,
         "",
         `${count}x`,
@@ -355,7 +355,7 @@ function runningWeek(week: number): Workout[] {
       title: "5K-pace intervals",
       run: { type: "interval", distance_miles: total, pace: "8:00" },
       notes: `1 mile easy warm-up, then ${plan.text}, then easy to finish. 8:03/mi is sub-25 pace.`,
-      garmin_steps: reps(plan, total),
+      steps: reps(plan, total),
     });
   }
 
@@ -370,7 +370,7 @@ function runningWeek(week: number): Workout[] {
       week === 1
         ? "Conversational pace. Walk breaks are fine."
         : "Conversational pace.",
-    garmin_steps: easySteps(easy),
+    steps: easySteps(easy),
   });
 
   // Sunday: long run, or a 5K time trial in test weeks (October 4 is the goal race).
@@ -389,7 +389,7 @@ function runningWeek(week: number): Workout[] {
       notes: final
         ? "Goal: under 25:00. Even splits around 8:00/mi, push the last kilometre. Log it as a measured 5K."
         : "Warm up a mile, then run 5K hard and even. Log it on Running as a measured 5K.",
-      garmin_steps: block(
+      steps: block(
         `- Warmup 1mi ${easyTarget(pace)}`,
         final
           ? `- 5K 5km ${paceRange("8:00", 5, 10)}`
@@ -405,7 +405,7 @@ function runningWeek(week: number): Workout[] {
       title: deload ? "Long run (lighter week)" : "Long run",
       run: { type: "long", distance_miles: long, pace },
       notes: "Slow and relaxed. Time on feet matters more than pace.",
-      garmin_steps: `- Long run ${long}mi ${easyTarget(pace)}`,
+      steps: `- Long run ${long}mi ${easyTarget(pace)}`,
     });
   }
 
@@ -419,7 +419,7 @@ function runningWeek(week: number): Workout[] {
       run: { type: "easy", distance_miles: optional, pace },
       notes:
         "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
-      garmin_steps: easySteps(optional),
+      steps: easySteps(optional),
     });
   return workouts;
 }

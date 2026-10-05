@@ -1,0 +1,237 @@
+// Intervals.icu sync, server only. The app pushes upcoming planned runs to
+// Intervals.icu (which forwards them to Garmin) and pulls completed runs back.
+import { createClient } from "@/lib/supabase/server";
+import { pace, shiftDate, todayInZone } from "@/lib/domain";
+import {
+  activityToRun,
+  EVENT_PREFIX,
+  isDuplicate,
+  LEGACY_EVENT_PREFIX,
+  workoutToEvent,
+  type IntervalsActivity,
+} from "@/lib/intervals-map";
+import type { RunTarget } from "@/lib/program";
+
+type Db = Awaited<ReturnType<typeof createClient>>;
+type Campaign = { id: string; start_date: string; timezone: string };
+const API = "https://intervals.icu/api/v1/athlete/0";
+const PULL_EVERY_MS = 15 * 60 * 1000;
+
+async function call(apiKey: string, path: string, init: RequestInit = {}) {
+  const response = await fetch(`${API}${path}`, {
+    ...init,
+    headers: {
+      Authorization: `Basic ${Buffer.from(`API_KEY:${apiKey}`).toString("base64")}`,
+      "Content-Type": "application/json",
+    },
+    cache: "no-store",
+  });
+  if (response.status === 401 || response.status === 403)
+    throw new Error("Intervals.icu rejected the API key.");
+  // Already gone is fine when deleting.
+  if (response.status === 404 && init.method === "DELETE") return null;
+  if (!response.ok)
+    throw new Error(`Intervals.icu request failed (${response.status}).`);
+  return response.status === 204 ? null : response.json();
+}
+
+export async function getIntervals(db: Db, campaignId: string) {
+  const { data, error } = await db
+    .from("intervals_connections")
+    .select("*")
+    .eq("campaign_id", campaignId)
+    .maybeSingle();
+  if (error) throw new Error(error.message);
+  return data as {
+    api_key: string;
+    athlete_name: string;
+    last_pulled_at: string | null;
+    last_pushed_at: string | null;
+  } | null;
+}
+
+export async function connectIntervals(
+  db: Db,
+  campaignId: string,
+  apiKey: string,
+) {
+  const athlete = (await call(apiKey, "")) as { name?: string };
+  const result = await db.from("intervals_connections").upsert({
+    campaign_id: campaignId,
+    api_key: apiKey,
+    athlete_name: athlete.name ?? "",
+    last_pulled_at: null,
+  });
+  if (result.error) throw new Error(result.error.message);
+}
+
+export async function disconnectIntervals(db: Db, campaignId: string) {
+  const result = await db
+    .from("intervals_connections")
+    .delete()
+    .eq("campaign_id", campaignId);
+  if (result.error) throw new Error(result.error.message);
+}
+
+// Makes Intervals.icu's upcoming workouts match the app's planned runs:
+// upserts each by workout id and removes ones the app no longer plans.
+export async function pushPlannedRuns(db: Db, campaign: Campaign) {
+  const connection = await getIntervals(db, campaign.id);
+  if (!connection) return null;
+  const today = todayInZone(campaign.timezone);
+  const planned = await db
+    .from("planned_workouts")
+    .select("id,local_date,title,prescription,run_target")
+    .eq("campaign_id", campaign.id)
+    .eq("kind", "run")
+    .gte("local_date", today)
+    .order("local_date");
+  if (planned.error) throw new Error(planned.error.message);
+  const events = (planned.data ?? []).map((w) =>
+    workoutToEvent({ ...w, run_target: w.run_target as RunTarget | null }),
+  );
+  if (events.length)
+    await call(connection.api_key, "/events/bulk?upsert=true", {
+      method: "POST",
+      body: JSON.stringify(events),
+    });
+  const wanted = new Set(events.map((e) => e.external_id));
+  const existing = (await call(
+    connection.api_key,
+    `/events?oldest=${today}&newest=${shiftDate(today, 400)}&category=WORKOUT`,
+  )) as Array<{ id: number; external_id?: string | null }>;
+  const stale = existing.filter(
+    (e) =>
+      (e.external_id?.startsWith(EVENT_PREFIX) ||
+        e.external_id?.startsWith(LEGACY_EVENT_PREFIX)) &&
+      !wanted.has(e.external_id),
+  );
+  for (let i = 0; i < stale.length; i += 10)
+    await Promise.all(
+      stale
+        .slice(i, i + 10)
+        .map((e) =>
+          call(connection.api_key, `/events/${e.id}`, { method: "DELETE" }),
+        ),
+    );
+  await db
+    .from("intervals_connections")
+    .update({ last_pushed_at: new Date().toISOString() })
+    .eq("campaign_id", campaign.id);
+  return { pushed: events.length, removed: stale.length };
+}
+
+// Imports completed runs since the last pull (3-day overlap) and marks the
+// day's planned run as done when one is waiting.
+export async function pullRuns(
+  db: Db,
+  campaign: Campaign,
+  options: { force?: boolean } = {},
+) {
+  const connection = await getIntervals(db, campaign.id);
+  if (!connection) return null;
+  if (
+    !options.force &&
+    connection.last_pulled_at &&
+    Date.now() - Date.parse(connection.last_pulled_at) < PULL_EVERY_MS
+  )
+    return null;
+  const today = todayInZone(campaign.timezone);
+  const since = connection.last_pulled_at
+    ? shiftDate(connection.last_pulled_at.slice(0, 10), -3)
+    : campaign.start_date;
+  const oldest = since > campaign.start_date ? since : campaign.start_date;
+  const activities = (await call(
+    connection.api_key,
+    `/activities?oldest=${oldest}&newest=${today}`,
+  )) as IntervalsActivity[];
+  const existing = await db
+    .from("runs")
+    .select("local_date,distance_m,external_id")
+    .eq("campaign_id", campaign.id)
+    .gte("local_date", oldest);
+  if (existing.error) throw new Error(existing.error.message);
+  const known = new Set((existing.data ?? []).map((r) => r.external_id));
+  const fresh = [];
+  for (const activity of activities) {
+    const run = activityToRun(activity, campaign.start_date);
+    if (!run || known.has(run.external_id)) continue;
+    if (isDuplicate(run, [...(existing.data ?? []), ...fresh])) continue;
+    fresh.push(run);
+  }
+  if (fresh.length) {
+    const inserted = await db.from("runs").upsert(
+      fresh.map((run) => ({
+        ...run,
+        id: crypto.randomUUID(),
+        campaign_id: campaign.id,
+      })),
+      { onConflict: "campaign_id,external_id", ignoreDuplicates: true },
+    );
+    if (inserted.error) throw new Error(inserted.error.message);
+    await completePlannedRuns(db, campaign.id, fresh);
+  }
+  await db
+    .from("intervals_connections")
+    .update({ last_pulled_at: new Date().toISOString() })
+    .eq("campaign_id", campaign.id);
+  return { added: fresh.length };
+}
+
+async function completePlannedRuns(
+  db: Db,
+  campaignId: string,
+  runs: Array<{
+    local_date: string;
+    distance_m: number;
+    duration_seconds: number;
+  }>,
+) {
+  const dates = [...new Set(runs.map((r) => r.local_date))];
+  const [planned, sessions] = await Promise.all([
+    db
+      .from("planned_workouts")
+      .select("id,local_date,title,prescription,position")
+      .eq("campaign_id", campaignId)
+      .eq("kind", "run")
+      .in("local_date", dates)
+      .order("position"),
+    db
+      .from("training_sessions")
+      .select("planned_workout_id")
+      .eq("campaign_id", campaignId)
+      .in("local_date", dates),
+  ]);
+  if (planned.error || sessions.error) return;
+  const done = new Set((sessions.data ?? []).map((s) => s.planned_workout_id));
+  const rows = [];
+  for (const date of dates) {
+    const workout = (planned.data ?? []).find(
+      (w) => w.local_date === date && !done.has(w.id),
+    );
+    if (!workout) continue;
+    const run = runs.find((r) => r.local_date === date)!;
+    const miles = run.distance_m / 1609.344;
+    rows.push({
+      id: crypto.randomUUID(),
+      campaign_id: campaignId,
+      local_date: date,
+      kind: "run",
+      title: workout.title,
+      prescription: workout.prescription,
+      outcome: "completed",
+      actual_notes: `${miles.toFixed(2)} mi at ${pace(run.duration_seconds, run.distance_m)}, from Garmin.`,
+      planned_workout_id: workout.id,
+    });
+  }
+  if (rows.length) await db.from("training_sessions").insert(rows);
+}
+
+// Background pull on page views; never breaks the page.
+export async function pullRunsQuietly(db: Db, campaign: Campaign) {
+  try {
+    return await pullRuns(db, campaign);
+  } catch {
+    return null;
+  }
+}

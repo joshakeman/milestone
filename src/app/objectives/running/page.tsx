@@ -1,3 +1,4 @@
+import { pullRunsQuietly } from "@/lib/intervals";
 import { syncStravaQuietly } from "@/lib/strava";
 import Link from "next/link";
 import { requireCampaign } from "@/lib/data";
@@ -12,7 +13,10 @@ export default async function RunningPage({
   searchParams: Promise<{ edit?: string }>;
 }) {
   const { db, campaign, today } = await requireCampaign();
-  await syncStravaQuietly(db, campaign);
+  await Promise.all([
+    syncStravaQuietly(db, campaign),
+    pullRunsQuietly(db, campaign),
+  ]);
   const params = await searchParams;
   const [result, edited] = await Promise.all([
     db
@@ -124,7 +128,11 @@ export default async function RunningPage({
                       {run.benchmark
                         ? ` · ${run.benchmark.toUpperCase()} benchmark`
                         : ""}
-                      {run.source === "strava" ? " · Strava" : ""}
+                      {run.source === "strava"
+                        ? " · Strava"
+                        : run.source === "intervals"
+                          ? " · Garmin"
+                          : ""}
                     </p>
                     {run.notes && <p>{run.notes}</p>}
                     <Link

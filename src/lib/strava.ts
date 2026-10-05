@@ -2,6 +2,7 @@
 // stored tokens, which never reach the browser.
 import { createClient } from "@/lib/supabase/server";
 import { activityToRun, type StravaActivity } from "@/lib/strava-map";
+import { isDuplicate } from "@/lib/intervals-map";
 
 type Db = Awaited<ReturnType<typeof createClient>>;
 const API = "https://www.strava.com/api/v3";
@@ -149,6 +150,21 @@ export async function syncStrava(
     }
     if (activities.length < 100) break;
   }
+  const existing = await db
+    .from("runs")
+    .select("local_date,distance_m,external_id")
+    .eq("campaign_id", campaign.id)
+    .gte("local_date", campaign.start_date);
+  if (existing.error) throw new Error(existing.error.message);
+  const known = new Set((existing.data ?? []).map((r) => r.external_id));
+  const fresh: typeof runs = [];
+  for (const run of runs)
+    if (
+      !known.has(run.external_id) &&
+      !isDuplicate(run, [...(existing.data ?? []), ...fresh])
+    )
+      fresh.push(run);
+  runs.splice(0, runs.length, ...fresh);
   let added = 0;
   if (runs.length) {
     const result = await db
