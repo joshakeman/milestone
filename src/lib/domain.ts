@@ -287,3 +287,14 @@ export function weightProjection(
     neededPerWeek: ((goal - now) / Math.max(1, daysBetween(today, target))) * 7,
   };
 }
+
+// Stamp style for a training session outcome.
+export function outcomeStamp(outcome: string | null | undefined) {
+  return outcome === "completed"
+    ? "stamp stamp-good"
+    : outcome === "partial"
+      ? "stamp stamp-partial"
+      : outcome === "missed"
+        ? "stamp stamp-warn"
+        : "stamp stamp-neutral";
+}

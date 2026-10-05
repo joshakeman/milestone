@@ -314,6 +314,9 @@ main {
 .stamp-warn {
   color: var(--red);
 }
+.stamp-partial {
+  color: #8a6a1f;
+}
 .stamp-neutral {
   color: var(--muted);
 }
@@ -949,4 +952,11 @@ fieldset.field {
 }
 .stat-estimate {
   color: var(--line);
+}
+
+.workout-result {
+  margin: 6px 0 0;
+  padding: 8px 10px;
+  background: var(--paper);
+  border-left: 3px solid var(--gold);
 }

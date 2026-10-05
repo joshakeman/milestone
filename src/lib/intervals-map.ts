@@ -86,3 +86,38 @@ export function isDuplicate(
       Math.abs(Number(e.distance_m) - run.distance_m) <= run.distance_m * 0.03,
   );
 }
+
+const MILE = 1609.344;
+
+// Grades the day's running against the planned run: 95% or more of the
+// planned distance (or time, for time-based runs) is completed; less is
+// partial, with the shortfall in the note.
+export function gradeRun(
+  planned: RunTarget | null,
+  actual: { distance_m: number; duration_seconds: number },
+) {
+  const miles = actual.distance_m / MILE;
+  const perMile = actual.duration_seconds / miles;
+  const pace = `${Math.floor(perMile / 60)}:${String(Math.round(perMile % 60)).padStart(2, "0")}/mi`;
+  const summary = `${miles.toFixed(2)} mi at ${pace}`;
+  let ratio: number | null = null;
+  let plan = "";
+  if (planned?.distance_miles) {
+    ratio = miles / planned.distance_miles;
+    plan = `${planned.distance_miles} mi planned`;
+  } else if (planned?.minutes) {
+    ratio = actual.duration_seconds / 60 / planned.minutes;
+    plan = `${planned.minutes} min planned`;
+  }
+  if (ratio == null || ratio >= 0.95)
+    return {
+      outcome: "completed" as const,
+      ratio,
+      note: `${summary}, from Garmin.`,
+    };
+  return {
+    outcome: "partial" as const,
+    ratio,
+    note: `${summary} of ${plan} (${Math.round(ratio * 100)}%), from Garmin.`,
+  };
+}

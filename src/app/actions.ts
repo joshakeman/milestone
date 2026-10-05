@@ -265,7 +265,10 @@ export async function saveSession(
     const outcome = String(form.get("outcome") ?? "") || null;
     if (!["lift", "run", "recovery"].includes(kind))
       throw new Error("Invalid session type.");
-    if (outcome && !["completed", "modified", "missed"].includes(outcome))
+    if (
+      outcome &&
+      !["completed", "partial", "modified", "missed"].includes(outcome)
+    )
       throw new Error("Invalid outcome.");
     const title = limited(form, "title", 100);
     if (!title) throw new Error("Give the session a title.");

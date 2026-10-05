@@ -100,3 +100,35 @@ test("the same run arriving twice is recognised", () => {
     false,
   );
 });
+
+test("a short run is partial, a full one completed", async () => {
+  const { gradeRun } = await import("../src/lib/intervals-map.ts");
+  const planned = {
+    type: "easy",
+    distance_miles: 2.5,
+    minutes: null,
+    pace: "11:00",
+  };
+  // A sample short run: 3100 m in 1300 s.
+  assert.deepEqual(
+    gradeRun(planned, { distance_m: 3100, duration_seconds: 1300 }),
+    {
+      outcome: "partial",
+      ratio: 3100 / 1609.344 / 2.5,
+      note: "1.93 mi at 11:15/mi of 2.5 mi planned (77%), from Garmin.",
+    },
+  );
+  assert.equal(
+    gradeRun(planned, { distance_m: 3900, duration_seconds: 1600 }).outcome,
+    "completed",
+  );
+  const timed = { type: "long", distance_miles: null, minutes: 45, pace: null };
+  assert.equal(
+    gradeRun(timed, { distance_m: 5000, duration_seconds: 30 * 60 }).outcome,
+    "partial",
+  );
+  assert.equal(
+    gradeRun(null, { distance_m: 5000, duration_seconds: 1800 }).outcome,
+    "completed",
+  );
+});

@@ -1,10 +1,11 @@
 // Intervals.icu sync, server only. The app pushes upcoming planned runs to
 // Intervals.icu (which forwards them to Garmin) and pulls completed runs back.
 import { createClient } from "@/lib/supabase/server";
-import { pace, shiftDate, todayInZone } from "@/lib/domain";
+import { shiftDate, todayInZone } from "@/lib/domain";
 import {
   activityToRun,
   EVENT_PREFIX,
+  gradeRun,
   isDuplicate,
   LEGACY_EVENT_PREFIX,
   workoutToEvent,
@@ -181,8 +182,8 @@ export async function pullRuns(
       { onConflict: "campaign_id,external_id", ignoreDuplicates: true },
     );
     if (inserted.error) throw new Error(inserted.error.message);
-    await completePlannedRuns(db, campaign.id, fresh);
   }
+  await gradePlannedRuns(db, campaign.id, oldest);
   await db
     .from("intervals_connections")
     .update({ last_pulled_at: new Date().toISOString() })
@@ -190,40 +191,51 @@ export async function pullRuns(
   return { added: fresh.length };
 }
 
-async function completePlannedRuns(
-  db: Db,
-  campaignId: string,
-  runs: Array<{
-    local_date: string;
-    distance_m: number;
-    duration_seconds: number;
-  }>,
-) {
-  const dates = [...new Set(runs.map((r) => r.local_date))];
-  const [planned, sessions] = await Promise.all([
+// For each day since `oldest` with Garmin runs and a planned run that has no
+// recorded session yet, records the session as completed or partial.
+async function gradePlannedRuns(db: Db, campaignId: string, oldest: string) {
+  const [runs, planned, sessions] = await Promise.all([
+    db
+      .from("runs")
+      .select("local_date,distance_m,duration_seconds")
+      .eq("campaign_id", campaignId)
+      .eq("source", "intervals")
+      .gte("local_date", oldest),
     db
       .from("planned_workouts")
-      .select("id,local_date,title,prescription,position")
+      .select("id,local_date,title,prescription,position,run_target")
       .eq("campaign_id", campaignId)
       .eq("kind", "run")
-      .in("local_date", dates)
+      .gte("local_date", oldest)
       .order("position"),
     db
       .from("training_sessions")
       .select("planned_workout_id")
       .eq("campaign_id", campaignId)
-      .in("local_date", dates),
+      .gte("local_date", oldest),
   ]);
-  if (planned.error || sessions.error) return;
+  if (runs.error || planned.error || sessions.error) return;
   const done = new Set((sessions.data ?? []).map((s) => s.planned_workout_id));
+  const byDate = new Map<
+    string,
+    { distance_m: number; duration_seconds: number }
+  >();
+  for (const run of runs.data ?? []) {
+    const day = byDate.get(run.local_date) ?? {
+      distance_m: 0,
+      duration_seconds: 0,
+    };
+    day.distance_m += Number(run.distance_m);
+    day.duration_seconds += run.duration_seconds;
+    byDate.set(run.local_date, day);
+  }
   const rows = [];
-  for (const date of dates) {
+  for (const [date, actual] of byDate) {
     const workout = (planned.data ?? []).find(
       (w) => w.local_date === date && !done.has(w.id),
     );
     if (!workout) continue;
-    const run = runs.find((r) => r.local_date === date)!;
-    const miles = run.distance_m / 1609.344;
+    const grade = gradeRun(workout.run_target as RunTarget | null, actual);
     rows.push({
       id: crypto.randomUUID(),
       campaign_id: campaignId,
@@ -231,18 +243,35 @@ async function completePlannedRuns(
       kind: "run",
       title: workout.title,
       prescription: workout.prescription,
-      outcome: "completed",
-      actual_notes: `${miles.toFixed(2)} mi at ${pace(run.duration_seconds, run.distance_m)}, from Garmin.`,
+      outcome: grade.outcome,
+      actual_notes: grade.note,
       planned_workout_id: workout.id,
     });
   }
-  if (rows.length) await db.from("training_sessions").insert(rows);
+  if (rows.length)
+    await db.from("training_sessions").upsert(rows, {
+      onConflict: "planned_workout_id",
+      ignoreDuplicates: true,
+    });
 }
 
 // Background pull on page views; never breaks the page.
 export async function pullRunsQuietly(db: Db, campaign: Campaign) {
   try {
     return await pullRuns(db, campaign);
+  } catch {
+    return null;
+  }
+}
+
+// Page-view sync: Intervals.icu when connected (it already has Garmin runs),
+// otherwise Strava. One source at a time so a run can't arrive twice at once.
+export async function syncRunsQuietly(db: Db, campaign: Campaign) {
+  try {
+    if (await getIntervals(db, campaign.id))
+      return await pullRuns(db, campaign);
+    const { syncStravaQuietly } = await import("@/lib/strava");
+    return await syncStravaQuietly(db, campaign);
   } catch {
     return null;
   }

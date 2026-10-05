@@ -289,6 +289,7 @@ export function SessionForm({
             >
               <option value="">Planned / pending</option>
               <option value="completed">Completed</option>
+              <option value="partial">Partial</option>
               <option value="modified">Modified</option>
               <option value="missed">Missed</option>
             </select>

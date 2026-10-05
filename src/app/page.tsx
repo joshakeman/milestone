@@ -1,5 +1,4 @@
-import { pullRunsQuietly } from "@/lib/intervals";
-import { syncStravaQuietly } from "@/lib/strava";
+import { syncRunsQuietly } from "@/lib/intervals";
 import Link from "next/link";
 import {
   requireCampaign,
@@ -19,14 +18,12 @@ import {
   shiftDate,
   shortDate,
   weightSituation,
+  outcomeStamp,
 } from "@/lib/domain";
 
 export default async function Home() {
   const { db, campaign, today } = await requireCampaign();
-  await Promise.all([
-    syncStravaQuietly(db, campaign),
-    pullRunsQuietly(db, campaign),
-  ]);
+  await syncRunsQuietly(db, campaign);
   const [checkins, runs, lifts, sessions, weekly, versions, programmed, maxes] =
     await Promise.all([
       db
@@ -152,11 +149,14 @@ export default async function Home() {
                         ) : (
                           <p>{w.prescription}</p>
                         )}
+                        {done?.actual_notes && (
+                          <p className="workout-result">
+                            <strong>Done:</strong> {done.actual_notes}
+                          </p>
+                        )}
                       </div>
                       {done ? (
-                        <span
-                          className={`stamp ${done.outcome === "completed" ? "stamp-good" : "stamp-neutral"}`}
-                        >
+                        <span className={outcomeStamp(done.outcome)}>
                           {done.outcome ?? "planned"}
                         </span>
                       ) : (
@@ -187,9 +187,7 @@ export default async function Home() {
                           {s.prescription || "No prescription entered"}
                         </p>
                       </div>
-                      <span
-                        className={`stamp ${s.outcome === "completed" ? "stamp-good" : "stamp-neutral"}`}
-                      >
+                      <span className={outcomeStamp(s.outcome)}>
                         {s.outcome ?? "planned"}
                       </span>
                     </li>

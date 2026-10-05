@@ -1,5 +1,4 @@
-import { pullRunsQuietly } from "@/lib/intervals";
-import { syncStravaQuietly } from "@/lib/strava";
+import { syncRunsQuietly } from "@/lib/intervals";
 import Link from "next/link";
 import { requireCampaign } from "@/lib/data";
 import { M_PER_MILE, pace, shiftDate, shortDate } from "@/lib/domain";
@@ -13,10 +12,7 @@ export default async function RunningPage({
   searchParams: Promise<{ edit?: string }>;
 }) {
   const { db, campaign, today } = await requireCampaign();
-  await Promise.all([
-    syncStravaQuietly(db, campaign),
-    pullRunsQuietly(db, campaign),
-  ]);
+  await syncRunsQuietly(db, campaign);
   const params = await searchParams;
   const [result, edited] = await Promise.all([
     db

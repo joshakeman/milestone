@@ -5,7 +5,7 @@ import {
   maxesByLift,
   workoutContext,
 } from "@/lib/data";
-import { shiftDate, shortDate } from "@/lib/domain";
+import { outcomeStamp, shiftDate, shortDate } from "@/lib/domain";
 import { SessionForm } from "@/components/record-forms";
 import { WeeklyPlanForm } from "@/components/weekly-plan-form";
 import { retireWeeklyPlan } from "@/app/actions";
@@ -215,9 +215,7 @@ export default async function TrainingPage({
               return (
                 <div className="training-day-entry" key={w.id}>
                   <strong>{w.title}</strong>
-                  <span
-                    className={`stamp ${matching?.outcome === "completed" ? "stamp-good" : "stamp-neutral"}`}
-                  >
+                  <span className={outcomeStamp(matching?.outcome)}>
                     {matching?.outcome ?? `week ${w.week}`}
                   </span>
                   {workoutTargets(w, workoutContext(w, maxes)).length ? (
@@ -259,9 +257,7 @@ export default async function TrainingPage({
               .map((s) => (
                 <div className="training-day-entry" key={s.id}>
                   <strong>{s.title}</strong>
-                  <span
-                    className={`stamp ${s.outcome === "completed" ? "stamp-good" : "stamp-neutral"}`}
-                  >
+                  <span className={outcomeStamp(s.outcome)}>
                     {s.outcome ?? "planned"}
                   </span>
                   <p>
@@ -431,9 +427,7 @@ export default async function TrainingPage({
                     <strong>Actual:</strong> {s.actual_notes}
                   </p>
                 )}
-                <span
-                  className={`stamp ${s.outcome === "completed" ? "stamp-good" : "stamp-neutral"}`}
-                >
+                <span className={outcomeStamp(s.outcome)}>
                   {s.outcome ?? "planned"}
                 </span>
                 <p>
