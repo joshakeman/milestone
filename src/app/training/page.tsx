@@ -46,166 +46,132 @@ export default async function TrainingPage({
     );
   const sessions = result.data ?? [];
   const activePlans = (plans.data ?? []).filter(
-    (p) => p.effective_until == null || p.effective_until > today,
+    (p) => p.effective_until == null || p.effective_until > date,
   );
   const pickedPlan = activePlans.find((p) => p.id === params.plan);
-  const upcoming = Array.from({ length: 7 }, (_, offset) =>
-    shiftDate(date, offset),
-  ).flatMap((day) =>
-    activePlans
-      .filter(
+  const upcoming = Array.from({ length: 7 }, (_, offset) => {
+    const day = shiftDate(date, offset);
+    return {
+      day,
+      planned: activePlans.filter(
         (p) =>
           p.weekday === new Date(`${day}T00:00:00Z`).getUTCDay() &&
           p.effective_from <= day &&
           (!p.effective_until || p.effective_until > day),
-      )
-      .map((p) => ({ ...p, day })),
-  );
+      ),
+      recorded: sessions.filter((s) => s.local_date === day),
+    };
+  });
   return (
     <>
       <p className="eyebrow">Operational schedule</p>
       <h1>TRAINING ORDERS</h1>
-      <p className="deck">
-        Plan the work, then record what actually happened. A run or lift can
-        also be logged in its objective report.
-      </p>
-      <div className="button-row">
-        <Link href="/objectives/running" className="button button-secondary">
-          Log a run
-        </Link>
-        <Link href="/objectives/strength" className="button button-secondary">
-          Record a strength mark
-        </Link>
-      </div>
-      <div className="grid two" style={{ alignItems: "start", marginTop: 24 }}>
-        <div>
-          <form method="get" className="panel" style={{ marginBottom: 18 }}>
-            <label className="field">
-              <span>Plan around date</span>
-              <input
-                type="date"
-                name="date"
-                defaultValue={date}
-                min={campaign.start_date}
-              />
-            </label>
-            <div className="form-actions">
-              <button className="button button-secondary">Open date</button>
-            </div>
-          </form>
-          <h2>
-            {edited.data
-              ? "EDIT SESSION"
-              : pickedPlan
-                ? "RECORD PLANNED SESSION"
-                : "ADD A SESSION"}
-          </h2>
-          <SessionForm
-            key={
-              edited.data
-                ? `${edited.data.id}-${edited.data.revision}`
-                : `${date}-${pickedPlan?.id ?? "new"}`
-            }
-            date={date}
-            current={edited.data}
-            template={pickedPlan}
-            exercises={
-              Array.isArray(edited.data?.performed_exercises)
-                ? edited.data.performed_exercises
-                : []
-            }
-          />
+      <p className="deck">See the week, then record the work.</p>
+      <details className="date-switcher">
+        <summary>Week starting {shortDate(date)} · Change date</summary>
+        <form method="get" className="date-switcher-form">
+          <label className="field">
+            <span>Plan around date</span>
+            <input
+              type="date"
+              name="date"
+              defaultValue={date}
+              min={campaign.start_date}
+            />
+          </label>
+          <button className="button button-secondary">Open date</button>
+        </form>
+      </details>
+      {activePlans.length === 0 && (
+        <div className="callout">
+          No standing training week yet.{" "}
+          <a href="#weekly-orders">Add your first weekly order →</a>
         </div>
-        <section>
-          <h2>NEXT SEVEN DAYS</h2>
-          {upcoming.length ? (
-            <ul className="log-list">
-              {upcoming.map((p) => (
-                <li key={`${p.id}-${p.day}`}>
-                  <div>
-                    <span className="eyebrow">
-                      {shortDate(p.day)} · {p.kind}
-                    </span>
-                    <h3>{p.title}</h3>
-                    <p>{p.prescription}</p>
-                    <Link
-                      className="mini-link"
-                      href={`/training?date=${p.day}&plan=${p.id}`}
-                    >
-                      Record session →
-                    </Link>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <div className="empty">
-              No standing weekly orders yet. Add one below.
-            </div>
-          )}
-          <h2 style={{ marginTop: 30 }}>RECORDED SESSIONS</h2>
-          {sessions.length ? (
-            <ul className="log-list">
-              {sessions.map((s) => (
-                <li key={s.id}>
-                  <div>
-                    <span className="eyebrow">
-                      {shortDate(s.local_date)} · {s.kind}
-                    </span>
-                    <h3>{s.title}</h3>
-                    <p>{s.prescription || "No prescription entered"}</p>
-                    {Array.isArray(s.performed_exercises) &&
-                      s.performed_exercises.map(
-                        (
-                          line: {
-                            exercise: string;
-                            sets: number;
-                            reps: number;
-                            weight_lb: number;
-                          },
-                          i: number,
-                        ) => (
-                          <p key={i}>
-                            {line.exercise}: {line.sets} × {line.reps} @{" "}
-                            {line.weight_lb} lb
-                          </p>
-                        ),
-                      )}
-                    {s.actual_notes && (
-                      <p>
-                        <strong>Actual:</strong> {s.actual_notes}
-                      </p>
-                    )}
-                    <span
-                      className={`stamp ${s.outcome === "completed" ? "stamp-good" : "stamp-neutral"}`}
-                    >
-                      {s.outcome ?? "planned"}
-                    </span>
-                    <p>
-                      <Link
-                        className="mini-link"
-                        href={`/training?date=${s.local_date}&edit=${s.id}`}
-                      >
-                        Edit session →
-                      </Link>
-                    </p>
-                  </div>
-                  <DeleteEntry
-                    table="training_sessions"
-                    id={s.id}
-                    label={s.title}
-                  />
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <div className="empty">
-              No recorded sessions in this window yet.
-            </div>
-          )}
-        </section>
-      </div>
+      )}
       <div className="section-head">
+        <h2>NEXT SEVEN DAYS</h2>
+        <a href="#weekly-orders">Edit standing week →</a>
+      </div>
+      <div className="training-week">
+        {upcoming.map(({ day, planned, recorded }) => (
+          <section
+            className={`training-day panel ${planned.length || recorded.length ? "" : "training-day-empty"}`}
+            key={day}
+          >
+            <div className="training-day-head">
+              <div>
+                <span className="eyebrow">
+                  {new Date(`${day}T00:00:00Z`).toLocaleDateString("en-US", {
+                    weekday: "long",
+                    timeZone: "UTC",
+                  })}
+                </span>
+                <h3>{shortDate(day)}</h3>
+              </div>
+              <Link
+                className="mini-link"
+                href={`/training?date=${day}#session-form`}
+              >
+                + Add session
+              </Link>
+            </div>
+            {planned.length === 0 && recorded.length === 0 && (
+              <p className="subtle">No session planned or recorded.</p>
+            )}
+            {planned.map((p) => {
+              const matching = recorded.find((s) => s.source_plan_id === p.id);
+              return (
+                <div className="training-day-entry" key={p.id}>
+                  <strong>{p.title}</strong>
+                  <span className="stamp stamp-neutral">
+                    {matching?.outcome ?? "planned"}
+                  </span>
+                  <p>
+                    {p.kind.toUpperCase()} ·{" "}
+                    {p.prescription || "Standing weekly order"}
+                  </p>
+                  <Link
+                    className="mini-link"
+                    href={
+                      matching
+                        ? `/training?date=${day}&edit=${matching.id}#session-form`
+                        : `/training?date=${day}&plan=${p.id}#session-form`
+                    }
+                  >
+                    {matching ? "Edit record →" : "Record session →"}
+                  </Link>
+                </div>
+              );
+            })}
+            {recorded
+              .filter(
+                (s) =>
+                  !s.source_plan_id ||
+                  !planned.some((p) => p.id === s.source_plan_id),
+              )
+              .map((s) => (
+                <div className="training-day-entry" key={s.id}>
+                  <strong>{s.title}</strong>
+                  <span
+                    className={`stamp ${s.outcome === "completed" ? "stamp-good" : "stamp-neutral"}`}
+                  >
+                    {s.outcome ?? "planned"}
+                  </span>
+                  <p>
+                    {s.kind.toUpperCase()} · {s.prescription || "Added session"}
+                  </p>
+                  <Link
+                    className="mini-link"
+                    href={`/training?date=${day}&edit=${s.id}#session-form`}
+                  >
+                    Edit record →
+                  </Link>
+                </div>
+              ))}
+          </section>
+        ))}
+      </div>
+      <div className="section-head" id="weekly-orders">
         <h2>STANDING WEEKLY ORDERS</h2>
       </div>
       <div className="grid two" style={{ alignItems: "start" }}>
@@ -250,6 +216,120 @@ export default async function TrainingPage({
           )}
         </div>
       </div>
+      <div className="section-head" id="session-form">
+        <h2>
+          {edited.data
+            ? "EDIT SESSION"
+            : pickedPlan
+              ? "RECORD PLANNED SESSION"
+              : "ADD A SESSION"}
+        </h2>
+      </div>
+      <div className="grid two" style={{ alignItems: "start" }}>
+        <div>
+          <p className="subtle">
+            Planned work is the intention. Outcome and performed exercises
+            record what happened. Log run distance and time in the running
+            report.
+          </p>
+          <SessionForm
+            key={
+              edited.data
+                ? `${edited.data.id}-${edited.data.revision}`
+                : `${date}-${pickedPlan?.id ?? "new"}`
+            }
+            date={date}
+            current={edited.data}
+            template={pickedPlan}
+            exercises={
+              Array.isArray(edited.data?.performed_exercises)
+                ? edited.data.performed_exercises
+                : []
+            }
+          />
+        </div>
+        <div className="panel">
+          <p className="eyebrow">Other field reports</p>
+          <p className="subtle">
+            A session records the plan and outcome. A run record counts toward
+            mileage; a strength mark updates its benchmark.
+          </p>
+          <div className="button-row">
+            <Link
+              href="/objectives/running"
+              className="button button-secondary"
+            >
+              Log a run
+            </Link>
+            <Link
+              href="/objectives/strength"
+              className="button button-secondary"
+            >
+              Record a strength mark
+            </Link>
+          </div>
+        </div>
+      </div>
+      <div className="section-head">
+        <h2>RECORDED SESSIONS</h2>
+      </div>
+      {sessions.length ? (
+        <ul className="log-list">
+          {sessions.map((s) => (
+            <li key={s.id}>
+              <div>
+                <span className="eyebrow">
+                  {shortDate(s.local_date)} · {s.kind}
+                </span>
+                <h3>{s.title}</h3>
+                <p>{s.prescription || "No prescription entered"}</p>
+                {Array.isArray(s.performed_exercises) &&
+                  s.performed_exercises.map(
+                    (
+                      line: {
+                        exercise: string;
+                        sets: number;
+                        reps: number;
+                        weight_lb: number;
+                      },
+                      i: number,
+                    ) => (
+                      <p key={i}>
+                        {line.exercise}: {line.sets} × {line.reps} @{" "}
+                        {line.weight_lb} lb
+                      </p>
+                    ),
+                  )}
+                {s.actual_notes && (
+                  <p>
+                    <strong>Actual:</strong> {s.actual_notes}
+                  </p>
+                )}
+                <span
+                  className={`stamp ${s.outcome === "completed" ? "stamp-good" : "stamp-neutral"}`}
+                >
+                  {s.outcome ?? "planned"}
+                </span>
+                <p>
+                  <Link
+                    className="mini-link"
+                    href={`/training?date=${s.local_date}&edit=${s.id}#session-form`}
+                  >
+                    Edit session →
+                  </Link>
+                </p>
+              </div>
+              <DeleteEntry
+                table="training_sessions"
+                id={s.id}
+                label={s.title}
+              />
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <div className="empty">No recorded sessions in this window yet.</div>
+      )}
     </>
   );
 }

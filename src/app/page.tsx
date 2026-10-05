@@ -86,6 +86,11 @@ export default async function Home() {
           <p className="deck">
             One day at a time. Keep the larger objective in view.
           </p>
+          <Link className="button button-gold hero-action" href="/check-in">
+            {todayCheckin
+              ? "Update today's check-in"
+              : "Report today's check-in"}
+          </Link>
         </div>
         <div className="hero-target">
           <span className="eyebrow">Target date</span>

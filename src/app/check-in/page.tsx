@@ -42,21 +42,24 @@ export default async function CheckinPage({
       </div>
       <div className="grid two" style={{ marginTop: 24, alignItems: "start" }}>
         <div>
-          <form method="get" className="panel" style={{ marginBottom: 18 }}>
-            <label className="field">
-              <span>Choose a date</span>
-              <input
-                type="date"
-                name="date"
-                min={campaign.start_date}
-                max={today}
-                defaultValue={date}
-              />
-            </label>
-            <div className="form-actions">
+          <details className="date-switcher">
+            <summary>
+              Viewing {date === today ? "today" : shortDate(date)} · Change date
+            </summary>
+            <form method="get" className="date-switcher-form">
+              <label className="field">
+                <span>Choose a date</span>
+                <input
+                  type="date"
+                  name="date"
+                  min={campaign.start_date}
+                  max={today}
+                  defaultValue={date}
+                />
+              </label>
               <button className="button button-secondary">Open date</button>
-            </div>
-          </form>
+            </form>
+          </details>
           <CheckInForm
             key={`${date}:${current?.revision ?? 0}`}
             date={date}

@@ -514,6 +514,70 @@ td {
   font-size: 2rem;
   display: block;
 }
+.hero-action {
+  margin-top: 18px;
+}
+.date-switcher {
+  border: 1px solid var(--line);
+  background: var(--paper2);
+  margin: 20px 0 16px;
+}
+.date-switcher summary {
+  cursor: pointer;
+  padding: 12px 16px;
+  font-weight: 700;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.date-switcher-form {
+  border-top: 1px solid var(--line);
+  padding: 16px;
+  display: flex;
+  align-items: end;
+  gap: 12px;
+}
+.date-switcher-form .field {
+  flex: 1;
+}
+.training-week {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.training-day-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 10px;
+}
+.training-day-head h3 {
+  margin-bottom: 12px;
+}
+.training-day-entry {
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+}
+.training-day-empty {
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+.training-day-empty h3 {
+  margin-bottom: 0;
+}
+.training-day-empty .subtle {
+  margin: 6px 0 0;
+}
+.training-day-entry strong {
+  margin-right: 10px;
+}
+.training-day-entry p {
+  color: var(--muted);
+  margin: 6px 0;
+}
+.training-day-entry .stamp {
+  font-size: 0.7rem;
+}
 .status-line {
   font-size: 0.82rem;
   text-transform: uppercase;
@@ -585,6 +649,16 @@ td {
   }
 }
 @media (max-width: 550px) {
+  .training-week {
+    grid-template-columns: 1fr;
+  }
+  .date-switcher-form {
+    display: block;
+  }
+  .date-switcher-form .button {
+    margin-top: 12px;
+    width: 100%;
+  }
   .two,
   .three,
   .four,
