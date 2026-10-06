@@ -22,6 +22,7 @@ import {
   outcomeStamp,
   campaignDays,
   streakStats,
+  wellbeingSeries,
 } from "@/lib/domain";
 import { CampaignGrid } from "@/components/campaign-grid";
 
@@ -99,6 +100,9 @@ export default async function Home() {
     goals,
   );
   const streak = streakStats(days, today);
+  const feeling =
+    wellbeingSeries(checkins.data ?? [], shiftDate(today, -6), today).at(-1)
+      ?.average ?? null;
   const weight = weightSituation(
     checkins.data ?? [],
     today,
@@ -305,6 +309,14 @@ export default async function Home() {
                   : `${Math.round(streak.average * 100)}%`}
               </strong>
               <span>Average day</span>
+            </div>
+            <div>
+              <strong>
+                <Link href="/objectives/wellbeing" className="plain-link">
+                  {feeling == null ? "–" : feeling.toFixed(1)}
+                </Link>
+              </strong>
+              <span>Well-being, 7 days</span>
             </div>
           </div>
           <CampaignGrid days={days} today={today} />

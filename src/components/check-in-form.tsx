@@ -67,6 +67,24 @@ export function CheckInForm({
       <input type="hidden" name="date" value={date} />
       <input type="hidden" name="id" value={current?.id ?? ""} />
       <input type="hidden" name="revision" value={current?.revision ?? 0} />
+      <fieldset className="field wellbeing-field">
+        <legend>How do you feel today? 1 is awful, 10 is great</legend>
+        <div className="choice-row scale-row">
+          {["", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10"].map(
+            (value) => (
+              <Choice
+                key={value}
+                name="wellbeing"
+                value={value}
+                label={value || "–"}
+                current={
+                  current?.wellbeing == null ? "" : String(current.wellbeing)
+                }
+              />
+            ),
+          )}
+        </div>
+      </fieldset>
       <div className="field-grid">
         <label className="field">
           <span>Weight / lb</span>

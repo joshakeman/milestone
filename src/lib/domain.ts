@@ -23,6 +23,7 @@ export type Checkin = {
   notes: string;
   revision?: number;
   custom?: Record<string, boolean | number | null> | null;
+  wellbeing?: number | null;
 };
 
 export function todayInZone(timezone = ZONE) {
@@ -538,4 +539,34 @@ export function goalHistory(
       week: rate(weekAgo),
     };
   });
+}
+
+// Daily well-being scores with a trailing 7-day mean over the days that
+// have a score.
+export function wellbeingSeries(
+  rows: Array<{ local_date: string; wellbeing?: number | null }>,
+  start: string,
+  end: string,
+) {
+  const byDate = new Map(
+    rows
+      .filter((r) => r.wellbeing != null)
+      .map((r) => [r.local_date, Number(r.wellbeing)]),
+  );
+  const points = [];
+  for (let date = start; date <= end; date = shiftDate(date, 1)) {
+    const week = [];
+    for (let i = 0; i < 7; i++) {
+      const v = byDate.get(shiftDate(date, -i));
+      if (v != null) week.push(v);
+    }
+    points.push({
+      date,
+      value: byDate.get(date) ?? null,
+      average: week.length
+        ? week.reduce((a, b) => a + b, 0) / week.length
+        : null,
+    });
+  }
+  return points;
 }

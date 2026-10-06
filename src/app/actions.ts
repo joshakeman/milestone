@@ -102,6 +102,15 @@ export async function signOut() {
   redirect("/login");
 }
 
+function wellbeingAnswer(form: FormData) {
+  const raw = String(form.get("wellbeing") ?? "");
+  if (!raw) return null;
+  const value = Number(raw);
+  if (!Number.isInteger(value) || value < 1 || value > 10)
+    throw new Error("Choose a well-being score from 1 to 10.");
+  return value;
+}
+
 // Answers for the custom goals that apply on the check-in's date.
 async function customAnswers(
   db: Awaited<ReturnType<typeof createClient>>,
@@ -154,6 +163,7 @@ export async function saveCheckin(
       training_status,
       notes: limited(form, "notes", 3000),
       custom: await customAnswers(db, campaign.id, local_date, form),
+      wellbeing: wellbeingAnswer(form),
     };
     const id = String(form.get("id") ?? "");
     const revision = Number(form.get("revision") ?? 0);

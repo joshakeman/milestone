@@ -1045,7 +1045,7 @@ fieldset.field {
 }
 .streak-stats {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
   gap: 12px;
   margin-bottom: 18px;
 }
@@ -1132,4 +1132,46 @@ fieldset.field {
 
 [hidden] {
   display: none !important;
+}
+
+.wellbeing-field {
+  margin-bottom: 18px;
+}
+.scale-row {
+  display: grid;
+  grid-template-columns: repeat(11, 1fr);
+  gap: 4px;
+}
+.choice-row.scale-row label {
+  padding: 10px 0;
+  min-width: 0;
+}
+.wellbeing-chart {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.plain-link {
+  text-decoration: none;
+}
+
+.score-row {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  gap: 12px;
+}
+@media (max-width: 550px) {
+  /* Six objective tabs: two rows of three on phones. */
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--ink);
+  }
+  .tabs a {
+    border-right: 0;
+    background: var(--paper);
+  }
 }

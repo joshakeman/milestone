@@ -9,6 +9,7 @@ import {
   scoreColor,
   streakStats,
   shiftDate,
+  wellbeingSeries,
   type Checkin,
   type Goal,
 } from "../src/lib/domain.ts";
@@ -126,4 +127,22 @@ test("goal history tracks each goal's days and hit rates", () => {
   assert.equal(waterRow.overall, 0.5);
   const reading = rows.find((r) => r.key === "reading")!;
   assert.equal(reading.overall, 0);
+});
+
+test("well-being keeps daily scores and a trailing 7-day average", () => {
+  const series = wellbeingSeries(
+    [
+      { local_date: "2026-01-05", wellbeing: 4 },
+      { local_date: "2026-01-07", wellbeing: 8 },
+      { local_date: "2026-01-20", wellbeing: 6 },
+    ],
+    "2026-01-05",
+    "2026-01-13",
+  );
+  assert.equal(series.length, 9);
+  assert.deepEqual(series[0], { date: "2026-01-05", value: 4, average: 4 });
+  assert.equal(series[2].average, 6);
+  assert.equal(series[6].average, 6); // Jan 11 still sees Jan 5 and 7
+  assert.equal(series[7].average, 8); // Jan 12 has dropped Jan 5
+  assert.equal(series[8].average, 8);
 });
