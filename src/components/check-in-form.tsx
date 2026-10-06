@@ -134,10 +134,20 @@ export function CheckInForm({
           />
         </label>
       </div>
-      {current?.nutrition_auto && (
+      {current?.auto_fields && current.auto_fields.length > 0 && (
         <p className="subtle">
-          Calories, protein and fiber came from Apple Health. Change any of them
-          and your numbers stick.
+          {current.auto_fields
+            .map(
+              (f) =>
+                ({
+                  calories: "Calories",
+                  protein_g: "protein",
+                  fiber_g: "fiber",
+                  weight_lb: "weight",
+                })[f] ?? f,
+            )
+            .join(", ")}{" "}
+          came from Apple Health. Change any of them and your number sticks.
         </p>
       )}
       <div className="form-section">

@@ -168,25 +168,29 @@ export async function saveCheckin(
     const id = String(form.get("id") ?? "");
     const revision = Number(form.get("revision") ?? 0);
     if (id) {
-      // Nutrition from Apple Health stays "automatic" (and can be refreshed
-      // by later sends) unless the user changes one of the numbers.
+      // Values sent from Apple Health stay "automatic" (later sends may
+      // refresh them) until the user changes that field here.
       const before = await db
         .from("daily_check_ins")
-        .select("calories,protein_g,fiber_g,nutrition_auto")
+        .select("calories,protein_g,fiber_g,weight_lb,auto_fields")
         .eq("id", id)
         .eq("campaign_id", campaign.id)
         .maybeSingle();
       const same = (a: unknown, b: unknown) =>
         (a == null && b == null) || Number(a) === Number(b);
-      const nutrition_auto = Boolean(
-        before.data?.nutrition_auto &&
-        same(before.data.calories, record.calories) &&
-        same(before.data.protein_g, record.protein_g) &&
-        same(before.data.fiber_g, record.fiber_g),
+      const previous = (before.data ?? {}) as Record<string, unknown>;
+      const auto_fields = ((before.data?.auto_fields ?? []) as string[]).filter(
+        (field) => same(previous[field], record[field as keyof typeof record]),
       );
+      const nutrition_auto = auto_fields.length > 0;
       const result = await db
         .from("daily_check_ins")
-        .update({ ...record, nutrition_auto, revision: revision + 1 })
+        .update({
+          ...record,
+          auto_fields,
+          nutrition_auto,
+          revision: revision + 1,
+        })
         .eq("id", id)
         .eq("campaign_id", campaign.id)
         .eq("revision", revision)

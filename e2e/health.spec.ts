@@ -29,7 +29,7 @@ test("the iPhone Shortcut endpoint fills nutrition without overwriting typed num
 
   // Clear any typed nutrition on today's check-in first.
   await page.goto("/check-in");
-  for (const label of ["Calories", "Protein / g", "Fiber / g"])
+  for (const label of ["Calories", "Protein / g", "Fiber / g", "Weight / lb"])
     await page.getByLabel(label).fill("");
   await page.getByRole("button", { name: /check-in/i }).click();
   await expect(page.getByRole("status").first()).toContainText("saved");
@@ -58,7 +58,27 @@ test("the iPhone Shortcut endpoint fills nutrition without overwriting typed num
   await send({ date: today, calories: 2500, protein: 130, fiber: 30 });
   await page.reload();
   await expect(page.getByLabel("Calories")).toHaveValue("2000");
-  await expect(page.getByLabel("Protein / g")).toHaveValue("150");
+  // Protein wasn't touched, so it is still automatic and refreshes.
+  await expect(page.getByLabel("Protein / g")).toHaveValue("130");
+
+  // Weight: a weight typed in the morning stays, while calories sent that
+  // night are still refreshed by later sends.
+  await page.getByLabel("Weight / lb").fill("184.4");
+  await page.getByRole("button", { name: "Update check-in" }).click();
+  await expect(page.getByRole("status").first()).toContainText("saved");
+  await send({ date: today, weight: 190, protein: 125 });
+  await page.reload();
+  await expect(page.getByLabel("Weight / lb")).toHaveValue("184.4");
+  await expect(page.getByLabel("Protein / g")).toHaveValue("155");
+  await page.getByLabel("Weight / lb").fill("");
+  await page.getByRole("button", { name: "Update check-in" }).click();
+  await expect(page.getByRole("status").first()).toContainText("saved");
+  await send({ date: today, weight: 183.8 });
+  await page.reload();
+  await expect(page.getByLabel("Weight / lb")).toHaveValue("183.8");
+  await send({ date: today, weight: 183.2 });
+  await page.reload();
+  await expect(page.getByLabel("Weight / lb")).toHaveValue("183.2");
 
   // Turning it off kills the key.
   await page.goto("/settings#health");

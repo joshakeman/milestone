@@ -2,7 +2,8 @@ import { createClient } from "@supabase/supabase-js";
 
 // Receives daily nutrition totals from the user's iPhone Shortcut.
 // Authorization: Bearer <personal key from Settings>.
-// Body: { "date": "2026-01-06", "calories": 2100, "protein": 150, "fiber": 30 }
+// Body: { "date": "2026-01-06", "calories": 2100, "protein": 150, "fiber": 30, "weight": 184.6 }
+// Any subset of the numbers may be sent; weight is in pounds.
 
 function number(value: unknown) {
   if (value == null || value === "") return null;
@@ -53,12 +54,13 @@ export async function POST(request: Request) {
   const calories = number(body.calories);
   const protein = number(body.protein);
   const fiber = number(body.fiber);
-  if ([calories, protein, fiber].some((n) => Number.isNaN(n)))
+  const weight = number(body.weight);
+  if ([calories, protein, fiber, weight].some((n) => Number.isNaN(n)))
     return Response.json(
-      { error: "calories, protein and fiber must be numbers." },
+      { error: "calories, protein, fiber and weight must be numbers." },
       { status: 400 },
     );
-  if (calories == null && protein == null && fiber == null)
+  if (calories == null && protein == null && fiber == null && weight == null)
     return Response.json({ error: "Nothing to save." }, { status: 400 });
 
   const db = createClient(
@@ -72,6 +74,7 @@ export async function POST(request: Request) {
     p_calories: calories == null ? null : Math.round(calories),
     p_protein: protein,
     p_fiber: fiber,
+    p_weight: weight,
   });
   if (error) {
     const status =
@@ -95,6 +98,7 @@ export async function POST(request: Request) {
       calories: calories == null ? null : Math.round(calories),
       protein,
       fiber,
+      weight,
     },
   });
 }
