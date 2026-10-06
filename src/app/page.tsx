@@ -1,5 +1,6 @@
 import { syncRunsQuietly } from "@/lib/intervals";
 import Link from "next/link";
+import { GoalList } from "@/components/goal-list";
 import {
   requireCampaign,
   getMaxes,
@@ -266,34 +267,7 @@ export default async function Home() {
               {orders.filter((o) => o.status === "unrecorded").length}{" "}
               unrecorded
             </p>
-            <ul className="orders">
-              {orders.map((order) => (
-                <li key={order.key}>
-                  <span className={`order-mark order-${order.status}`}>
-                    {order.status === "met"
-                      ? "✓"
-                      : order.status === "missed"
-                        ? "×"
-                        : "·"}
-                  </span>
-                  <span className="order-label">{order.label}</span>
-                  {order.actual && (
-                    <span className="order-actual">
-                      {order.actual}
-                      {order.fromHealth && (
-                        <span
-                          className="order-source"
-                          title="From Apple Health"
-                        >
-                          {" "}
-                          · Health
-                        </span>
-                      )}
-                    </span>
-                  )}
-                </li>
-              ))}
-            </ul>
+            <GoalList orders={orders} isToday />
           </div>
         </section>
       </div>

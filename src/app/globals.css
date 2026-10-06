@@ -354,6 +354,11 @@ main {
   color: white;
   border-color: var(--red);
 }
+.order-pending {
+  background: #e3dcc6;
+  color: var(--ink);
+  border-color: var(--gold);
+}
 .field-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

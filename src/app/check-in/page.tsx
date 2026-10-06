@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { GoalList } from "@/components/goal-list";
 import { CheckInForm } from "@/components/check-in-form";
 import { requireCampaign, getGoals, getOrders } from "@/lib/data";
 import { evaluateOrders, ordersForDate, shortDate } from "@/lib/domain";
@@ -80,36 +81,7 @@ export default async function CheckinPage({
             {orders.filter((o) => o.status === "met").length} / {orders.length}{" "}
             complete
           </h2>
-          <ul className="orders">
-            {orders.map((order) => (
-              <li key={order.key}>
-                <span className={`order-mark order-${order.status}`}>
-                  {order.status === "met"
-                    ? "✓"
-                    : order.status === "missed"
-                      ? "×"
-                      : "·"}
-                </span>
-                <span className="order-label">
-                  {order.label}
-                  <small style={{ display: "block", opacity: 0.7 }}>
-                    {order.status}
-                  </small>
-                </span>
-                {order.actual && (
-                  <span className="order-actual">
-                    {order.actual}
-                    {order.fromHealth && (
-                      <span className="order-source" title="From Apple Health">
-                        {" "}
-                        · Health
-                      </span>
-                    )}
-                  </span>
-                )}
-              </li>
-            ))}
-          </ul>
+          <GoalList orders={orders} isToday={date === today} showStatus />
           <div className="rule" />
           <p className="subtle">
             Orders are calculated from your entries. One missed order does not
