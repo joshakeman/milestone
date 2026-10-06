@@ -276,7 +276,21 @@ export default async function Home() {
                         ? "×"
                         : "·"}
                   </span>
-                  {order.label}
+                  <span className="order-label">{order.label}</span>
+                  {order.actual && (
+                    <span className="order-actual">
+                      {order.actual}
+                      {order.fromHealth && (
+                        <span
+                          className="order-source"
+                          title="From Apple Health"
+                        >
+                          {" "}
+                          · Health
+                        </span>
+                      )}
+                    </span>
+                  )}
                 </li>
               ))}
             </ul>

@@ -1203,3 +1203,17 @@ fieldset.field {
 .shortcut-steps code {
   word-break: break-all;
 }
+
+.orders li .order-label {
+  flex: 1;
+}
+.order-actual {
+  font-weight: 700;
+  white-space: nowrap;
+  margin-left: auto;
+}
+.order-source {
+  font-weight: 400;
+  font-size: 0.8em;
+  opacity: 0.75;
+}

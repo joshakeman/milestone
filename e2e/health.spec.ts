@@ -45,6 +45,11 @@ test("the iPhone Shortcut endpoint fills nutrition without overwriting typed num
   await expect(page.getByLabel("Calories")).toHaveValue("1850");
   await expect(page.getByLabel("Protein / g")).toHaveValue("120.4");
   await expect(page.getByText("came from Apple Health")).toBeVisible();
+  await page.goto("/");
+  await expect(
+    page.locator(".orders li", { hasText: "Calories" }),
+  ).toContainText("1,850 kcal · Health");
+  await page.goto("/check-in");
 
   // A later send updates automatic numbers.
   await send({ date: today, calories: 2100, protein: 150, fiber: 30 });

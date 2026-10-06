@@ -224,7 +224,13 @@ function builtinOrdersForDate(
 
 export function evaluateOrders(checkin: Checkin | null, orders: Order[]) {
   return orders.map((order) => {
-    if (!checkin) return { ...order, status: "unrecorded" as const };
+    if (!checkin)
+      return {
+        ...order,
+        status: "unrecorded" as const,
+        actual: null,
+        fromHealth: false,
+      };
     const c = checkin;
     let value: boolean | null = null;
     switch (order.key) {
@@ -276,8 +282,40 @@ export function evaluateOrders(checkin: Checkin | null, orders: Order[]) {
           : value
             ? ("met" as const)
             : ("missed" as const),
+      actual: recordedValue(checkin, order),
+      fromHealth: Boolean(
+        checkin?.auto_fields?.includes(FIELD_FOR_ORDER[order.key] ?? ""),
+      ),
     };
   });
+}
+
+const FIELD_FOR_ORDER: Record<string, string> = {
+  weight: "weight_lb",
+  calories: "calories",
+  protein: "protein_g",
+  fiber: "fiber_g",
+};
+
+// The number behind a goal, for display next to it ("1,850", "150 g").
+export function recordedValue(checkin: Checkin | null, order: Order) {
+  if (!checkin) return null;
+  const n = (v: number | string | null | undefined, unit = "") =>
+    v == null ? null : `${Number(v).toLocaleString()}${unit ? ` ${unit}` : ""}`;
+  switch (order.key) {
+    case "weight":
+      return n(checkin.weight_lb, "lb");
+    case "calories":
+      return n(checkin.calories, "kcal");
+    case "protein":
+      return n(checkin.protein_g, "g");
+    case "fiber":
+      return n(checkin.fiber_g, "g");
+    default: {
+      const answer = checkin.custom?.[order.key];
+      return typeof answer === "number" ? n(answer, order.unit) : null;
+    }
+  }
 }
 
 export function weightSituation(

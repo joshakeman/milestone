@@ -90,12 +90,23 @@ export default async function CheckinPage({
                       ? "×"
                       : "·"}
                 </span>
-                <span>
+                <span className="order-label">
                   {order.label}
                   <small style={{ display: "block", opacity: 0.7 }}>
                     {order.status}
                   </small>
                 </span>
+                {order.actual && (
+                  <span className="order-actual">
+                    {order.actual}
+                    {order.fromHealth && (
+                      <span className="order-source" title="From Apple Health">
+                        {" "}
+                        · Health
+                      </span>
+                    )}
+                  </span>
+                )}
               </li>
             ))}
           </ul>
