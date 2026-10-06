@@ -14,7 +14,12 @@ import { headers } from "next/headers";
 import { StravaSyncForm } from "@/components/strava-sync-form";
 import { getConnection, stravaConfigured } from "@/lib/strava";
 import { requireCampaign, getGoals, getOrders } from "@/lib/data";
-import { ordersForDate, shortDate } from "@/lib/domain";
+import {
+  customGoalsForDate,
+  goalLabel,
+  ordersForDate,
+  shortDate,
+} from "@/lib/domain";
 import { GoalsEditor, type EditableGoal } from "@/components/goals-editor";
 
 const STRAVA_MESSAGES: Record<string, string> = {
@@ -58,21 +63,29 @@ export default async function SettingsPage({
     getOrders(campaign.id, db),
     getGoals(campaign.id, db),
   ]);
-  const all: EditableGoal[] = ordersForDate(
-    versions,
-    today,
-    true,
-    allGoals,
-  ).map((o) => ({
-    key: o.key,
-    builtin: Boolean(o.builtin),
-    name: o.name ?? o.label,
-    label: o.label,
-    kind: o.kind ?? "check",
-    target: o.threshold,
-    unit: o.unit ?? "",
-    active: o.active,
-  }));
+  const all: EditableGoal[] = [
+    ...ordersForDate(versions, today, true).map((o) => ({
+      key: o.key,
+      builtin: true,
+      name: o.name ?? o.label,
+      label: o.label,
+      kind: o.kind ?? ("check" as const),
+      target: o.threshold,
+      unit: o.unit ?? "",
+      active: o.active,
+    })),
+    // Custom goals, including ratings that are tracked without a target.
+    ...customGoalsForDate(allGoals, today).map((g) => ({
+      key: g.goal_key,
+      builtin: false,
+      name: g.label,
+      label: goalLabel(g),
+      kind: g.kind,
+      target: g.target == null ? null : Number(g.target),
+      unit: g.unit,
+      active: true,
+    })),
+  ];
   return (
     <>
       <p className="eyebrow">Standing instructions</p>

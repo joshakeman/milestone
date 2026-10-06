@@ -300,7 +300,7 @@ export default async function Home() {
             </div>
             <div>
               <strong>
-                <Link href="/objectives/wellbeing" className="plain-link">
+                <Link href="/objectives/ratings" className="plain-link">
                   {feeling == null ? "–" : feeling.toFixed(1)}
                 </Link>
               </strong>

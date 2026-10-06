@@ -2,7 +2,13 @@ import Link from "next/link";
 import { GoalList } from "@/components/goal-list";
 import { CheckInForm } from "@/components/check-in-form";
 import { requireCampaign, getGoals, getOrders } from "@/lib/data";
-import { evaluateOrders, ordersForDate, shortDate } from "@/lib/domain";
+import {
+  customGoalsForDate,
+  evaluateOrders,
+  goalToOrder,
+  ordersForDate,
+  shortDate,
+} from "@/lib/domain";
 
 export default async function CheckinPage({
   searchParams,
@@ -69,7 +75,7 @@ export default async function CheckinPage({
             key={date}
             date={date}
             current={current}
-            goals={dayOrders.filter((o) => o.custom)}
+            goals={customGoalsForDate(goals, date).map(goalToOrder)}
             dropped={ordersForDate(versions, date, true)
               .filter((o) => !o.active)
               .map((o) => o.key)}

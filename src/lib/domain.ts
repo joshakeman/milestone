@@ -93,7 +93,7 @@ export const BUILTIN_GOALS: Record<
   soda: { name: "No soda", kind: "check", unit: "" },
   reading: { name: "Reading done", kind: "check", unit: "" },
 };
-export type GoalKind = "check" | "at_least" | "at_most";
+export type GoalKind = "check" | "at_least" | "at_most" | "rating";
 export type Goal = {
   goal_key: string;
   label: string;
@@ -108,29 +108,45 @@ export type Goal = {
 export function goalLabel(
   goal: Pick<Goal, "label" | "kind" | "target" | "unit">,
 ) {
+  if (goal.kind === "rating")
+    return goal.target == null
+      ? `${goal.label} (1–10)`
+      : `${goal.label} at least ${Number(goal.target)}/10`;
   if (goal.kind === "check" || goal.target == null) return goal.label;
   const amount = `${Number(goal.target).toLocaleString()}${goal.unit ? ` ${goal.unit}` : ""}`;
   return `${goal.label} ${goal.kind === "at_least" ? "at least" : "at most"} ${amount}`;
 }
 
-export function goalsForDate(goals: Goal[], date: string): Order[] {
+const activeOn = (g: Goal, date: string) =>
+  g.effective_from <= date && (!g.effective_until || g.effective_until > date);
+
+// Every custom goal in force on a date, including ratings without a target
+// (tracked but not scored). Used for the check-in form and saving answers.
+export function customGoalsForDate(goals: Goal[], date: string) {
   return goals
-    .filter(
-      (g) =>
-        g.effective_from <= date &&
-        (!g.effective_until || g.effective_until > date),
-    )
-    .sort((a, b) => a.position - b.position)
-    .map((g) => ({
-      key: g.goal_key,
-      label: goalLabel(g),
-      name: g.label,
-      threshold: g.target == null ? null : Number(g.target),
-      active: true,
-      kind: g.kind,
-      unit: g.unit,
-      custom: true,
-    }));
+    .filter((g) => activeOn(g, date))
+    .sort((a, b) => a.position - b.position);
+}
+
+// Custom goals that count toward the day's score. A rating only counts when
+// it has a target.
+export function goalsForDate(goals: Goal[], date: string): Order[] {
+  return customGoalsForDate(goals, date)
+    .filter((g) => g.kind !== "rating" || g.target != null)
+    .map(goalToOrder);
+}
+
+export function goalToOrder(g: Goal): Order {
+  return {
+    key: g.goal_key,
+    label: goalLabel(g),
+    name: g.label,
+    threshold: g.target == null ? null : Number(g.target),
+    active: true,
+    kind: g.kind,
+    unit: g.unit,
+    custom: true,
+  };
 }
 export const DEFAULT_ORDERS: Order[] = [
   { key: "weight", label: "Weight logged", threshold: null, active: true },
@@ -267,6 +283,8 @@ export function evaluateOrders(checkin: Checkin | null, orders: Order[]) {
         const answer = c.custom?.[order.key];
         if (answer == null) value = null;
         else if (order.kind === "check") value = answer === true;
+        else if (order.kind === "rating" && typeof answer === "number")
+          value = order.threshold == null ? null : answer >= order.threshold;
         else if (typeof answer === "number" && order.threshold != null)
           value =
             order.kind === "at_most"
@@ -313,7 +331,8 @@ export function recordedValue(checkin: Checkin | null, order: Order) {
       return n(checkin.fiber_g, "g");
     default: {
       const answer = checkin.custom?.[order.key];
-      return typeof answer === "number" ? n(answer, order.unit) : null;
+      if (typeof answer !== "number") return null;
+      return order.kind === "rating" ? `${answer}/10` : n(answer, order.unit);
     }
   }
 }
@@ -588,10 +607,23 @@ export function wellbeingSeries(
   start: string,
   end: string,
 ) {
+  return ratingSeries(
+    rows.map((r) => ({ local_date: r.local_date, value: r.wellbeing })),
+    start,
+    end,
+  );
+}
+
+// Daily 1–10 values with a trailing 7-day mean over the days that have one.
+export function ratingSeries(
+  rows: Array<{ local_date: string; value?: number | null }>,
+  start: string,
+  end: string,
+) {
   const byDate = new Map(
     rows
-      .filter((r) => r.wellbeing != null)
-      .map((r) => [r.local_date, Number(r.wellbeing)]),
+      .filter((r) => r.value != null)
+      .map((r) => [r.local_date, Number(r.value)]),
   );
   const points = [];
   for (let date = start; date <= end; date = shiftDate(date, 1)) {

@@ -26,6 +26,7 @@ const MEASURE: Record<GoalKind, string> = {
   check: "Yes / no",
   at_least: "At least a number",
   at_most: "At most a number",
+  rating: "1–10 rating",
 };
 
 function GoalFields({ goal }: { goal?: EditableGoal }) {
@@ -61,7 +62,22 @@ function GoalFields({ goal }: { goal?: EditableGoal }) {
           </select>
         )}
       </label>
-      {kind !== "check" && (
+      {kind === "rating" && (
+        <label className="field">
+          <span>Counts as met at / optional</span>
+          <input
+            name="target"
+            type="number"
+            inputMode="numeric"
+            step="1"
+            min="1"
+            max="10"
+            defaultValue={goal?.target ?? ""}
+            placeholder="Leave blank to just track it"
+          />
+        </label>
+      )}
+      {(kind === "at_least" || kind === "at_most") && (
         <>
           <label className="field">
             <span>Target{goal?.unit ? ` / ${goal.unit}` : ""}</span>

@@ -146,3 +146,38 @@ test("well-being keeps daily scores and a trailing 7-day average", () => {
   assert.equal(series[7].average, 8); // Jan 12 has dropped Jan 5
   assert.equal(series[8].average, 8);
 });
+
+test("ratings count only when they have a target", () => {
+  const productivity: Goal = {
+    ...water,
+    goal_key: "p",
+    label: "Productivity",
+    kind: "rating",
+    target: 7,
+    unit: "",
+  };
+  const sleep: Goal = {
+    ...water,
+    goal_key: "z",
+    label: "Sleep",
+    kind: "rating",
+    target: null,
+    unit: "",
+  };
+  assert.equal(goalLabel(productivity), "Productivity at least 7/10");
+  assert.equal(goalLabel(sleep), "Sleep (1–10)");
+  const orders = ordersForDate([], "2026-01-12", false, [
+    productivity,
+    sleep,
+  ]).filter((o) => o.custom);
+  assert.deepEqual(
+    orders.map((o) => o.key),
+    ["p"],
+  );
+  const status = (v: number) =>
+    evaluateOrders({ ...base, custom: { p: v, z: 2 } }, orders).map(
+      (o) => o.status,
+    );
+  assert.deepEqual(status(7), ["met"]);
+  assert.deepEqual(status(6), ["missed"]);
+});

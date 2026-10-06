@@ -5,7 +5,8 @@ import { redirect } from "next/navigation";
 import { getGoals, getOrders, requireCampaign } from "@/lib/data";
 import {
   BUILTIN_GOALS,
-  goalsForDate,
+  customGoalsForDate,
+  goalToOrder,
   M_PER_MILE,
   ordersForDate,
 } from "@/lib/domain";
@@ -118,12 +119,19 @@ async function customAnswers(
   date: string,
   form: FormData,
 ) {
-  const goals = goalsForDate(await getGoals(campaignId, db), date);
+  const goals = customGoalsForDate(await getGoals(campaignId, db), date).map(
+    goalToOrder,
+  );
   const answers: Record<string, boolean | number> = {};
   for (const goal of goals) {
     const raw = String(form.get(`custom_${goal.key}`) ?? "").trim();
     if (!raw) continue;
-    if (goal.kind === "check") {
+    if (goal.kind === "rating") {
+      const value = Number(raw);
+      if (!Number.isInteger(value) || value < 1 || value > 10)
+        throw new Error(`Rate ${goal.name ?? goal.label} from 1 to 10.`);
+      answers[goal.key] = value;
+    } else if (goal.kind === "check") {
       if (raw !== "yes" && raw !== "no")
         throw new Error(`Choose an answer for ${goal.label}.`);
       answers[goal.key] = raw === "yes";
@@ -915,11 +923,17 @@ function goalFields(form: FormData) {
   const label = limited(form, "label", 80);
   if (!label) throw new Error("Give the goal a name.");
   const kind = String(form.get("kind") ?? "check");
-  if (!["check", "at_least", "at_most"].includes(kind))
+  if (!["check", "at_least", "at_most", "rating"].includes(kind))
     throw new Error("Choose how the goal is measured.");
-  const target =
-    kind === "check" ? null : requiredNumber(form, "target", 0.01, 1_000_000);
-  const unit = kind === "check" ? "" : limited(form, "unit", 20);
+  let target: number | null = null;
+  if (kind === "rating") {
+    target = optionalNumber(form, "target", 1, 10);
+    if (target != null && !Number.isInteger(target))
+      throw new Error("A rating target is a whole number from 1 to 10.");
+  } else if (kind !== "check")
+    target = requiredNumber(form, "target", 0.01, 1_000_000);
+  const unit =
+    kind === "at_least" || kind === "at_most" ? limited(form, "unit", 20) : "";
   return { label, kind, target, unit };
 }
 

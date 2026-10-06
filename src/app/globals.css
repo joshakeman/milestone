@@ -1222,3 +1222,7 @@ fieldset.field {
   font-size: 0.8em;
   opacity: 0.75;
 }
+
+.rating-section {
+  margin-top: 28px;
+}

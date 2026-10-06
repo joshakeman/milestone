@@ -85,6 +85,32 @@ export function CheckInForm({
           )}
         </div>
       </fieldset>
+      {goals
+        .filter((goal) => goal.kind === "rating")
+        .map((goal) => {
+          const answer = current?.custom?.[goal.key];
+          return (
+            <fieldset className="field wellbeing-field" key={goal.key}>
+              <legend>
+                {goal.name ?? goal.label}, 1 to 10
+                {goal.threshold != null ? ` (goal: ${goal.threshold}+)` : ""}
+              </legend>
+              <div className="choice-row scale-row">
+                {["", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10"].map(
+                  (value) => (
+                    <Choice
+                      key={value}
+                      name={`custom_${goal.key}`}
+                      value={value}
+                      label={value || "–"}
+                      current={typeof answer === "number" ? String(answer) : ""}
+                    />
+                  ),
+                )}
+              </div>
+            </fieldset>
+          );
+        })}
       <div className="field-grid">
         <label className="field">
           <span>Weight / lb</span>
@@ -238,46 +264,48 @@ export function CheckInForm({
           </label>
         </div>
       </div>
-      {goals.length > 0 && (
+      {goals.some((goal) => goal.kind !== "rating") && (
         <div className="form-section">
           <h2>Your goals</h2>
           <div className="grid two">
-            {goals.map((goal) => {
-              const answer = current?.custom?.[goal.key];
-              return goal.kind === "check" ? (
-                <fieldset className="field" key={goal.key}>
-                  <legend>{goal.label}</legend>
-                  <div className="choice-row">
-                    {[
-                      ["", "Unrecorded"],
-                      ["yes", "Yes"],
-                      ["no", "No"],
-                    ].map(([value, label]) => (
-                      <Choice
-                        key={value}
-                        name={`custom_${goal.key}`}
-                        value={value}
-                        label={label}
-                        current={answer == null ? "" : answer ? "yes" : "no"}
-                      />
-                    ))}
-                  </div>
-                </fieldset>
-              ) : (
-                <label className="field" key={goal.key}>
-                  <span>{goal.label}</span>
-                  <input
-                    type="number"
-                    inputMode="decimal"
-                    step="any"
-                    min="0"
-                    name={`custom_${goal.key}`}
-                    defaultValue={typeof answer === "number" ? answer : ""}
-                    placeholder={goal.unit ? `In ${goal.unit}` : "Amount"}
-                  />
-                </label>
-              );
-            })}
+            {goals
+              .filter((goal) => goal.kind !== "rating")
+              .map((goal) => {
+                const answer = current?.custom?.[goal.key];
+                return goal.kind === "check" ? (
+                  <fieldset className="field" key={goal.key}>
+                    <legend>{goal.label}</legend>
+                    <div className="choice-row">
+                      {[
+                        ["", "Unrecorded"],
+                        ["yes", "Yes"],
+                        ["no", "No"],
+                      ].map(([value, label]) => (
+                        <Choice
+                          key={value}
+                          name={`custom_${goal.key}`}
+                          value={value}
+                          label={label}
+                          current={answer == null ? "" : answer ? "yes" : "no"}
+                        />
+                      ))}
+                    </div>
+                  </fieldset>
+                ) : (
+                  <label className="field" key={goal.key}>
+                    <span>{goal.label}</span>
+                    <input
+                      type="number"
+                      inputMode="decimal"
+                      step="any"
+                      min="0"
+                      name={`custom_${goal.key}`}
+                      defaultValue={typeof answer === "number" ? answer : ""}
+                      placeholder={goal.unit ? `In ${goal.unit}` : "Amount"}
+                    />
+                  </label>
+                );
+              })}
           </div>
         </div>
       )}
