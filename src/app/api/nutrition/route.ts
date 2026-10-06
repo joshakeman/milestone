@@ -13,6 +13,24 @@ function number(value: unknown) {
   return Number.isFinite(n) ? n : NaN;
 }
 
+// Shortcuts sends dates in whatever format the phone uses, so accept
+// YYYY-MM-DD, anything Date can parse ("Jan 6, 2026", ISO timestamps), or no
+// date at all (today, in the campaign's time zone).
+function readDate(value: unknown) {
+  const zone = "America/New_York";
+  const ymd = (d: Date) =>
+    new Intl.DateTimeFormat("en-CA", { timeZone: zone }).format(d);
+  if (value == null || String(value).trim() === "") return ymd(new Date());
+  const text = String(value).trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(text)) return text;
+  if (/^\d{4}-\d{2}-\d{2}T/.test(text)) return ymd(new Date(text));
+  // A plain calendar date ("Jan 6, 2026", "1/6/2026") is read as that day,
+  // whatever the server's time zone.
+  const parsed = Date.parse(`${text.replace(/ at .*$/i, "")} UTC`);
+  if (!Number.isNaN(parsed)) return new Date(parsed).toISOString().slice(0, 10);
+  return null;
+}
+
 export async function POST(request: Request) {
   const token = (request.headers.get("authorization") ?? "")
     .replace(/^Bearer\s+/i, "")
@@ -24,10 +42,12 @@ export async function POST(request: Request) {
   } catch {
     return Response.json({ error: "Send JSON." }, { status: 400 });
   }
-  const date = String(body.date ?? "").slice(0, 10);
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date))
+  const date = readDate(body.date);
+  if (!date)
     return Response.json(
-      { error: "date must look like 2026-01-06." },
+      {
+        error: `Couldn't read the date "${String(body.date)}". Send it like 2026-01-06, or leave it out for today.`,
+      },
       { status: 400 },
     );
   const calories = number(body.calories);
