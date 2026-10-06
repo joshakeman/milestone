@@ -134,6 +134,12 @@ export function CheckInForm({
           />
         </label>
       </div>
+      {current?.nutrition_auto && (
+        <p className="subtle">
+          Calories, protein and fiber came from Apple Health. Change any of them
+          and your numbers stick.
+        </p>
+      )}
       <div className="form-section">
         <h2>Conduct</h2>
         <div className="grid two">

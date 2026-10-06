@@ -24,6 +24,7 @@ export type Checkin = {
   revision?: number;
   custom?: Record<string, boolean | number | null> | null;
   wellbeing?: number | null;
+  nutrition_auto?: boolean;
 };
 
 export function todayInZone(timezone = ZONE) {

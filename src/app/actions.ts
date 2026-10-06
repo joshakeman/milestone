@@ -168,9 +168,25 @@ export async function saveCheckin(
     const id = String(form.get("id") ?? "");
     const revision = Number(form.get("revision") ?? 0);
     if (id) {
+      // Nutrition from Apple Health stays "automatic" (and can be refreshed
+      // by later sends) unless the user changes one of the numbers.
+      const before = await db
+        .from("daily_check_ins")
+        .select("calories,protein_g,fiber_g,nutrition_auto")
+        .eq("id", id)
+        .eq("campaign_id", campaign.id)
+        .maybeSingle();
+      const same = (a: unknown, b: unknown) =>
+        (a == null && b == null) || Number(a) === Number(b);
+      const nutrition_auto = Boolean(
+        before.data?.nutrition_auto &&
+        same(before.data.calories, record.calories) &&
+        same(before.data.protein_g, record.protein_g) &&
+        same(before.data.fiber_g, record.fiber_g),
+      );
       const result = await db
         .from("daily_check_ins")
-        .update({ ...record, revision: revision + 1 })
+        .update({ ...record, nutrition_auto, revision: revision + 1 })
         .eq("id", id)
         .eq("campaign_id", campaign.id)
         .eq("revision", revision)
@@ -1086,4 +1102,41 @@ export async function setBuiltinGoalActive(form: FormData) {
     ...current,
     active,
   }));
+}
+
+// A personal key for the Apple Health Shortcut. Only its hash is stored, so
+// the key is shown once; creating a new one replaces the old.
+export async function createHealthKey(): Promise<
+  ActionResult & { key?: string }
+> {
+  try {
+    const { db, campaign } = await requireCampaign();
+    const { createHash, randomBytes } = await import("node:crypto");
+    const key = `chq_${randomBytes(24).toString("base64url")}`;
+    const result = await db.from("ingest_tokens").upsert({
+      campaign_id: campaign.id,
+      token_hash: createHash("sha256").update(key).digest("hex"),
+      created_at: new Date().toISOString(),
+      last_used_at: null,
+    });
+    if (result.error) throw new Error(result.error.message);
+    revalidatePath("/settings");
+    return {
+      ok: true,
+      message: "New key created. Copy it now; it won't be shown again.",
+      key,
+    };
+  } catch (error) {
+    return withError(error);
+  }
+}
+
+export async function revokeHealthKey() {
+  const { db, campaign } = await requireCampaign();
+  const result = await db
+    .from("ingest_tokens")
+    .delete()
+    .eq("campaign_id", campaign.id);
+  if (result.error) throw new Error(result.error.message);
+  revalidatePath("/settings");
 }

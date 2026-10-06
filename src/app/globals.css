@@ -1175,3 +1175,31 @@ fieldset.field {
     background: var(--paper);
   }
 }
+
+.key-box {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+.key-box .field {
+  flex: 1;
+  min-width: 220px;
+}
+.shortcut-steps {
+  margin: 14px 0;
+}
+.shortcut-steps summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.shortcut-steps ol {
+  padding-left: 20px;
+}
+.shortcut-steps li {
+  margin: 8px 0;
+}
+.shortcut-steps code {
+  word-break: break-all;
+}

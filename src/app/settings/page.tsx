@@ -9,6 +9,8 @@ import {
   IntervalsSyncForm,
 } from "@/components/intervals-forms";
 import { getIntervals } from "@/lib/intervals";
+import { HealthPanel } from "@/components/health-panel";
+import { headers } from "next/headers";
 import { StravaSyncForm } from "@/components/strava-sync-form";
 import { getConnection, stravaConfigured } from "@/lib/strava";
 import { requireCampaign, getGoals, getOrders } from "@/lib/data";
@@ -33,10 +35,17 @@ export default async function SettingsPage({
 }) {
   const { db, campaign, today, user } = await requireCampaign();
   const { strava: stravaStatus } = await searchParams;
-  const [strava, intervals] = await Promise.all([
+  const [strava, intervals, healthKey] = await Promise.all([
     getConnection(db, campaign.id),
     getIntervals(db, campaign.id),
+    db
+      .from("ingest_tokens")
+      .select("last_used_at")
+      .eq("campaign_id", campaign.id)
+      .maybeSingle(),
   ]);
+  const host = (await headers()).get("host") ?? "localhost:3000";
+  const endpoint = `${host.startsWith("localhost") ? "http" : "https"}://${host}/api/nutrition`;
   const when = (iso: string | null) =>
     iso
       ? new Date(iso).toLocaleString("en-US", {
@@ -76,6 +85,15 @@ export default async function SettingsPage({
             dropped={all.filter((g) => !g.active)}
           />
         </section>
+        <HealthPanel
+          connected={Boolean(healthKey.data)}
+          lastUsed={
+            healthKey.data?.last_used_at
+              ? when(healthKey.data.last_used_at)
+              : null
+          }
+          endpoint={endpoint}
+        />
         <section className="panel" id="intervals">
           <p className="eyebrow">Garmin via Intervals.icu</p>
           <h2>INTERVALS.ICU</h2>
