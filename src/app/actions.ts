@@ -217,7 +217,7 @@ export async function saveCheckin(
       if (result.error) throw new Error(result.error.message);
     }
     refresh();
-    return { ok: true, message: "Check-in saved. Reloading…" };
+    return { ok: true, message: "Check-in saved." };
   } catch (error) {
     return withError(error);
   }
@@ -272,7 +272,7 @@ export async function saveRun(
         "This run changed on another device. Reload before saving.",
       );
     refresh();
-    return { ok: true, message: "Run saved. Reloading…" };
+    return { ok: true, message: "Run saved." };
   } catch (error) {
     return withError(error);
   }
@@ -319,7 +319,7 @@ export async function saveStrength(
         "This benchmark changed on another device. Reload before saving.",
       );
     refresh();
-    return { ok: true, message: "Strength benchmark saved. Reloading…" };
+    return { ok: true, message: "Strength benchmark saved." };
   } catch (error) {
     return withError(error);
   }
@@ -424,7 +424,7 @@ export async function saveSession(
         "This session changed on another device. Reload before saving.",
       );
     refresh();
-    return { ok: true, message: "Training session saved. Reloading…" };
+    return { ok: true, message: "Training session saved." };
   } catch (error) {
     return withError(error);
   }
@@ -497,7 +497,7 @@ export async function saveWeeklyPlan(
         if (result.error) throw new Error(result.error.message);
       }
       refresh();
-      return { ok: true, message: "Weekly order updated. Reloading…" };
+      return { ok: true, message: "Weekly order updated." };
     }
     const result = await db.from("weekly_plan_entries").insert({
       id: String(form.get("new_id")),
@@ -507,7 +507,7 @@ export async function saveWeeklyPlan(
     });
     if (result.error) throw new Error(result.error.message);
     refresh();
-    return { ok: true, message: "Weekly order added. Reloading…" };
+    return { ok: true, message: "Weekly order added." };
   } catch (error) {
     return withError(error);
   }
@@ -546,7 +546,7 @@ export async function saveJournal(
     });
     if (result.error) throw new Error(result.error.message);
     refresh();
-    return { ok: true, message: "Entry saved. Reloading…" };
+    return { ok: true, message: "Entry saved." };
   } catch (error) {
     return withError(error);
   }
@@ -754,7 +754,7 @@ export async function saveProgramSettings(
     if (!result.data?.length) throw new Error("This program is unavailable.");
     refresh();
     revalidatePath("/training/program");
-    return { ok: true, message: "Program settings saved. Reloading…" };
+    return { ok: true, message: "Program settings saved." };
   } catch (error) {
     return withError(error);
   }

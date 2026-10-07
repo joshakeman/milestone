@@ -29,6 +29,8 @@ test("a check-in saves, survives reload, and edits", async ({ page }) => {
   await page.getByLabel("Field notes / optional").fill(`e2e ${stamp}`);
   await page.getByRole("button", { name: /check-in/i }).click();
   await expect(page.getByRole("status")).toContainText("saved");
+  // The confirmation clears itself after a few seconds.
+  await expect(page.getByRole("status")).toHaveText("", { timeout: 9000 });
   await page.reload();
   await expect(weight).toHaveValue("201.5");
   await expect(page.getByLabel("Field notes / optional")).toHaveValue(
