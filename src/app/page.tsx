@@ -4,12 +4,13 @@ import { GoalList } from "@/components/goal-list";
 import {
   requireCampaign,
   getMaxes,
+  getCurrentFiveK,
   getGoals,
   getOrders,
   maxesByLift,
   workoutContext,
 } from "@/lib/data";
-import { workoutTargets } from "@/lib/program";
+import { resolvePaceTokens, workoutTargets } from "@/lib/program";
 import { WorkoutTargets } from "@/components/workout-targets";
 import {
   daysBetween,
@@ -40,6 +41,7 @@ export default async function Home() {
     programmed,
     maxes,
     goals,
+    fiveK,
   ] = await Promise.all([
     db
       .from("daily_check_ins")
@@ -82,6 +84,7 @@ export default async function Home() {
       .order("position"),
     getMaxes(campaign.id, db),
     getGoals(campaign.id, db),
+    getCurrentFiveK(campaign.id, db),
   ]);
   const currentMaxes = maxesByLift(maxes);
   for (const result of [checkins, runs, lifts, sessions, weekly, programmed])
@@ -179,7 +182,12 @@ export default async function Home() {
                             )}
                           />
                         ) : (
-                          <p>{w.prescription}</p>
+                          <p>
+                            {resolvePaceTokens(
+                              w.prescription,
+                              fiveK?.perMile ?? null,
+                            )}
+                          </p>
                         )}
                         {done?.actual_notes && (
                           <p className="workout-result">

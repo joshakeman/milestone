@@ -4,6 +4,7 @@ import {
   getMaxes,
   maxesByLift,
   workoutContext,
+  getCurrentFiveK,
 } from "@/lib/data";
 import { outcomeStamp, shiftDate, shortDate } from "@/lib/domain";
 import { SessionForm } from "@/components/record-forms";
@@ -50,7 +51,7 @@ export default async function TrainingPage({
   const date = /^\d{4}-\d{2}-\d{2}$/.test(params.date ?? "")
     ? params.date!
     : today;
-  const [result, edited, plans, programmed, maxes] = await Promise.all([
+  const [result, edited, plans, programmed, maxes, fiveK] = await Promise.all([
     db
       .from("training_sessions")
       .select("*")
@@ -82,7 +83,9 @@ export default async function TrainingPage({
       .order("local_date")
       .order("position"),
     getMaxes(campaign.id, db).then(maxesByLift),
+    getCurrentFiveK(campaign.id, db),
   ]);
+  const pacePerMile = fiveK?.perMile ?? null;
   if (result.error || edited.error || plans.error || programmed.error)
     throw new Error(
       result.error?.message ??
@@ -230,7 +233,10 @@ export default async function TrainingPage({
                   ) : (
                     <p>
                       {w.kind.toUpperCase()} ·{" "}
-                      {livePrescription(w, workoutContext(w, maxes))}
+                      {livePrescription(
+                        w,
+                        workoutContext(w, maxes, pacePerMile),
+                      )}
                     </p>
                   )}
                   <Link
@@ -357,7 +363,7 @@ export default async function TrainingPage({
                 ...pickedWorkout,
                 prescription: livePrescription(
                   pickedWorkout,
-                  workoutContext(pickedWorkout, maxes),
+                  workoutContext(pickedWorkout, maxes, pacePerMile),
                 ),
               }
             }

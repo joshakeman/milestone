@@ -12,6 +12,7 @@ import {
   type IntervalsActivity,
 } from "@/lib/intervals-map";
 import type { RunTarget } from "@/lib/program";
+import { getCurrentFiveK } from "@/lib/data";
 
 type Db = Awaited<ReturnType<typeof createClient>>;
 type Campaign = { id: string; start_date: string; timezone: string };
@@ -89,6 +90,30 @@ export async function disconnectIntervals(db: Db, campaignId: string) {
   if (result.error) throw new Error(result.error.message);
 }
 
+// Intervals.icu drops pace targets from workouts it sends to Garmin unless
+// the Run threshold pace is set, so keep it in step with the current 5K
+// (threshold is roughly 5K pace + 6%).
+async function setThresholdPace(apiKey: string, fiveKPerMile: number) {
+  const settings = (await call(apiKey, "/sport-settings")) as Array<{
+    id: number;
+    types?: string[];
+    threshold_pace?: number | null;
+  }>;
+  const run = settings.find((s) => s.types?.includes("Run"));
+  if (!run) return;
+  const metresPerSecond =
+    Math.round((1609.344 / (fiveKPerMile * 1.06)) * 10000) / 10000;
+  if (
+    run.threshold_pace &&
+    Math.abs(run.threshold_pace - metresPerSecond) < 0.005
+  )
+    return;
+  await call(apiKey, `/sport-settings/${run.id}`, {
+    method: "PUT",
+    body: JSON.stringify({ threshold_pace: metresPerSecond }),
+  });
+}
+
 // Makes Intervals.icu's upcoming workouts match the app's planned runs:
 // upserts each by workout id and removes ones the app no longer plans.
 export async function pushPlannedRuns(db: Db, campaign: Campaign) {
@@ -103,9 +128,14 @@ export async function pushPlannedRuns(db: Db, campaign: Campaign) {
     .gte("local_date", today)
     .order("local_date");
   if (planned.error) throw new Error(planned.error.message);
+  const fiveK = await getCurrentFiveK(campaign.id, db);
   const events = (planned.data ?? []).map((w) =>
-    workoutToEvent({ ...w, run_target: w.run_target as RunTarget | null }),
+    workoutToEvent(
+      { ...w, run_target: w.run_target as RunTarget | null },
+      fiveK?.perMile ?? null,
+    ),
   );
+  if (fiveK) await setThresholdPace(connection.api_key, fiveK.perMile);
   // Intervals.icu only re-sends a workout to Garmin when the event is
   // recreated, so changed workouts are deleted and created again rather than
   // updated in place. Unchanged ones are left alone.
@@ -213,7 +243,9 @@ export async function pullRuns(
     );
     if (inserted.error) throw new Error(inserted.error.message);
   }
-  await gradePlannedRuns(db, campaign.id, oldest);
+  const newFiveK = await gradePlannedRuns(db, campaign.id, oldest);
+  // A new measured 5K changes every upcoming pace, so re-send the plan.
+  if (newFiveK) await pushPlannedRuns(db, campaign);
   await db
     .from("intervals_connections")
     .update({ last_pulled_at: new Date().toISOString() })
@@ -223,11 +255,15 @@ export async function pullRuns(
 
 // For each day since `oldest` with Garmin runs and a planned run that has no
 // recorded session yet, records the session as completed or partial.
-async function gradePlannedRuns(db: Db, campaignId: string, oldest: string) {
+async function gradePlannedRuns(
+  db: Db,
+  campaignId: string,
+  oldest: string,
+): Promise<boolean> {
   const [runs, planned, sessions] = await Promise.all([
     db
       .from("runs")
-      .select("local_date,distance_m,duration_seconds")
+      .select("id,local_date,distance_m,duration_seconds,benchmark")
       .eq("campaign_id", campaignId)
       .eq("source", "intervals")
       .gte("local_date", oldest),
@@ -244,7 +280,7 @@ async function gradePlannedRuns(db: Db, campaignId: string, oldest: string) {
       .eq("campaign_id", campaignId)
       .gte("local_date", oldest),
   ]);
-  if (runs.error || planned.error || sessions.error) return;
+  if (runs.error || planned.error || sessions.error) return false;
   const done = new Set((sessions.data ?? []).map((s) => s.planned_workout_id));
   const byDate = new Map<
     string,
@@ -283,6 +319,29 @@ async function gradePlannedRuns(db: Db, campaignId: string, oldest: string) {
       onConflict: "planned_workout_id",
       ignoreDuplicates: true,
     });
+
+  // A planned 5K race or time trial run at 4.9 km or more becomes a measured
+  // 5K, which resets the paces in the running plan.
+  let newFiveK = false;
+  for (const row of rows) {
+    const workout = (planned.data ?? []).find(
+      (w) => w.id === row.planned_workout_id,
+    );
+    const target = workout?.run_target as RunTarget | null;
+    if (target?.type !== "race") continue;
+    const longest = (runs.data ?? [])
+      .filter((r) => r.local_date === row.local_date)
+      .sort((a, b) => Number(b.distance_m) - Number(a.distance_m))[0];
+    if (!longest || longest.benchmark || Number(longest.distance_m) < 4900)
+      continue;
+    const marked = await db
+      .from("runs")
+      .update({ benchmark: "5k", kind: "race" })
+      .eq("id", longest.id)
+      .is("benchmark", null);
+    if (!marked.error) newFiveK = true;
+  }
+  return newFiveK;
 }
 
 // Background pull on page views; never breaks the page.

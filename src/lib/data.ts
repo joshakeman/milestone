@@ -10,7 +10,7 @@ import {
   ZONE,
   todayInZone,
 } from "@/lib/domain";
-import type { LiftTarget } from "@/lib/program";
+import { fiveKPacePerMile, parseClock, type LiftTarget } from "@/lib/program";
 
 export async function requireCampaign() {
   await connection();
@@ -112,6 +112,7 @@ export function maxesByLift(maxes: Awaited<ReturnType<typeof getMaxes>>) {
 export function workoutContext(
   workout: { programs?: unknown },
   maxes: Record<string, number>,
+  fiveKPerMile: number | null = null,
 ) {
   const program = (workout.programs ?? {}) as {
     training_maxes?: Record<string, number>;
@@ -121,6 +122,7 @@ export function workoutContext(
     maxes,
     trainingMaxes: program.training_maxes ?? {},
     assistance: program.assistance ?? {},
+    fiveKPerMile,
   };
 }
 
@@ -138,4 +140,46 @@ export async function getGoals(
     .order("position");
   if (error) throw new Error(error.message);
   return (data ?? []) as Goal[];
+}
+
+// The 5K that sets running paces: the latest run logged as a measured 5K,
+// otherwise the baseline in an active running program.
+export async function getCurrentFiveK(
+  campaignId: string,
+  db: Awaited<ReturnType<typeof createClient>>,
+) {
+  const [latest, programs] = await Promise.all([
+    db
+      .from("runs")
+      .select("local_date,distance_m,duration_seconds")
+      .eq("campaign_id", campaignId)
+      .eq("benchmark", "5k")
+      .order("local_date", { ascending: false })
+      .limit(1)
+      .maybeSingle(),
+    db
+      .from("programs")
+      .select("baseline:source->>baseline_5k")
+      .eq("campaign_id", campaignId)
+      .is("archived_at", null),
+  ]);
+  if (latest.data) {
+    const miles = Number(latest.data.distance_m) / 1609.344;
+    const perMile = latest.data.duration_seconds / miles;
+    return {
+      perMile,
+      fiveKSeconds: perMile * (5000 / 1609.344),
+      source: `measured ${latest.data.local_date}`,
+    };
+  }
+  for (const p of (programs.data ?? []) as Array<{ baseline: string | null }>) {
+    const seconds = parseClock(p.baseline);
+    if (seconds)
+      return {
+        perMile: fiveKPacePerMile(seconds),
+        fiveKSeconds: seconds,
+        source: "program baseline",
+      };
+  }
+  return null;
 }

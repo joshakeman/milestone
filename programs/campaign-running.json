@@ -1,333 +1,294 @@
 {
   "format": "campaign-hq-program",
   "version": 1,
-  "name": "Campaign running: sub-25 5K and 500 miles",
-  "description": "Mon easy, Wed quality, Sun long, optional Fri easy. Weeks 1–12 build an aerobic base with strides; 13–26 add tempo work; 27–39 sharpen with 5K-pace intervals. Every fourth week is lighter. Baseline 5K on Wednesday of week 1, time trials in weeks 13 and 26, and the goal attempt on Sunday October 4, 2026.",
+  "name": "Campaign running: 5K build",
+  "description": "Mon easy, Wed quality, Sun long, optional Fri easy, all by time. Weeks 1–6 run/walk; 7–12 continuous easy running with strides; 13–26 tempo intervals; 27–39 5K-pace reps. Paces follow your latest measured 5K (starting from the 30:00 baseline on Jan 7) and reset after each time trial (weeks 6, 13, 20, 26, 33). Every fourth week is lighter. Final 5K on Sunday October 4, 2026.",
   "start_date": "2026-01-05",
   "workouts": [
     {
       "week": 1,
+      "day": "fri",
+      "kind": "run",
+      "title": "Optional easy run/walk",
+      "run": {
+        "type": "easy",
+        "minutes": 21,
+        "pace": "{pace:+120}"
+      },
+      "steps": "7x\n- Run 2m {range:+90..+150}\n- Walk 1m",
+      "notes": "Optional. run 2 / walk 1. Skip it if your legs are heavy."
+    },
+    {
+      "week": 1,
+      "day": "sun",
+      "kind": "run",
+      "title": "Long run/walk",
+      "run": {
+        "type": "long",
+        "minutes": 30,
+        "pace": "{pace:+130}"
+      },
+      "steps": "10x\n- Run 2m {range:+100..+165}\n- Walk 1m",
+      "notes": "run 2 / walk 1, 30 minutes. Time on your feet is the point."
+    },
+    {
+      "week": 2,
+      "day": "mon",
+      "kind": "run",
+      "title": "Easy run/walk",
+      "run": {
+        "type": "easy",
+        "minutes": 24,
+        "pace": "{pace:+120}"
+      },
+      "steps": "6x\n- Run 3m {range:+90..+150}\n- Walk 1m",
+      "notes": "run 3 / walk 1, 24 minutes. Conversational; slow down whenever you need to."
+    },
+    {
+      "week": 2,
       "day": "wed",
       "kind": "run",
-      "title": "Baseline 5K",
+      "title": "Easy run/walk",
+      "run": {
+        "type": "easy",
+        "minutes": 24,
+        "pace": "{pace:+120}"
+      },
+      "steps": "6x\n- Run 3m {range:+90..+150}\n- Walk 1m",
+      "notes": "run 3 / walk 1, 24 minutes."
+    },
+    {
+      "week": 2,
+      "day": "fri",
+      "kind": "run",
+      "title": "Optional easy run/walk",
+      "run": {
+        "type": "easy",
+        "minutes": 20,
+        "pace": "{pace:+120}"
+      },
+      "steps": "5x\n- Run 3m {range:+90..+150}\n- Walk 1m",
+      "notes": "Optional. run 3 / walk 1. Skip it if your legs are heavy."
+    },
+    {
+      "week": 2,
+      "day": "sun",
+      "kind": "run",
+      "title": "Long run/walk",
+      "run": {
+        "type": "long",
+        "minutes": 32,
+        "pace": "{pace:+130}"
+      },
+      "steps": "8x\n- Run 3m {range:+100..+165}\n- Walk 1m",
+      "notes": "run 3 / walk 1, 32 minutes. Time on your feet is the point."
+    },
+    {
+      "week": 3,
+      "day": "mon",
+      "kind": "run",
+      "title": "Easy run/walk",
+      "run": {
+        "type": "easy",
+        "minutes": 25,
+        "pace": "{pace:+120}"
+      },
+      "steps": "5x\n- Run 4m {range:+90..+150}\n- Walk 1m",
+      "notes": "run 4 / walk 1, 25 minutes. Conversational; slow down whenever you need to."
+    },
+    {
+      "week": 3,
+      "day": "wed",
+      "kind": "run",
+      "title": "Easy run/walk",
+      "run": {
+        "type": "easy",
+        "minutes": 25,
+        "pace": "{pace:+120}"
+      },
+      "steps": "5x\n- Run 4m {range:+90..+150}\n- Walk 1m",
+      "notes": "run 4 / walk 1, 25 minutes."
+    },
+    {
+      "week": 3,
+      "day": "fri",
+      "kind": "run",
+      "title": "Optional easy run/walk",
+      "run": {
+        "type": "easy",
+        "minutes": 20,
+        "pace": "{pace:+120}"
+      },
+      "steps": "4x\n- Run 4m {range:+90..+150}\n- Walk 1m",
+      "notes": "Optional. run 4 / walk 1. Skip it if your legs are heavy."
+    },
+    {
+      "week": 3,
+      "day": "sun",
+      "kind": "run",
+      "title": "Long run/walk",
+      "run": {
+        "type": "long",
+        "minutes": 35,
+        "pace": "{pace:+130}"
+      },
+      "steps": "7x\n- Run 4m {range:+100..+165}\n- Walk 1m",
+      "notes": "run 4 / walk 1, 35 minutes. Time on your feet is the point."
+    },
+    {
+      "week": 4,
+      "day": "mon",
+      "kind": "run",
+      "title": "Easy run/walk",
+      "run": {
+        "type": "easy",
+        "minutes": 20,
+        "pace": "{pace:+120}"
+      },
+      "steps": "5x\n- Run 3m {range:+90..+150}\n- Walk 1m",
+      "notes": "run 3 / walk 1, 20 minutes. Conversational; slow down whenever you need to."
+    },
+    {
+      "week": 4,
+      "day": "wed",
+      "kind": "run",
+      "title": "Easy run/walk",
+      "run": {
+        "type": "easy",
+        "minutes": 20,
+        "pace": "{pace:+120}"
+      },
+      "steps": "5x\n- Run 3m {range:+90..+150}\n- Walk 1m",
+      "notes": "run 3 / walk 1, 20 minutes."
+    },
+    {
+      "week": 4,
+      "day": "fri",
+      "kind": "run",
+      "title": "Optional easy run/walk",
+      "run": {
+        "type": "easy",
+        "minutes": 16,
+        "pace": "{pace:+120}"
+      },
+      "steps": "4x\n- Run 3m {range:+90..+150}\n- Walk 1m",
+      "notes": "Optional. run 3 / walk 1. Skip it if your legs are heavy."
+    },
+    {
+      "week": 4,
+      "day": "sun",
+      "kind": "run",
+      "title": "Long run/walk",
+      "run": {
+        "type": "long",
+        "minutes": 28,
+        "pace": "{pace:+130}"
+      },
+      "steps": "7x\n- Run 3m {range:+100..+165}\n- Walk 1m",
+      "notes": "run 3 / walk 1, 28 minutes. Time on your feet is the point."
+    },
+    {
+      "week": 5,
+      "day": "mon",
+      "kind": "run",
+      "title": "Easy run/walk",
+      "run": {
+        "type": "easy",
+        "minutes": 30,
+        "pace": "{pace:+120}"
+      },
+      "steps": "5x\n- Run 5m {range:+90..+150}\n- Walk 1m",
+      "notes": "run 5 / walk 1, 30 minutes. Conversational; slow down whenever you need to."
+    },
+    {
+      "week": 5,
+      "day": "wed",
+      "kind": "run",
+      "title": "Easy run/walk",
+      "run": {
+        "type": "easy",
+        "minutes": 30,
+        "pace": "{pace:+120}"
+      },
+      "steps": "5x\n- Run 5m {range:+90..+150}\n- Walk 1m",
+      "notes": "run 5 / walk 1, 30 minutes."
+    },
+    {
+      "week": 5,
+      "day": "fri",
+      "kind": "run",
+      "title": "Optional easy run/walk",
+      "run": {
+        "type": "easy",
+        "minutes": 18,
+        "pace": "{pace:+120}"
+      },
+      "steps": "3x\n- Run 5m {range:+90..+150}\n- Walk 1m",
+      "notes": "Optional. run 5 / walk 1. Skip it if your legs are heavy."
+    },
+    {
+      "week": 5,
+      "day": "sun",
+      "kind": "run",
+      "title": "Long run/walk",
+      "run": {
+        "type": "long",
+        "minutes": 36,
+        "pace": "{pace:+130}"
+      },
+      "steps": "6x\n- Run 5m {range:+100..+165}\n- Walk 1m",
+      "notes": "run 5 / walk 1, 36 minutes. Time on your feet is the point."
+    },
+    {
+      "week": 6,
+      "day": "mon",
+      "kind": "run",
+      "title": "Easy run/walk",
+      "run": {
+        "type": "easy",
+        "minutes": 30,
+        "pace": "{pace:+120}"
+      },
+      "steps": "6x\n- Run 4m {range:+90..+150}\n- Walk 1m",
+      "notes": "run 4 / walk 1, 30 minutes. Conversational; slow down whenever you need to."
+    },
+    {
+      "week": 6,
+      "day": "wed",
+      "kind": "run",
+      "title": "Easy run/walk",
+      "run": {
+        "type": "easy",
+        "minutes": 30,
+        "pace": "{pace:+120}"
+      },
+      "steps": "6x\n- Run 4m {range:+90..+150}\n- Walk 1m",
+      "notes": "run 4 / walk 1, 30 minutes."
+    },
+    {
+      "week": 6,
+      "day": "fri",
+      "kind": "run",
+      "title": "Optional easy run/walk",
+      "run": {
+        "type": "easy",
+        "minutes": 20,
+        "pace": "{pace:+120}"
+      },
+      "steps": "4x\n- Run 4m {range:+90..+150}\n- Walk 1m",
+      "notes": "Optional. run 4 / walk 1. Skip it if your legs are heavy."
+    },
+    {
+      "week": 6,
+      "day": "sun",
+      "kind": "run",
+      "title": "5K time trial",
       "run": {
         "type": "race",
         "distance_miles": 3.1
       },
-      "notes": "Steady, honest effort to see where you start. Log it on Running as a measured 5K.",
-      "steps": "- Warmup 10m 12:00/mi-10:30/mi Pace\n- 5K effort 5km 10:30/mi-8:00/mi Pace\n- Cooldown 5m 12:00/mi-10:30/mi Pace"
-    },
-    {
-      "week": 1,
-      "day": "mon",
-      "kind": "run",
-      "title": "Easy run",
-      "run": {
-        "type": "easy",
-        "distance_miles": 2.5,
-        "pace": "11:00"
-      },
-      "notes": "Conversational pace. Walk breaks are fine.",
-      "steps": "- Easy 2.5mi 12:00/mi-10:30/mi Pace"
-    },
-    {
-      "week": 1,
-      "day": "sun",
-      "kind": "run",
-      "title": "Long run",
-      "run": {
-        "type": "long",
-        "distance_miles": 3.5,
-        "pace": "11:00"
-      },
-      "notes": "Slow and relaxed. Time on feet matters more than pace.",
-      "steps": "- Long run 3.5mi 12:00/mi-10:30/mi Pace"
-    },
-    {
-      "week": 1,
-      "day": "fri",
-      "kind": "run",
-      "title": "Optional easy run",
-      "run": {
-        "type": "easy",
-        "distance_miles": 2,
-        "pace": "11:00"
-      },
-      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
-      "steps": "- Easy 2mi 12:00/mi-10:30/mi Pace"
-    },
-    {
-      "week": 2,
-      "day": "wed",
-      "kind": "run",
-      "title": "Easy run with strides",
-      "run": {
-        "type": "easy",
-        "distance_miles": 2.5,
-        "pace": "11:00"
-      },
-      "notes": "Finish with 4 × 20-second strides, walking back between.",
-      "steps": "- Easy 2.5mi 12:00/mi-10:30/mi Pace\n\n4x\n- Stride 20s 8:00/mi-7:00/mi Pace\n- Walk back 60s"
-    },
-    {
-      "week": 2,
-      "day": "mon",
-      "kind": "run",
-      "title": "Easy run",
-      "run": {
-        "type": "easy",
-        "distance_miles": 2.5,
-        "pace": "11:00"
-      },
-      "notes": "Conversational pace.",
-      "steps": "- Easy 2.5mi 12:00/mi-10:30/mi Pace"
-    },
-    {
-      "week": 2,
-      "day": "sun",
-      "kind": "run",
-      "title": "Long run",
-      "run": {
-        "type": "long",
-        "distance_miles": 3.5,
-        "pace": "11:00"
-      },
-      "notes": "Slow and relaxed. Time on feet matters more than pace.",
-      "steps": "- Long run 3.5mi 12:00/mi-10:30/mi Pace"
-    },
-    {
-      "week": 2,
-      "day": "fri",
-      "kind": "run",
-      "title": "Optional easy run",
-      "run": {
-        "type": "easy",
-        "distance_miles": 2,
-        "pace": "11:00"
-      },
-      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
-      "steps": "- Easy 2mi 12:00/mi-10:30/mi Pace"
-    },
-    {
-      "week": 3,
-      "day": "wed",
-      "kind": "run",
-      "title": "Easy run with strides",
-      "run": {
-        "type": "easy",
-        "distance_miles": 2.5,
-        "pace": "11:00"
-      },
-      "notes": "Finish with 4 × 20-second strides, walking back between.",
-      "steps": "- Easy 2.5mi 12:00/mi-10:30/mi Pace\n\n4x\n- Stride 20s 8:00/mi-7:00/mi Pace\n- Walk back 60s"
-    },
-    {
-      "week": 3,
-      "day": "mon",
-      "kind": "run",
-      "title": "Easy run",
-      "run": {
-        "type": "easy",
-        "distance_miles": 2.5,
-        "pace": "11:00"
-      },
-      "notes": "Conversational pace.",
-      "steps": "- Easy 2.5mi 12:00/mi-10:30/mi Pace"
-    },
-    {
-      "week": 3,
-      "day": "sun",
-      "kind": "run",
-      "title": "Long run",
-      "run": {
-        "type": "long",
-        "distance_miles": 4,
-        "pace": "11:00"
-      },
-      "notes": "Slow and relaxed. Time on feet matters more than pace.",
-      "steps": "- Long run 4mi 12:00/mi-10:30/mi Pace"
-    },
-    {
-      "week": 3,
-      "day": "fri",
-      "kind": "run",
-      "title": "Optional easy run",
-      "run": {
-        "type": "easy",
-        "distance_miles": 2,
-        "pace": "11:00"
-      },
-      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
-      "steps": "- Easy 2mi 12:00/mi-10:30/mi Pace"
-    },
-    {
-      "week": 4,
-      "day": "wed",
-      "kind": "run",
-      "title": "Easy run with strides",
-      "run": {
-        "type": "easy",
-        "distance_miles": 2,
-        "pace": "11:00"
-      },
-      "notes": "Finish with 4 × 20-second strides, walking back between.",
-      "steps": "- Easy 2mi 12:00/mi-10:30/mi Pace\n\n4x\n- Stride 20s 8:00/mi-7:00/mi Pace\n- Walk back 60s"
-    },
-    {
-      "week": 4,
-      "day": "mon",
-      "kind": "run",
-      "title": "Easy run",
-      "run": {
-        "type": "easy",
-        "distance_miles": 2,
-        "pace": "11:00"
-      },
-      "notes": "Conversational pace.",
-      "steps": "- Easy 2mi 12:00/mi-10:30/mi Pace"
-    },
-    {
-      "week": 4,
-      "day": "sun",
-      "kind": "run",
-      "title": "Long run (lighter week)",
-      "run": {
-        "type": "long",
-        "distance_miles": 3,
-        "pace": "11:00"
-      },
-      "notes": "Slow and relaxed. Time on feet matters more than pace.",
-      "steps": "- Long run 3mi 12:00/mi-10:30/mi Pace"
-    },
-    {
-      "week": 4,
-      "day": "fri",
-      "kind": "run",
-      "title": "Optional easy run",
-      "run": {
-        "type": "easy",
-        "distance_miles": 2,
-        "pace": "11:00"
-      },
-      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
-      "steps": "- Easy 2mi 12:00/mi-10:30/mi Pace"
-    },
-    {
-      "week": 5,
-      "day": "wed",
-      "kind": "run",
-      "title": "Easy run with strides",
-      "run": {
-        "type": "easy",
-        "distance_miles": 2.5,
-        "pace": "11:00"
-      },
-      "notes": "Finish with 4 × 20-second strides, walking back between.",
-      "steps": "- Easy 2.5mi 12:00/mi-10:30/mi Pace\n\n4x\n- Stride 20s 8:00/mi-7:00/mi Pace\n- Walk back 60s"
-    },
-    {
-      "week": 5,
-      "day": "mon",
-      "kind": "run",
-      "title": "Easy run",
-      "run": {
-        "type": "easy",
-        "distance_miles": 2.5,
-        "pace": "11:00"
-      },
-      "notes": "Conversational pace.",
-      "steps": "- Easy 2.5mi 12:00/mi-10:30/mi Pace"
-    },
-    {
-      "week": 5,
-      "day": "sun",
-      "kind": "run",
-      "title": "Long run",
-      "run": {
-        "type": "long",
-        "distance_miles": 4,
-        "pace": "11:00"
-      },
-      "notes": "Slow and relaxed. Time on feet matters more than pace.",
-      "steps": "- Long run 4mi 12:00/mi-10:30/mi Pace"
-    },
-    {
-      "week": 5,
-      "day": "fri",
-      "kind": "run",
-      "title": "Optional easy run",
-      "run": {
-        "type": "easy",
-        "distance_miles": 2,
-        "pace": "11:00"
-      },
-      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
-      "steps": "- Easy 2mi 12:00/mi-10:30/mi Pace"
-    },
-    {
-      "week": 6,
-      "day": "wed",
-      "kind": "run",
-      "title": "Easy run with strides",
-      "run": {
-        "type": "easy",
-        "distance_miles": 3,
-        "pace": "11:00"
-      },
-      "notes": "Finish with 4 × 20-second strides, walking back between.",
-      "steps": "- Easy 3mi 12:00/mi-10:30/mi Pace\n\n4x\n- Stride 20s 8:00/mi-7:00/mi Pace\n- Walk back 60s"
-    },
-    {
-      "week": 6,
-      "day": "mon",
-      "kind": "run",
-      "title": "Easy run",
-      "run": {
-        "type": "easy",
-        "distance_miles": 3,
-        "pace": "11:00"
-      },
-      "notes": "Conversational pace.",
-      "steps": "- Easy 3mi 12:00/mi-10:30/mi Pace"
-    },
-    {
-      "week": 6,
-      "day": "sun",
-      "kind": "run",
-      "title": "Long run",
-      "run": {
-        "type": "long",
-        "distance_miles": 4.5,
-        "pace": "11:00"
-      },
-      "notes": "Slow and relaxed. Time on feet matters more than pace.",
-      "steps": "- Long run 4.5mi 12:00/mi-10:30/mi Pace"
-    },
-    {
-      "week": 6,
-      "day": "fri",
-      "kind": "run",
-      "title": "Optional easy run",
-      "run": {
-        "type": "easy",
-        "distance_miles": 2.5,
-        "pace": "11:00"
-      },
-      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
-      "steps": "- Easy 2.5mi 12:00/mi-10:30/mi Pace"
-    },
-    {
-      "week": 7,
-      "day": "wed",
-      "kind": "run",
-      "title": "Easy run with strides",
-      "run": {
-        "type": "easy",
-        "distance_miles": 3,
-        "pace": "11:00"
-      },
-      "notes": "Finish with 6 × 20-second strides, walking back between.",
-      "steps": "- Easy 3mi 12:00/mi-10:30/mi Pace\n\n6x\n- Stride 20s 8:00/mi-7:00/mi Pace\n- Walk back 60s"
+      "steps": "- 5K 5km",
+      "notes": "Run 5K as fast as you can hold evenly; walk if you must. Jog a few minutes first. It saves as a measured 5K and resets every pace in the plan."
     },
     {
       "week": 7,
@@ -336,24 +297,24 @@
       "title": "Easy run",
       "run": {
         "type": "easy",
-        "distance_miles": 3,
-        "pace": "11:00"
+        "minutes": 20,
+        "pace": "{pace:+120}"
       },
-      "notes": "Conversational pace.",
-      "steps": "- Easy 3mi 12:00/mi-10:30/mi Pace"
+      "steps": "- Easy 20m {range:+90..+150}",
+      "notes": "Conversational pace. Walk breaks are fine."
     },
     {
       "week": 7,
-      "day": "sun",
+      "day": "wed",
       "kind": "run",
-      "title": "Long run",
+      "title": "Easy run",
       "run": {
-        "type": "long",
-        "distance_miles": 4.5,
-        "pace": "11:00"
+        "type": "easy",
+        "minutes": 26,
+        "pace": "{pace:+120}"
       },
-      "notes": "Slow and relaxed. Time on feet matters more than pace.",
-      "steps": "- Long run 4.5mi 12:00/mi-10:30/mi Pace"
+      "steps": "- Easy 26m {range:+90..+150}",
+      "notes": "Conversational pace."
     },
     {
       "week": 7,
@@ -362,24 +323,24 @@
       "title": "Optional easy run",
       "run": {
         "type": "easy",
-        "distance_miles": 2.5,
-        "pace": "11:00"
+        "minutes": 20,
+        "pace": "{pace:+120}"
       },
-      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
-      "steps": "- Easy 2.5mi 12:00/mi-10:30/mi Pace"
+      "steps": "- Easy 20m {range:+90..+150}",
+      "notes": "Optional fourth run. Skip it if your legs are heavy."
     },
     {
-      "week": 8,
-      "day": "wed",
+      "week": 7,
+      "day": "sun",
       "kind": "run",
-      "title": "Easy run with strides",
+      "title": "Long run",
       "run": {
-        "type": "easy",
-        "distance_miles": 2,
-        "pace": "11:00"
+        "type": "long",
+        "minutes": 35,
+        "pace": "{pace:+130}"
       },
-      "notes": "Finish with 6 × 20-second strides, walking back between.",
-      "steps": "- Easy 2mi 12:00/mi-10:30/mi Pace\n\n6x\n- Stride 20s 8:00/mi-7:00/mi Pace\n- Walk back 60s"
+      "steps": "- Long run 35m {range:+100..+165}",
+      "notes": "Slow and relaxed. Walk breaks are fine."
     },
     {
       "week": 8,
@@ -388,11 +349,37 @@
       "title": "Easy run",
       "run": {
         "type": "easy",
-        "distance_miles": 2,
-        "pace": "11:00"
+        "minutes": 17,
+        "pace": "{pace:+120}"
       },
-      "notes": "Conversational pace.",
-      "steps": "- Easy 2mi 12:00/mi-10:30/mi Pace"
+      "steps": "- Easy 17m {range:+90..+150}",
+      "notes": "Conversational pace. Walk breaks are fine."
+    },
+    {
+      "week": 8,
+      "day": "wed",
+      "kind": "run",
+      "title": "Easy run",
+      "run": {
+        "type": "easy",
+        "minutes": 20,
+        "pace": "{pace:+120}"
+      },
+      "steps": "- Easy 20m {range:+90..+150}",
+      "notes": "Conversational pace."
+    },
+    {
+      "week": 8,
+      "day": "fri",
+      "kind": "run",
+      "title": "Optional easy run",
+      "run": {
+        "type": "easy",
+        "minutes": 15,
+        "pace": "{pace:+120}"
+      },
+      "steps": "- Easy 15m {range:+90..+150}",
+      "notes": "Optional fourth run. Skip it if your legs are heavy."
     },
     {
       "week": 8,
@@ -401,37 +388,11 @@
       "title": "Long run (lighter week)",
       "run": {
         "type": "long",
-        "distance_miles": 3.5,
-        "pace": "11:00"
+        "minutes": 29,
+        "pace": "{pace:+130}"
       },
-      "notes": "Slow and relaxed. Time on feet matters more than pace.",
-      "steps": "- Long run 3.5mi 12:00/mi-10:30/mi Pace"
-    },
-    {
-      "week": 8,
-      "day": "fri",
-      "kind": "run",
-      "title": "Optional easy run",
-      "run": {
-        "type": "easy",
-        "distance_miles": 2.5,
-        "pace": "11:00"
-      },
-      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
-      "steps": "- Easy 2.5mi 12:00/mi-10:30/mi Pace"
-    },
-    {
-      "week": 9,
-      "day": "wed",
-      "kind": "run",
-      "title": "Easy run with strides",
-      "run": {
-        "type": "easy",
-        "distance_miles": 3,
-        "pace": "11:00"
-      },
-      "notes": "Finish with 6 × 20-second strides, walking back between.",
-      "steps": "- Easy 3mi 12:00/mi-10:30/mi Pace\n\n6x\n- Stride 20s 8:00/mi-7:00/mi Pace\n- Walk back 60s"
+      "steps": "- Long run 29m {range:+100..+165}",
+      "notes": "Slow and relaxed. Walk breaks are fine."
     },
     {
       "week": 9,
@@ -440,11 +401,37 @@
       "title": "Easy run",
       "run": {
         "type": "easy",
-        "distance_miles": 3,
-        "pace": "11:00"
+        "minutes": 24,
+        "pace": "{pace:+120}"
       },
-      "notes": "Conversational pace.",
-      "steps": "- Easy 3mi 12:00/mi-10:30/mi Pace"
+      "steps": "- Easy 24m {range:+90..+150}",
+      "notes": "Conversational pace. Walk breaks are fine."
+    },
+    {
+      "week": 9,
+      "day": "wed",
+      "kind": "run",
+      "title": "Easy run with strides",
+      "run": {
+        "type": "easy",
+        "minutes": 27,
+        "pace": "{pace:+120}"
+      },
+      "steps": "- Easy 22m {range:+90..+150}\n\n4x\n- Stride 20s\n- Walk 60s",
+      "notes": "Finish with 4 relaxed 20-second strides: quick and smooth, not a sprint."
+    },
+    {
+      "week": 9,
+      "day": "fri",
+      "kind": "run",
+      "title": "Optional easy run",
+      "run": {
+        "type": "easy",
+        "minutes": 20,
+        "pace": "{pace:+120}"
+      },
+      "steps": "- Easy 20m {range:+90..+150}",
+      "notes": "Optional fourth run. Skip it if your legs are heavy."
     },
     {
       "week": 9,
@@ -453,37 +440,11 @@
       "title": "Long run",
       "run": {
         "type": "long",
-        "distance_miles": 4.5,
-        "pace": "11:00"
+        "minutes": 41,
+        "pace": "{pace:+130}"
       },
-      "notes": "Slow and relaxed. Time on feet matters more than pace.",
-      "steps": "- Long run 4.5mi 12:00/mi-10:30/mi Pace"
-    },
-    {
-      "week": 9,
-      "day": "fri",
-      "kind": "run",
-      "title": "Optional easy run",
-      "run": {
-        "type": "easy",
-        "distance_miles": 2.5,
-        "pace": "11:00"
-      },
-      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
-      "steps": "- Easy 2.5mi 12:00/mi-10:30/mi Pace"
-    },
-    {
-      "week": 10,
-      "day": "wed",
-      "kind": "run",
-      "title": "Easy run with strides",
-      "run": {
-        "type": "easy",
-        "distance_miles": 3,
-        "pace": "11:00"
-      },
-      "notes": "Finish with 6 × 20-second strides, walking back between.",
-      "steps": "- Easy 3mi 12:00/mi-10:30/mi Pace\n\n6x\n- Stride 20s 8:00/mi-7:00/mi Pace\n- Walk back 60s"
+      "steps": "- Long run 41m {range:+100..+165}",
+      "notes": "Slow and relaxed. Walk breaks are fine."
     },
     {
       "week": 10,
@@ -492,24 +453,24 @@
       "title": "Easy run",
       "run": {
         "type": "easy",
-        "distance_miles": 3,
-        "pace": "11:00"
+        "minutes": 26,
+        "pace": "{pace:+120}"
       },
-      "notes": "Conversational pace.",
-      "steps": "- Easy 3mi 12:00/mi-10:30/mi Pace"
+      "steps": "- Easy 26m {range:+90..+150}",
+      "notes": "Conversational pace. Walk breaks are fine."
     },
     {
       "week": 10,
-      "day": "sun",
+      "day": "wed",
       "kind": "run",
-      "title": "Long run",
+      "title": "Easy run with strides",
       "run": {
-        "type": "long",
-        "distance_miles": 5,
-        "pace": "11:00"
+        "type": "easy",
+        "minutes": 28,
+        "pace": "{pace:+120}"
       },
-      "notes": "Slow and relaxed. Time on feet matters more than pace.",
-      "steps": "- Long run 5mi 12:00/mi-10:30/mi Pace"
+      "steps": "- Easy 23m {range:+90..+150}\n\n4x\n- Stride 20s\n- Walk 60s",
+      "notes": "Finish with 4 relaxed 20-second strides: quick and smooth, not a sprint."
     },
     {
       "week": 10,
@@ -518,24 +479,24 @@
       "title": "Optional easy run",
       "run": {
         "type": "easy",
-        "distance_miles": 2.5,
-        "pace": "11:00"
+        "minutes": 20,
+        "pace": "{pace:+120}"
       },
-      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
-      "steps": "- Easy 2.5mi 12:00/mi-10:30/mi Pace"
+      "steps": "- Easy 20m {range:+90..+150}",
+      "notes": "Optional fourth run. Skip it if your legs are heavy."
     },
     {
-      "week": 11,
-      "day": "wed",
+      "week": 10,
+      "day": "sun",
       "kind": "run",
-      "title": "Easy run with strides",
+      "title": "Long run",
       "run": {
-        "type": "easy",
-        "distance_miles": 3,
-        "pace": "11:00"
+        "type": "long",
+        "minutes": 44,
+        "pace": "{pace:+130}"
       },
-      "notes": "Finish with 6 × 20-second strides, walking back between.",
-      "steps": "- Easy 3mi 12:00/mi-10:30/mi Pace\n\n6x\n- Stride 20s 8:00/mi-7:00/mi Pace\n- Walk back 60s"
+      "steps": "- Long run 44m {range:+100..+165}",
+      "notes": "Slow and relaxed. Walk breaks are fine."
     },
     {
       "week": 11,
@@ -544,24 +505,24 @@
       "title": "Easy run",
       "run": {
         "type": "easy",
-        "distance_miles": 3,
-        "pace": "11:00"
+        "minutes": 28,
+        "pace": "{pace:+120}"
       },
-      "notes": "Conversational pace.",
-      "steps": "- Easy 3mi 12:00/mi-10:30/mi Pace"
+      "steps": "- Easy 28m {range:+90..+150}",
+      "notes": "Conversational pace. Walk breaks are fine."
     },
     {
       "week": 11,
-      "day": "sun",
+      "day": "wed",
       "kind": "run",
-      "title": "Long run",
+      "title": "Easy run with strides",
       "run": {
-        "type": "long",
-        "distance_miles": 5,
-        "pace": "11:00"
+        "type": "easy",
+        "minutes": 29,
+        "pace": "{pace:+120}"
       },
-      "notes": "Slow and relaxed. Time on feet matters more than pace.",
-      "steps": "- Long run 5mi 12:00/mi-10:30/mi Pace"
+      "steps": "- Easy 24m {range:+90..+150}\n\n4x\n- Stride 20s\n- Walk 60s",
+      "notes": "Finish with 4 relaxed 20-second strides: quick and smooth, not a sprint."
     },
     {
       "week": 11,
@@ -570,24 +531,24 @@
       "title": "Optional easy run",
       "run": {
         "type": "easy",
-        "distance_miles": 2.5,
-        "pace": "11:00"
+        "minutes": 20,
+        "pace": "{pace:+120}"
       },
-      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
-      "steps": "- Easy 2.5mi 12:00/mi-10:30/mi Pace"
+      "steps": "- Easy 20m {range:+90..+150}",
+      "notes": "Optional fourth run. Skip it if your legs are heavy."
     },
     {
-      "week": 12,
-      "day": "wed",
+      "week": 11,
+      "day": "sun",
       "kind": "run",
-      "title": "Easy run with strides",
+      "title": "Long run",
       "run": {
-        "type": "easy",
-        "distance_miles": 2.5,
-        "pace": "11:00"
+        "type": "long",
+        "minutes": 47,
+        "pace": "{pace:+130}"
       },
-      "notes": "Finish with 6 × 20-second strides, walking back between.",
-      "steps": "- Easy 2.5mi 12:00/mi-10:30/mi Pace\n\n6x\n- Stride 20s 8:00/mi-7:00/mi Pace\n- Walk back 60s"
+      "steps": "- Long run 47m {range:+100..+165}",
+      "notes": "Slow and relaxed. Walk breaks are fine."
     },
     {
       "week": 12,
@@ -596,11 +557,37 @@
       "title": "Easy run",
       "run": {
         "type": "easy",
-        "distance_miles": 2.5,
-        "pace": "11:00"
+        "minutes": 23,
+        "pace": "{pace:+120}"
       },
-      "notes": "Conversational pace.",
-      "steps": "- Easy 2.5mi 12:00/mi-10:30/mi Pace"
+      "steps": "- Easy 23m {range:+90..+150}",
+      "notes": "Conversational pace. Walk breaks are fine."
+    },
+    {
+      "week": 12,
+      "day": "wed",
+      "kind": "run",
+      "title": "Easy run with strides",
+      "run": {
+        "type": "easy",
+        "minutes": 24,
+        "pace": "{pace:+120}"
+      },
+      "steps": "- Easy 19m {range:+90..+150}\n\n4x\n- Stride 20s\n- Walk 60s",
+      "notes": "Finish with 4 relaxed 20-second strides: quick and smooth, not a sprint."
+    },
+    {
+      "week": 12,
+      "day": "fri",
+      "kind": "run",
+      "title": "Optional easy run",
+      "run": {
+        "type": "easy",
+        "minutes": 15,
+        "pace": "{pace:+120}"
+      },
+      "steps": "- Easy 15m {range:+90..+150}",
+      "notes": "Optional fourth run. Skip it if your legs are heavy."
     },
     {
       "week": 12,
@@ -609,37 +596,11 @@
       "title": "Long run (lighter week)",
       "run": {
         "type": "long",
-        "distance_miles": 4,
-        "pace": "11:00"
+        "minutes": 38,
+        "pace": "{pace:+130}"
       },
-      "notes": "Slow and relaxed. Time on feet matters more than pace.",
-      "steps": "- Long run 4mi 12:00/mi-10:30/mi Pace"
-    },
-    {
-      "week": 12,
-      "day": "fri",
-      "kind": "run",
-      "title": "Optional easy run",
-      "run": {
-        "type": "easy",
-        "distance_miles": 2.5,
-        "pace": "11:00"
-      },
-      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
-      "steps": "- Easy 2.5mi 12:00/mi-10:30/mi Pace"
-    },
-    {
-      "week": 13,
-      "day": "wed",
-      "kind": "run",
-      "title": "Easy run with strides",
-      "run": {
-        "type": "easy",
-        "distance_miles": 2.5,
-        "pace": "10:40"
-      },
-      "notes": "Finish with 4 × 20-second relaxed strides. Sunday is a 5K time trial.",
-      "steps": "- Easy 2.5mi 11:40/mi-10:10/mi Pace\n\n4x\n- Stride 20s 8:00/mi-7:00/mi Pace\n- Walk back 60s"
+      "steps": "- Long run 38m {range:+100..+165}",
+      "notes": "Slow and relaxed. Walk breaks are fine."
     },
     {
       "week": 13,
@@ -648,11 +609,37 @@
       "title": "Easy run",
       "run": {
         "type": "easy",
-        "distance_miles": 2.5,
-        "pace": "10:40"
+        "minutes": 30,
+        "pace": "{pace:+120}"
       },
-      "notes": "Conversational pace.",
-      "steps": "- Easy 2.5mi 11:40/mi-10:10/mi Pace"
+      "steps": "- Easy 30m {range:+90..+150}",
+      "notes": "Conversational pace. Walk breaks are fine."
+    },
+    {
+      "week": 13,
+      "day": "wed",
+      "kind": "run",
+      "title": "Tempo intervals",
+      "run": {
+        "type": "tempo",
+        "minutes": 24,
+        "pace": "{pace:+30}"
+      },
+      "steps": "2x\n- Tempo 5m {range:+20..+45}\n- Easy 2m {range:+90..+150}\n\n- Easy 10m {range:+90..+150}",
+      "notes": "2 × 5 minutes comfortably hard with 2 minutes easy between, then 10 minutes easy. Jog a few minutes before the first rep."
+    },
+    {
+      "week": 13,
+      "day": "fri",
+      "kind": "run",
+      "title": "Optional easy run",
+      "run": {
+        "type": "easy",
+        "minutes": 25,
+        "pace": "{pace:+120}"
+      },
+      "steps": "- Easy 25m {range:+90..+150}",
+      "notes": "Optional fourth run. Skip it if your legs are heavy."
     },
     {
       "week": 13,
@@ -663,34 +650,8 @@
         "type": "race",
         "distance_miles": 3.1
       },
-      "notes": "Warm up a mile, then run 5K hard and even. Log it on Running as a measured 5K.",
-      "steps": "- Warmup 1mi 11:40/mi-10:10/mi Pace\n- 5K time trial 5km 9:30/mi-7:50/mi Pace\n- Cooldown 0.5mi 11:40/mi-10:10/mi Pace"
-    },
-    {
-      "week": 13,
-      "day": "fri",
-      "kind": "run",
-      "title": "Optional easy run",
-      "run": {
-        "type": "easy",
-        "distance_miles": 2.5,
-        "pace": "10:40"
-      },
-      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
-      "steps": "- Easy 2.5mi 11:40/mi-10:10/mi Pace"
-    },
-    {
-      "week": 14,
-      "day": "wed",
-      "kind": "run",
-      "title": "Tempo intervals",
-      "run": {
-        "type": "tempo",
-        "distance_miles": 4.5,
-        "pace": "9:10"
-      },
-      "notes": "1 mile easy, then 2 × 8 minutes at 9:10/mi with 2 minutes easy jog between, then easy to finish. Comfortably hard, not racing.",
-      "steps": "- Warmup 1mi 11:40/mi-10:10/mi Pace\n\n2x\n- Tempo 8m 9:20/mi-9:00/mi Pace\n- Recover 2m 11:40/mi-10:10/mi Pace\n\n- Cooldown 1.5mi 11:40/mi-10:10/mi Pace"
+      "steps": "- 5K 5km",
+      "notes": "Run 5K as fast as you can hold evenly; walk if you must. Jog a few minutes first. It saves as a measured 5K and resets every pace in the plan."
     },
     {
       "week": 14,
@@ -699,11 +660,37 @@
       "title": "Easy run",
       "run": {
         "type": "easy",
-        "distance_miles": 3.5,
-        "pace": "10:40"
+        "minutes": 30,
+        "pace": "{pace:+120}"
       },
-      "notes": "Conversational pace.",
-      "steps": "- Easy 3.5mi 11:40/mi-10:10/mi Pace"
+      "steps": "- Easy 30m {range:+90..+150}",
+      "notes": "Conversational pace. Walk breaks are fine."
+    },
+    {
+      "week": 14,
+      "day": "wed",
+      "kind": "run",
+      "title": "Tempo intervals",
+      "run": {
+        "type": "tempo",
+        "minutes": 24,
+        "pace": "{pace:+30}"
+      },
+      "steps": "2x\n- Tempo 5m {range:+20..+45}\n- Easy 2m {range:+90..+150}\n\n- Easy 10m {range:+90..+150}",
+      "notes": "2 × 5 minutes comfortably hard with 2 minutes easy between, then 10 minutes easy. Jog a few minutes before the first rep."
+    },
+    {
+      "week": 14,
+      "day": "fri",
+      "kind": "run",
+      "title": "Optional easy run",
+      "run": {
+        "type": "easy",
+        "minutes": 25,
+        "pace": "{pace:+120}"
+      },
+      "steps": "- Easy 25m {range:+90..+150}",
+      "notes": "Optional fourth run. Skip it if your legs are heavy."
     },
     {
       "week": 14,
@@ -712,37 +699,11 @@
       "title": "Long run",
       "run": {
         "type": "long",
-        "distance_miles": 5.5,
-        "pace": "10:40"
+        "minutes": 52,
+        "pace": "{pace:+130}"
       },
-      "notes": "Slow and relaxed. Time on feet matters more than pace.",
-      "steps": "- Long run 5.5mi 11:40/mi-10:10/mi Pace"
-    },
-    {
-      "week": 14,
-      "day": "fri",
-      "kind": "run",
-      "title": "Optional easy run",
-      "run": {
-        "type": "easy",
-        "distance_miles": 2.5,
-        "pace": "10:40"
-      },
-      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
-      "steps": "- Easy 2.5mi 11:40/mi-10:10/mi Pace"
-    },
-    {
-      "week": 15,
-      "day": "wed",
-      "kind": "run",
-      "title": "Tempo intervals",
-      "run": {
-        "type": "tempo",
-        "distance_miles": 4.5,
-        "pace": "9:10"
-      },
-      "notes": "1 mile easy, then 2 × 8 minutes at 9:10/mi with 2 minutes easy jog between, then easy to finish. Comfortably hard, not racing.",
-      "steps": "- Warmup 1mi 11:40/mi-10:10/mi Pace\n\n2x\n- Tempo 8m 9:20/mi-9:00/mi Pace\n- Recover 2m 11:40/mi-10:10/mi Pace\n\n- Cooldown 1.5mi 11:40/mi-10:10/mi Pace"
+      "steps": "- Long run 52m {range:+100..+165}",
+      "notes": "Slow and relaxed. Walk breaks are fine."
     },
     {
       "week": 15,
@@ -751,11 +712,37 @@
       "title": "Easy run",
       "run": {
         "type": "easy",
-        "distance_miles": 3.5,
-        "pace": "10:40"
+        "minutes": 31,
+        "pace": "{pace:+120}"
       },
-      "notes": "Conversational pace.",
-      "steps": "- Easy 3.5mi 11:40/mi-10:10/mi Pace"
+      "steps": "- Easy 31m {range:+90..+150}",
+      "notes": "Conversational pace. Walk breaks are fine."
+    },
+    {
+      "week": 15,
+      "day": "wed",
+      "kind": "run",
+      "title": "Tempo intervals",
+      "run": {
+        "type": "tempo",
+        "minutes": 24,
+        "pace": "{pace:+30}"
+      },
+      "steps": "2x\n- Tempo 5m {range:+20..+45}\n- Easy 2m {range:+90..+150}\n\n- Easy 10m {range:+90..+150}",
+      "notes": "2 × 5 minutes comfortably hard with 2 minutes easy between, then 10 minutes easy. Jog a few minutes before the first rep."
+    },
+    {
+      "week": 15,
+      "day": "fri",
+      "kind": "run",
+      "title": "Optional easy run",
+      "run": {
+        "type": "easy",
+        "minutes": 25,
+        "pace": "{pace:+120}"
+      },
+      "steps": "- Easy 25m {range:+90..+150}",
+      "notes": "Optional fourth run. Skip it if your legs are heavy."
     },
     {
       "week": 15,
@@ -764,37 +751,11 @@
       "title": "Long run",
       "run": {
         "type": "long",
-        "distance_miles": 5.5,
-        "pace": "10:40"
+        "minutes": 54,
+        "pace": "{pace:+130}"
       },
-      "notes": "Slow and relaxed. Time on feet matters more than pace.",
-      "steps": "- Long run 5.5mi 11:40/mi-10:10/mi Pace"
-    },
-    {
-      "week": 15,
-      "day": "fri",
-      "kind": "run",
-      "title": "Optional easy run",
-      "run": {
-        "type": "easy",
-        "distance_miles": 2.5,
-        "pace": "10:40"
-      },
-      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
-      "steps": "- Easy 2.5mi 11:40/mi-10:10/mi Pace"
-    },
-    {
-      "week": 16,
-      "day": "wed",
-      "kind": "run",
-      "title": "Tempo intervals",
-      "run": {
-        "type": "tempo",
-        "distance_miles": 3.5,
-        "pace": "9:10"
-      },
-      "notes": "1 mile easy, then 2 × 8 minutes at 9:10/mi with 2 minutes easy jog between, then easy to finish. Comfortably hard, not racing.",
-      "steps": "- Warmup 1mi 11:40/mi-10:10/mi Pace\n\n2x\n- Tempo 8m 9:20/mi-9:00/mi Pace\n- Recover 2m 11:40/mi-10:10/mi Pace\n\n- Cooldown 0.5mi 11:40/mi-10:10/mi Pace"
+      "steps": "- Long run 54m {range:+100..+165}",
+      "notes": "Slow and relaxed. Walk breaks are fine."
     },
     {
       "week": 16,
@@ -803,11 +764,37 @@
       "title": "Easy run",
       "run": {
         "type": "easy",
-        "distance_miles": 2.5,
-        "pace": "10:40"
+        "minutes": 23,
+        "pace": "{pace:+120}"
       },
-      "notes": "Conversational pace.",
-      "steps": "- Easy 2.5mi 11:40/mi-10:10/mi Pace"
+      "steps": "- Easy 23m {range:+90..+150}",
+      "notes": "Conversational pace. Walk breaks are fine."
+    },
+    {
+      "week": 16,
+      "day": "wed",
+      "kind": "run",
+      "title": "Tempo intervals",
+      "run": {
+        "type": "tempo",
+        "minutes": 22,
+        "pace": "{pace:+30}"
+      },
+      "steps": "2x\n- Tempo 5m {range:+20..+45}\n- Easy 2m {range:+90..+150}\n\n- Easy 8m {range:+90..+150}",
+      "notes": "2 × 5 minutes comfortably hard with 2 minutes easy between, then 8 minutes easy. Jog a few minutes before the first rep."
+    },
+    {
+      "week": 16,
+      "day": "fri",
+      "kind": "run",
+      "title": "Optional easy run",
+      "run": {
+        "type": "easy",
+        "minutes": 19,
+        "pace": "{pace:+120}"
+      },
+      "steps": "- Easy 19m {range:+90..+150}",
+      "notes": "Optional fourth run. Skip it if your legs are heavy."
     },
     {
       "week": 16,
@@ -816,37 +803,11 @@
       "title": "Long run (lighter week)",
       "run": {
         "type": "long",
-        "distance_miles": 4.5,
-        "pace": "10:40"
+        "minutes": 42,
+        "pace": "{pace:+130}"
       },
-      "notes": "Slow and relaxed. Time on feet matters more than pace.",
-      "steps": "- Long run 4.5mi 11:40/mi-10:10/mi Pace"
-    },
-    {
-      "week": 16,
-      "day": "fri",
-      "kind": "run",
-      "title": "Optional easy run",
-      "run": {
-        "type": "easy",
-        "distance_miles": 3,
-        "pace": "10:40"
-      },
-      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
-      "steps": "- Easy 3mi 11:40/mi-10:10/mi Pace"
-    },
-    {
-      "week": 17,
-      "day": "wed",
-      "kind": "run",
-      "title": "Tempo intervals",
-      "run": {
-        "type": "tempo",
-        "distance_miles": 4.5,
-        "pace": "9:10"
-      },
-      "notes": "1 mile easy, then 3 × 8 minutes at 9:10/mi with 2 minutes easy jog between, then easy to finish. Comfortably hard, not racing.",
-      "steps": "- Warmup 1mi 11:40/mi-10:10/mi Pace\n\n3x\n- Tempo 8m 9:20/mi-9:00/mi Pace\n- Recover 2m 11:40/mi-10:10/mi Pace\n\n- Cooldown 0.5mi 11:40/mi-10:10/mi Pace"
+      "steps": "- Long run 42m {range:+100..+165}",
+      "notes": "Slow and relaxed. Walk breaks are fine."
     },
     {
       "week": 17,
@@ -855,11 +816,37 @@
       "title": "Easy run",
       "run": {
         "type": "easy",
-        "distance_miles": 3.5,
-        "pace": "10:40"
+        "minutes": 32,
+        "pace": "{pace:+120}"
       },
-      "notes": "Conversational pace.",
-      "steps": "- Easy 3.5mi 11:40/mi-10:10/mi Pace"
+      "steps": "- Easy 32m {range:+90..+150}",
+      "notes": "Conversational pace. Walk breaks are fine."
+    },
+    {
+      "week": 17,
+      "day": "wed",
+      "kind": "run",
+      "title": "Tempo intervals",
+      "run": {
+        "type": "tempo",
+        "minutes": 31,
+        "pace": "{pace:+30}"
+      },
+      "steps": "3x\n- Tempo 5m {range:+20..+45}\n- Easy 2m {range:+90..+150}\n\n- Easy 10m {range:+90..+150}",
+      "notes": "3 × 5 minutes comfortably hard with 2 minutes easy between, then 10 minutes easy. Jog a few minutes before the first rep."
+    },
+    {
+      "week": 17,
+      "day": "fri",
+      "kind": "run",
+      "title": "Optional easy run",
+      "run": {
+        "type": "easy",
+        "minutes": 25,
+        "pace": "{pace:+120}"
+      },
+      "steps": "- Easy 25m {range:+90..+150}",
+      "notes": "Optional fourth run. Skip it if your legs are heavy."
     },
     {
       "week": 17,
@@ -868,37 +855,11 @@
       "title": "Long run",
       "run": {
         "type": "long",
-        "distance_miles": 6,
-        "pace": "10:40"
+        "minutes": 58,
+        "pace": "{pace:+130}"
       },
-      "notes": "Slow and relaxed. Time on feet matters more than pace.",
-      "steps": "- Long run 6mi 11:40/mi-10:10/mi Pace"
-    },
-    {
-      "week": 17,
-      "day": "fri",
-      "kind": "run",
-      "title": "Optional easy run",
-      "run": {
-        "type": "easy",
-        "distance_miles": 3,
-        "pace": "10:40"
-      },
-      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
-      "steps": "- Easy 3mi 11:40/mi-10:10/mi Pace"
-    },
-    {
-      "week": 18,
-      "day": "wed",
-      "kind": "run",
-      "title": "Tempo intervals",
-      "run": {
-        "type": "tempo",
-        "distance_miles": 4.5,
-        "pace": "9:10"
-      },
-      "notes": "1 mile easy, then 3 × 8 minutes at 9:10/mi with 2 minutes easy jog between, then easy to finish. Comfortably hard, not racing.",
-      "steps": "- Warmup 1mi 11:40/mi-10:10/mi Pace\n\n3x\n- Tempo 8m 9:20/mi-9:00/mi Pace\n- Recover 2m 11:40/mi-10:10/mi Pace\n\n- Cooldown 0.5mi 11:40/mi-10:10/mi Pace"
+      "steps": "- Long run 58m {range:+100..+165}",
+      "notes": "Slow and relaxed. Walk breaks are fine."
     },
     {
       "week": 18,
@@ -907,11 +868,37 @@
       "title": "Easy run",
       "run": {
         "type": "easy",
-        "distance_miles": 3.5,
-        "pace": "10:40"
+        "minutes": 32,
+        "pace": "{pace:+120}"
       },
-      "notes": "Conversational pace.",
-      "steps": "- Easy 3.5mi 11:40/mi-10:10/mi Pace"
+      "steps": "- Easy 32m {range:+90..+150}",
+      "notes": "Conversational pace. Walk breaks are fine."
+    },
+    {
+      "week": 18,
+      "day": "wed",
+      "kind": "run",
+      "title": "Tempo intervals",
+      "run": {
+        "type": "tempo",
+        "minutes": 31,
+        "pace": "{pace:+30}"
+      },
+      "steps": "3x\n- Tempo 5m {range:+20..+45}\n- Easy 2m {range:+90..+150}\n\n- Easy 10m {range:+90..+150}",
+      "notes": "3 × 5 minutes comfortably hard with 2 minutes easy between, then 10 minutes easy. Jog a few minutes before the first rep."
+    },
+    {
+      "week": 18,
+      "day": "fri",
+      "kind": "run",
+      "title": "Optional easy run",
+      "run": {
+        "type": "easy",
+        "minutes": 25,
+        "pace": "{pace:+120}"
+      },
+      "steps": "- Easy 25m {range:+90..+150}",
+      "notes": "Optional fourth run. Skip it if your legs are heavy."
     },
     {
       "week": 18,
@@ -920,37 +907,11 @@
       "title": "Long run",
       "run": {
         "type": "long",
-        "distance_miles": 6,
-        "pace": "10:40"
+        "minutes": 60,
+        "pace": "{pace:+130}"
       },
-      "notes": "Slow and relaxed. Time on feet matters more than pace.",
-      "steps": "- Long run 6mi 11:40/mi-10:10/mi Pace"
-    },
-    {
-      "week": 18,
-      "day": "fri",
-      "kind": "run",
-      "title": "Optional easy run",
-      "run": {
-        "type": "easy",
-        "distance_miles": 3,
-        "pace": "10:40"
-      },
-      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
-      "steps": "- Easy 3mi 11:40/mi-10:10/mi Pace"
-    },
-    {
-      "week": 19,
-      "day": "wed",
-      "kind": "run",
-      "title": "Tempo intervals",
-      "run": {
-        "type": "tempo",
-        "distance_miles": 4.5,
-        "pace": "9:10"
-      },
-      "notes": "1 mile easy, then 3 × 8 minutes at 9:10/mi with 2 minutes easy jog between, then easy to finish. Comfortably hard, not racing.",
-      "steps": "- Warmup 1mi 11:40/mi-10:10/mi Pace\n\n3x\n- Tempo 8m 9:20/mi-9:00/mi Pace\n- Recover 2m 11:40/mi-10:10/mi Pace\n\n- Cooldown 0.5mi 11:40/mi-10:10/mi Pace"
+      "steps": "- Long run 60m {range:+100..+165}",
+      "notes": "Slow and relaxed. Walk breaks are fine."
     },
     {
       "week": 19,
@@ -959,11 +920,37 @@
       "title": "Easy run",
       "run": {
         "type": "easy",
-        "distance_miles": 3.5,
-        "pace": "10:40"
+        "minutes": 33,
+        "pace": "{pace:+120}"
       },
-      "notes": "Conversational pace.",
-      "steps": "- Easy 3.5mi 11:40/mi-10:10/mi Pace"
+      "steps": "- Easy 33m {range:+90..+150}",
+      "notes": "Conversational pace. Walk breaks are fine."
+    },
+    {
+      "week": 19,
+      "day": "wed",
+      "kind": "run",
+      "title": "Tempo intervals",
+      "run": {
+        "type": "tempo",
+        "minutes": 31,
+        "pace": "{pace:+30}"
+      },
+      "steps": "3x\n- Tempo 5m {range:+20..+45}\n- Easy 2m {range:+90..+150}\n\n- Easy 10m {range:+90..+150}",
+      "notes": "3 × 5 minutes comfortably hard with 2 minutes easy between, then 10 minutes easy. Jog a few minutes before the first rep."
+    },
+    {
+      "week": 19,
+      "day": "fri",
+      "kind": "run",
+      "title": "Optional easy run",
+      "run": {
+        "type": "easy",
+        "minutes": 25,
+        "pace": "{pace:+120}"
+      },
+      "steps": "- Easy 25m {range:+90..+150}",
+      "notes": "Optional fourth run. Skip it if your legs are heavy."
     },
     {
       "week": 19,
@@ -972,37 +959,11 @@
       "title": "Long run",
       "run": {
         "type": "long",
-        "distance_miles": 6,
-        "pace": "10:40"
+        "minutes": 62,
+        "pace": "{pace:+130}"
       },
-      "notes": "Slow and relaxed. Time on feet matters more than pace.",
-      "steps": "- Long run 6mi 11:40/mi-10:10/mi Pace"
-    },
-    {
-      "week": 19,
-      "day": "fri",
-      "kind": "run",
-      "title": "Optional easy run",
-      "run": {
-        "type": "easy",
-        "distance_miles": 3,
-        "pace": "10:40"
-      },
-      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
-      "steps": "- Easy 3mi 11:40/mi-10:10/mi Pace"
-    },
-    {
-      "week": 20,
-      "day": "wed",
-      "kind": "run",
-      "title": "Tempo intervals",
-      "run": {
-        "type": "tempo",
-        "distance_miles": 3.5,
-        "pace": "8:50"
-      },
-      "notes": "1 mile easy, then 2 × 8 minutes at 8:50/mi with 2 minutes easy jog between, then easy to finish. Comfortably hard, not racing.",
-      "steps": "- Warmup 1mi 11:40/mi-10:10/mi Pace\n\n2x\n- Tempo 8m 9:00/mi-8:40/mi Pace\n- Recover 2m 11:40/mi-10:10/mi Pace\n\n- Cooldown 0.5mi 11:40/mi-10:10/mi Pace"
+      "steps": "- Long run 62m {range:+100..+165}",
+      "notes": "Slow and relaxed. Walk breaks are fine."
     },
     {
       "week": 20,
@@ -1011,258 +972,257 @@
       "title": "Easy run",
       "run": {
         "type": "easy",
-        "distance_miles": 2.5,
-        "pace": "10:40"
+        "minutes": 33,
+        "pace": "{pace:+120}"
       },
-      "notes": "Conversational pace.",
-      "steps": "- Easy 2.5mi 11:40/mi-10:10/mi Pace"
+      "steps": "- Easy 33m {range:+90..+150}",
+      "notes": "Conversational pace. Walk breaks are fine."
     },
     {
       "week": 20,
+      "day": "wed",
+      "kind": "run",
+      "title": "Tempo intervals",
+      "run": {
+        "type": "tempo",
+        "minutes": 34,
+        "pace": "{pace:+30}"
+      },
+      "steps": "3x\n- Tempo 6m {range:+20..+45}\n- Easy 2m {range:+90..+150}\n\n- Easy 10m {range:+90..+150}",
+      "notes": "3 × 6 minutes comfortably hard with 2 minutes easy between, then 10 minutes easy. Jog a few minutes before the first rep."
+    },
+    {
+      "week": 20,
+      "day": "fri",
+      "kind": "run",
+      "title": "Optional easy run",
+      "run": {
+        "type": "easy",
+        "minutes": 25,
+        "pace": "{pace:+120}"
+      },
+      "steps": "- Easy 25m {range:+90..+150}",
+      "notes": "Optional fourth run. Skip it if your legs are heavy."
+    },
+    {
+      "week": 20,
+      "day": "sun",
+      "kind": "run",
+      "title": "5K time trial",
+      "run": {
+        "type": "race",
+        "distance_miles": 3.1
+      },
+      "steps": "- 5K 5km",
+      "notes": "Run 5K as fast as you can hold evenly; walk if you must. Jog a few minutes first. It saves as a measured 5K and resets every pace in the plan."
+    },
+    {
+      "week": 21,
+      "day": "mon",
+      "kind": "run",
+      "title": "Easy run",
+      "run": {
+        "type": "easy",
+        "minutes": 34,
+        "pace": "{pace:+120}"
+      },
+      "steps": "- Easy 34m {range:+90..+150}",
+      "notes": "Conversational pace. Walk breaks are fine."
+    },
+    {
+      "week": 21,
+      "day": "wed",
+      "kind": "run",
+      "title": "Tempo intervals",
+      "run": {
+        "type": "tempo",
+        "minutes": 42,
+        "pace": "{pace:+30}"
+      },
+      "steps": "4x\n- Tempo 6m {range:+20..+45}\n- Easy 2m {range:+90..+150}\n\n- Easy 10m {range:+90..+150}",
+      "notes": "4 × 6 minutes comfortably hard with 2 minutes easy between, then 10 minutes easy. Jog a few minutes before the first rep."
+    },
+    {
+      "week": 21,
+      "day": "fri",
+      "kind": "run",
+      "title": "Optional easy run",
+      "run": {
+        "type": "easy",
+        "minutes": 25,
+        "pace": "{pace:+120}"
+      },
+      "steps": "- Easy 25m {range:+90..+150}",
+      "notes": "Optional fourth run. Skip it if your legs are heavy."
+    },
+    {
+      "week": 21,
+      "day": "sun",
+      "kind": "run",
+      "title": "Long run",
+      "run": {
+        "type": "long",
+        "minutes": 66,
+        "pace": "{pace:+130}"
+      },
+      "steps": "- Long run 66m {range:+100..+165}",
+      "notes": "Slow and relaxed. Walk breaks are fine."
+    },
+    {
+      "week": 22,
+      "day": "mon",
+      "kind": "run",
+      "title": "Easy run",
+      "run": {
+        "type": "easy",
+        "minutes": 34,
+        "pace": "{pace:+120}"
+      },
+      "steps": "- Easy 34m {range:+90..+150}",
+      "notes": "Conversational pace. Walk breaks are fine."
+    },
+    {
+      "week": 22,
+      "day": "wed",
+      "kind": "run",
+      "title": "Tempo intervals",
+      "run": {
+        "type": "tempo",
+        "minutes": 42,
+        "pace": "{pace:+30}"
+      },
+      "steps": "4x\n- Tempo 6m {range:+20..+45}\n- Easy 2m {range:+90..+150}\n\n- Easy 10m {range:+90..+150}",
+      "notes": "4 × 6 minutes comfortably hard with 2 minutes easy between, then 10 minutes easy. Jog a few minutes before the first rep."
+    },
+    {
+      "week": 22,
+      "day": "fri",
+      "kind": "run",
+      "title": "Optional easy run",
+      "run": {
+        "type": "easy",
+        "minutes": 25,
+        "pace": "{pace:+120}"
+      },
+      "steps": "- Easy 25m {range:+90..+150}",
+      "notes": "Optional fourth run. Skip it if your legs are heavy."
+    },
+    {
+      "week": 22,
+      "day": "sun",
+      "kind": "run",
+      "title": "Long run",
+      "run": {
+        "type": "long",
+        "minutes": 68,
+        "pace": "{pace:+130}"
+      },
+      "steps": "- Long run 68m {range:+100..+165}",
+      "notes": "Slow and relaxed. Walk breaks are fine."
+    },
+    {
+      "week": 23,
+      "day": "mon",
+      "kind": "run",
+      "title": "Easy run",
+      "run": {
+        "type": "easy",
+        "minutes": 35,
+        "pace": "{pace:+120}"
+      },
+      "steps": "- Easy 35m {range:+90..+150}",
+      "notes": "Conversational pace. Walk breaks are fine."
+    },
+    {
+      "week": 23,
+      "day": "wed",
+      "kind": "run",
+      "title": "Tempo intervals",
+      "run": {
+        "type": "tempo",
+        "minutes": 42,
+        "pace": "{pace:+30}"
+      },
+      "steps": "4x\n- Tempo 6m {range:+20..+45}\n- Easy 2m {range:+90..+150}\n\n- Easy 10m {range:+90..+150}",
+      "notes": "4 × 6 minutes comfortably hard with 2 minutes easy between, then 10 minutes easy. Jog a few minutes before the first rep."
+    },
+    {
+      "week": 23,
+      "day": "fri",
+      "kind": "run",
+      "title": "Optional easy run",
+      "run": {
+        "type": "easy",
+        "minutes": 25,
+        "pace": "{pace:+120}"
+      },
+      "steps": "- Easy 25m {range:+90..+150}",
+      "notes": "Optional fourth run. Skip it if your legs are heavy."
+    },
+    {
+      "week": 23,
+      "day": "sun",
+      "kind": "run",
+      "title": "Long run",
+      "run": {
+        "type": "long",
+        "minutes": 70,
+        "pace": "{pace:+130}"
+      },
+      "steps": "- Long run 70m {range:+100..+165}",
+      "notes": "Slow and relaxed. Walk breaks are fine."
+    },
+    {
+      "week": 24,
+      "day": "mon",
+      "kind": "run",
+      "title": "Easy run",
+      "run": {
+        "type": "easy",
+        "minutes": 26,
+        "pace": "{pace:+120}"
+      },
+      "steps": "- Easy 26m {range:+90..+150}",
+      "notes": "Conversational pace. Walk breaks are fine."
+    },
+    {
+      "week": 24,
+      "day": "wed",
+      "kind": "run",
+      "title": "Tempo intervals",
+      "run": {
+        "type": "tempo",
+        "minutes": 24,
+        "pace": "{pace:+30}"
+      },
+      "steps": "2x\n- Tempo 6m {range:+20..+45}\n- Easy 2m {range:+90..+150}\n\n- Easy 8m {range:+90..+150}",
+      "notes": "2 × 6 minutes comfortably hard with 2 minutes easy between, then 8 minutes easy. Jog a few minutes before the first rep."
+    },
+    {
+      "week": 24,
+      "day": "fri",
+      "kind": "run",
+      "title": "Optional easy run",
+      "run": {
+        "type": "easy",
+        "minutes": 19,
+        "pace": "{pace:+120}"
+      },
+      "steps": "- Easy 19m {range:+90..+150}",
+      "notes": "Optional fourth run. Skip it if your legs are heavy."
+    },
+    {
+      "week": 24,
       "day": "sun",
       "kind": "run",
       "title": "Long run (lighter week)",
       "run": {
         "type": "long",
-        "distance_miles": 5,
-        "pace": "10:40"
+        "minutes": 53,
+        "pace": "{pace:+130}"
       },
-      "notes": "Slow and relaxed. Time on feet matters more than pace.",
-      "steps": "- Long run 5mi 11:40/mi-10:10/mi Pace"
-    },
-    {
-      "week": 20,
-      "day": "fri",
-      "kind": "run",
-      "title": "Optional easy run",
-      "run": {
-        "type": "easy",
-        "distance_miles": 3,
-        "pace": "10:40"
-      },
-      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
-      "steps": "- Easy 3mi 11:40/mi-10:10/mi Pace"
-    },
-    {
-      "week": 21,
-      "day": "wed",
-      "kind": "run",
-      "title": "Tempo intervals",
-      "run": {
-        "type": "tempo",
-        "distance_miles": 4.5,
-        "pace": "8:50"
-      },
-      "notes": "1 mile easy, then 4 × 8 minutes at 8:50/mi with 2 minutes easy jog between, then easy to finish. Comfortably hard, not racing.",
-      "steps": "- Warmup 1mi 11:40/mi-10:10/mi Pace\n\n4x\n- Tempo 8m 9:00/mi-8:40/mi Pace\n- Recover 2m 11:40/mi-10:10/mi Pace\n\n- Cooldown 0.5mi 11:40/mi-10:10/mi Pace"
-    },
-    {
-      "week": 21,
-      "day": "mon",
-      "kind": "run",
-      "title": "Easy run",
-      "run": {
-        "type": "easy",
-        "distance_miles": 3.5,
-        "pace": "10:40"
-      },
-      "notes": "Conversational pace.",
-      "steps": "- Easy 3.5mi 11:40/mi-10:10/mi Pace"
-    },
-    {
-      "week": 21,
-      "day": "sun",
-      "kind": "run",
-      "title": "Long run",
-      "run": {
-        "type": "long",
-        "distance_miles": 6.5,
-        "pace": "10:40"
-      },
-      "notes": "Slow and relaxed. Time on feet matters more than pace.",
-      "steps": "- Long run 6.5mi 11:40/mi-10:10/mi Pace"
-    },
-    {
-      "week": 21,
-      "day": "fri",
-      "kind": "run",
-      "title": "Optional easy run",
-      "run": {
-        "type": "easy",
-        "distance_miles": 3,
-        "pace": "10:40"
-      },
-      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
-      "steps": "- Easy 3mi 11:40/mi-10:10/mi Pace"
-    },
-    {
-      "week": 22,
-      "day": "wed",
-      "kind": "run",
-      "title": "Tempo intervals",
-      "run": {
-        "type": "tempo",
-        "distance_miles": 5,
-        "pace": "8:50"
-      },
-      "notes": "1 mile easy, then 4 × 8 minutes at 8:50/mi with 2 minutes easy jog between, then easy to finish. Comfortably hard, not racing.",
-      "steps": "- Warmup 1mi 11:40/mi-10:10/mi Pace\n\n4x\n- Tempo 8m 9:00/mi-8:40/mi Pace\n- Recover 2m 11:40/mi-10:10/mi Pace\n\n- Cooldown 0.5mi 11:40/mi-10:10/mi Pace"
-    },
-    {
-      "week": 22,
-      "day": "mon",
-      "kind": "run",
-      "title": "Easy run",
-      "run": {
-        "type": "easy",
-        "distance_miles": 4,
-        "pace": "10:40"
-      },
-      "notes": "Conversational pace.",
-      "steps": "- Easy 4mi 11:40/mi-10:10/mi Pace"
-    },
-    {
-      "week": 22,
-      "day": "sun",
-      "kind": "run",
-      "title": "Long run",
-      "run": {
-        "type": "long",
-        "distance_miles": 6.5,
-        "pace": "10:40"
-      },
-      "notes": "Slow and relaxed. Time on feet matters more than pace.",
-      "steps": "- Long run 6.5mi 11:40/mi-10:10/mi Pace"
-    },
-    {
-      "week": 22,
-      "day": "fri",
-      "kind": "run",
-      "title": "Optional easy run",
-      "run": {
-        "type": "easy",
-        "distance_miles": 3,
-        "pace": "10:40"
-      },
-      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
-      "steps": "- Easy 3mi 11:40/mi-10:10/mi Pace"
-    },
-    {
-      "week": 23,
-      "day": "wed",
-      "kind": "run",
-      "title": "Tempo intervals",
-      "run": {
-        "type": "tempo",
-        "distance_miles": 5,
-        "pace": "8:50"
-      },
-      "notes": "1 mile easy, then 4 × 8 minutes at 8:50/mi with 2 minutes easy jog between, then easy to finish. Comfortably hard, not racing.",
-      "steps": "- Warmup 1mi 11:40/mi-10:10/mi Pace\n\n4x\n- Tempo 8m 9:00/mi-8:40/mi Pace\n- Recover 2m 11:40/mi-10:10/mi Pace\n\n- Cooldown 0.5mi 11:40/mi-10:10/mi Pace"
-    },
-    {
-      "week": 23,
-      "day": "mon",
-      "kind": "run",
-      "title": "Easy run",
-      "run": {
-        "type": "easy",
-        "distance_miles": 4,
-        "pace": "10:40"
-      },
-      "notes": "Conversational pace.",
-      "steps": "- Easy 4mi 11:40/mi-10:10/mi Pace"
-    },
-    {
-      "week": 23,
-      "day": "sun",
-      "kind": "run",
-      "title": "Long run",
-      "run": {
-        "type": "long",
-        "distance_miles": 7,
-        "pace": "10:40"
-      },
-      "notes": "Slow and relaxed. Time on feet matters more than pace.",
-      "steps": "- Long run 7mi 11:40/mi-10:10/mi Pace"
-    },
-    {
-      "week": 23,
-      "day": "fri",
-      "kind": "run",
-      "title": "Optional easy run",
-      "run": {
-        "type": "easy",
-        "distance_miles": 3,
-        "pace": "10:40"
-      },
-      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
-      "steps": "- Easy 3mi 11:40/mi-10:10/mi Pace"
-    },
-    {
-      "week": 24,
-      "day": "wed",
-      "kind": "run",
-      "title": "Tempo intervals",
-      "run": {
-        "type": "tempo",
-        "distance_miles": 4,
-        "pace": "8:50"
-      },
-      "notes": "1 mile easy, then 2 × 8 minutes at 8:50/mi with 2 minutes easy jog between, then easy to finish. Comfortably hard, not racing.",
-      "steps": "- Warmup 1mi 11:40/mi-10:10/mi Pace\n\n2x\n- Tempo 8m 9:00/mi-8:40/mi Pace\n- Recover 2m 11:40/mi-10:10/mi Pace\n\n- Cooldown 1mi 11:40/mi-10:10/mi Pace"
-    },
-    {
-      "week": 24,
-      "day": "mon",
-      "kind": "run",
-      "title": "Easy run",
-      "run": {
-        "type": "easy",
-        "distance_miles": 3,
-        "pace": "10:40"
-      },
-      "notes": "Conversational pace.",
-      "steps": "- Easy 3mi 11:40/mi-10:10/mi Pace"
-    },
-    {
-      "week": 24,
-      "day": "sun",
-      "kind": "run",
-      "title": "Long run (lighter week)",
-      "run": {
-        "type": "long",
-        "distance_miles": 5,
-        "pace": "10:40"
-      },
-      "notes": "Slow and relaxed. Time on feet matters more than pace.",
-      "steps": "- Long run 5mi 11:40/mi-10:10/mi Pace"
-    },
-    {
-      "week": 24,
-      "day": "fri",
-      "kind": "run",
-      "title": "Optional easy run",
-      "run": {
-        "type": "easy",
-        "distance_miles": 3,
-        "pace": "10:40"
-      },
-      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
-      "steps": "- Easy 3mi 11:40/mi-10:10/mi Pace"
-    },
-    {
-      "week": 25,
-      "day": "wed",
-      "kind": "run",
-      "title": "Tempo intervals",
-      "run": {
-        "type": "tempo",
-        "distance_miles": 5,
-        "pace": "8:50"
-      },
-      "notes": "1 mile easy, then 4 × 8 minutes at 8:50/mi with 2 minutes easy jog between, then easy to finish. Comfortably hard, not racing.",
-      "steps": "- Warmup 1mi 11:40/mi-10:10/mi Pace\n\n4x\n- Tempo 8m 9:00/mi-8:40/mi Pace\n- Recover 2m 11:40/mi-10:10/mi Pace\n\n- Cooldown 0.5mi 11:40/mi-10:10/mi Pace"
+      "steps": "- Long run 53m {range:+100..+165}",
+      "notes": "Slow and relaxed. Walk breaks are fine."
     },
     {
       "week": 25,
@@ -1271,24 +1231,24 @@
       "title": "Easy run",
       "run": {
         "type": "easy",
-        "distance_miles": 4,
-        "pace": "10:40"
+        "minutes": 36,
+        "pace": "{pace:+120}"
       },
-      "notes": "Conversational pace.",
-      "steps": "- Easy 4mi 11:40/mi-10:10/mi Pace"
+      "steps": "- Easy 36m {range:+90..+150}",
+      "notes": "Conversational pace. Walk breaks are fine."
     },
     {
       "week": 25,
-      "day": "sun",
+      "day": "wed",
       "kind": "run",
-      "title": "Long run",
+      "title": "Tempo intervals",
       "run": {
-        "type": "long",
-        "distance_miles": 7,
-        "pace": "10:40"
+        "type": "tempo",
+        "minutes": 42,
+        "pace": "{pace:+30}"
       },
-      "notes": "Slow and relaxed. Time on feet matters more than pace.",
-      "steps": "- Long run 7mi 11:40/mi-10:10/mi Pace"
+      "steps": "4x\n- Tempo 6m {range:+20..+45}\n- Easy 2m {range:+90..+150}\n\n- Easy 10m {range:+90..+150}",
+      "notes": "4 × 6 minutes comfortably hard with 2 minutes easy between, then 10 minutes easy. Jog a few minutes before the first rep."
     },
     {
       "week": 25,
@@ -1297,24 +1257,24 @@
       "title": "Optional easy run",
       "run": {
         "type": "easy",
-        "distance_miles": 3,
-        "pace": "10:40"
+        "minutes": 25,
+        "pace": "{pace:+120}"
       },
-      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
-      "steps": "- Easy 3mi 11:40/mi-10:10/mi Pace"
+      "steps": "- Easy 25m {range:+90..+150}",
+      "notes": "Optional fourth run. Skip it if your legs are heavy."
     },
     {
-      "week": 26,
-      "day": "wed",
+      "week": 25,
+      "day": "sun",
       "kind": "run",
-      "title": "Easy run with strides",
+      "title": "Long run",
       "run": {
-        "type": "easy",
-        "distance_miles": 3,
-        "pace": "10:40"
+        "type": "long",
+        "minutes": 70,
+        "pace": "{pace:+130}"
       },
-      "notes": "Finish with 4 × 20-second relaxed strides. Sunday is a 5K time trial.",
-      "steps": "- Easy 3mi 11:40/mi-10:10/mi Pace\n\n4x\n- Stride 20s 8:00/mi-7:00/mi Pace\n- Walk back 60s"
+      "steps": "- Long run 70m {range:+100..+165}",
+      "notes": "Slow and relaxed. Walk breaks are fine."
     },
     {
       "week": 26,
@@ -1323,11 +1283,37 @@
       "title": "Easy run",
       "run": {
         "type": "easy",
-        "distance_miles": 3,
-        "pace": "10:40"
+        "minutes": 36,
+        "pace": "{pace:+120}"
       },
-      "notes": "Conversational pace.",
-      "steps": "- Easy 3mi 11:40/mi-10:10/mi Pace"
+      "steps": "- Easy 36m {range:+90..+150}",
+      "notes": "Conversational pace. Walk breaks are fine."
+    },
+    {
+      "week": 26,
+      "day": "wed",
+      "kind": "run",
+      "title": "Tempo intervals",
+      "run": {
+        "type": "tempo",
+        "minutes": 42,
+        "pace": "{pace:+30}"
+      },
+      "steps": "4x\n- Tempo 6m {range:+20..+45}\n- Easy 2m {range:+90..+150}\n\n- Easy 10m {range:+90..+150}",
+      "notes": "4 × 6 minutes comfortably hard with 2 minutes easy between, then 10 minutes easy. Jog a few minutes before the first rep."
+    },
+    {
+      "week": 26,
+      "day": "fri",
+      "kind": "run",
+      "title": "Optional easy run",
+      "run": {
+        "type": "easy",
+        "minutes": 25,
+        "pace": "{pace:+120}"
+      },
+      "steps": "- Easy 25m {range:+90..+150}",
+      "notes": "Optional fourth run. Skip it if your legs are heavy."
     },
     {
       "week": 26,
@@ -1338,34 +1324,8 @@
         "type": "race",
         "distance_miles": 3.1
       },
-      "notes": "Warm up a mile, then run 5K hard and even. Log it on Running as a measured 5K.",
-      "steps": "- Warmup 1mi 11:40/mi-10:10/mi Pace\n- 5K time trial 5km 9:30/mi-7:50/mi Pace\n- Cooldown 0.5mi 11:40/mi-10:10/mi Pace"
-    },
-    {
-      "week": 26,
-      "day": "fri",
-      "kind": "run",
-      "title": "Optional easy run",
-      "run": {
-        "type": "easy",
-        "distance_miles": 3.5,
-        "pace": "10:40"
-      },
-      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
-      "steps": "- Easy 3.5mi 11:40/mi-10:10/mi Pace"
-    },
-    {
-      "week": 27,
-      "day": "wed",
-      "kind": "run",
-      "title": "5K-pace intervals",
-      "run": {
-        "type": "interval",
-        "distance_miles": 5.5,
-        "pace": "8:00"
-      },
-      "notes": "1 mile easy warm-up, then 5 × 800 m at 7:55/mi pace, 400 m jog between, then easy to finish. 8:03/mi is sub-25 pace.",
-      "steps": "- Warmup 1mi 11:20/mi-9:50/mi Pace\n\n5x\n- Rep 800mtr 8:00/mi-7:50/mi Pace\n- Recover 400mtr 11:20/mi-9:50/mi Pace\n\n- Cooldown 2mi 11:20/mi-9:50/mi Pace"
+      "steps": "- 5K 5km",
+      "notes": "Run 5K as fast as you can hold evenly; walk if you must. Jog a few minutes first. It saves as a measured 5K and resets every pace in the plan."
     },
     {
       "week": 27,
@@ -1374,11 +1334,37 @@
       "title": "Easy run",
       "run": {
         "type": "easy",
-        "distance_miles": 4,
-        "pace": "10:20"
+        "minutes": 38,
+        "pace": "{pace:+120}"
       },
-      "notes": "Conversational pace.",
-      "steps": "- Easy 4mi 11:20/mi-9:50/mi Pace"
+      "steps": "- Easy 38m {range:+90..+150}",
+      "notes": "Conversational pace. Walk breaks are fine."
+    },
+    {
+      "week": 27,
+      "day": "wed",
+      "kind": "run",
+      "title": "5K-pace reps",
+      "run": {
+        "type": "interval",
+        "minutes": 34,
+        "pace": "{pace:+0}"
+      },
+      "steps": "6x\n- 5K pace 2m {range:-10..+10}\n- Easy 2m {range:+90..+150}\n\n- Easy 10m {range:+90..+150}",
+      "notes": "6 × 2 minutes at your current 5K pace with 2 minutes easy between, then 10 minutes easy. Jog a few minutes before the first rep."
+    },
+    {
+      "week": 27,
+      "day": "fri",
+      "kind": "run",
+      "title": "Optional easy run",
+      "run": {
+        "type": "easy",
+        "minutes": 25,
+        "pace": "{pace:+120}"
+      },
+      "steps": "- Easy 25m {range:+90..+150}",
+      "notes": "Optional fourth run. Skip it if your legs are heavy."
     },
     {
       "week": 27,
@@ -1387,37 +1373,11 @@
       "title": "Long run",
       "run": {
         "type": "long",
-        "distance_miles": 7.5,
-        "pace": "10:20"
+        "minutes": 70,
+        "pace": "{pace:+130}"
       },
-      "notes": "Slow and relaxed. Time on feet matters more than pace.",
-      "steps": "- Long run 7.5mi 11:20/mi-9:50/mi Pace"
-    },
-    {
-      "week": 27,
-      "day": "fri",
-      "kind": "run",
-      "title": "Optional easy run",
-      "run": {
-        "type": "easy",
-        "distance_miles": 3.5,
-        "pace": "10:20"
-      },
-      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
-      "steps": "- Easy 3.5mi 11:20/mi-9:50/mi Pace"
-    },
-    {
-      "week": 28,
-      "day": "wed",
-      "kind": "run",
-      "title": "5K-pace intervals",
-      "run": {
-        "type": "interval",
-        "distance_miles": 4.5,
-        "pace": "8:00"
-      },
-      "notes": "1 mile easy warm-up, then 4 × 400 m at 7:45/mi pace, full recovery, then easy to finish. 8:03/mi is sub-25 pace.",
-      "steps": "- Warmup 1mi 11:20/mi-9:50/mi Pace\n\n4x\n- Rep 400mtr 7:50/mi-7:40/mi Pace\n- Recover 2m 11:20/mi-9:50/mi Pace\n\n- Cooldown 1.5mi 11:20/mi-9:50/mi Pace"
+      "steps": "- Long run 70m {range:+100..+165}",
+      "notes": "Slow and relaxed. Walk breaks are fine."
     },
     {
       "week": 28,
@@ -1426,11 +1386,37 @@
       "title": "Easy run",
       "run": {
         "type": "easy",
-        "distance_miles": 3,
-        "pace": "10:20"
+        "minutes": 29,
+        "pace": "{pace:+120}"
       },
-      "notes": "Conversational pace.",
-      "steps": "- Easy 3mi 11:20/mi-9:50/mi Pace"
+      "steps": "- Easy 29m {range:+90..+150}",
+      "notes": "Conversational pace. Walk breaks are fine."
+    },
+    {
+      "week": 28,
+      "day": "wed",
+      "kind": "run",
+      "title": "5K-pace reps",
+      "run": {
+        "type": "interval",
+        "minutes": 26,
+        "pace": "{pace:+0}"
+      },
+      "steps": "4x\n- 5K pace 2m {range:-10..+10}\n- Easy 2m {range:+90..+150}\n\n- Easy 10m {range:+90..+150}",
+      "notes": "4 × 2 minutes at your current 5K pace with 2 minutes easy between, then 10 minutes easy. Jog a few minutes before the first rep."
+    },
+    {
+      "week": 28,
+      "day": "fri",
+      "kind": "run",
+      "title": "Optional easy run",
+      "run": {
+        "type": "easy",
+        "minutes": 19,
+        "pace": "{pace:+120}"
+      },
+      "steps": "- Easy 19m {range:+90..+150}",
+      "notes": "Optional fourth run. Skip it if your legs are heavy."
     },
     {
       "week": 28,
@@ -1439,37 +1425,11 @@
       "title": "Long run (lighter week)",
       "run": {
         "type": "long",
-        "distance_miles": 5.5,
-        "pace": "10:20"
+        "minutes": 53,
+        "pace": "{pace:+130}"
       },
-      "notes": "Slow and relaxed. Time on feet matters more than pace.",
-      "steps": "- Long run 5.5mi 11:20/mi-9:50/mi Pace"
-    },
-    {
-      "week": 28,
-      "day": "fri",
-      "kind": "run",
-      "title": "Optional easy run",
-      "run": {
-        "type": "easy",
-        "distance_miles": 3.5,
-        "pace": "10:20"
-      },
-      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
-      "steps": "- Easy 3.5mi 11:20/mi-9:50/mi Pace"
-    },
-    {
-      "week": 29,
-      "day": "wed",
-      "kind": "run",
-      "title": "5K-pace intervals",
-      "run": {
-        "type": "interval",
-        "distance_miles": 5.5,
-        "pace": "8:00"
-      },
-      "notes": "1 mile easy warm-up, then 4 × 1 km at 8:00/mi pace, 2 minutes jog between, then easy to finish. 8:03/mi is sub-25 pace.",
-      "steps": "- Warmup 1mi 11:20/mi-9:50/mi Pace\n\n4x\n- Rep 1km 8:05/mi-7:55/mi Pace\n- Recover 2m 11:20/mi-9:50/mi Pace\n\n- Cooldown 2.5mi 11:20/mi-9:50/mi Pace"
+      "steps": "- Long run 53m {range:+100..+165}",
+      "notes": "Slow and relaxed. Walk breaks are fine."
     },
     {
       "week": 29,
@@ -1478,11 +1438,37 @@
       "title": "Easy run",
       "run": {
         "type": "easy",
-        "distance_miles": 4,
-        "pace": "10:20"
+        "minutes": 38,
+        "pace": "{pace:+120}"
       },
-      "notes": "Conversational pace.",
-      "steps": "- Easy 4mi 11:20/mi-9:50/mi Pace"
+      "steps": "- Easy 38m {range:+90..+150}",
+      "notes": "Conversational pace. Walk breaks are fine."
+    },
+    {
+      "week": 29,
+      "day": "wed",
+      "kind": "run",
+      "title": "5K-pace reps",
+      "run": {
+        "type": "interval",
+        "minutes": 35,
+        "pace": "{pace:+0}"
+      },
+      "steps": "5x\n- 5K pace 3m {range:-10..+10}\n- Easy 2m {range:+90..+150}\n\n- Easy 10m {range:+90..+150}",
+      "notes": "5 × 3 minutes at your current 5K pace with 2 minutes easy between, then 10 minutes easy. Jog a few minutes before the first rep."
+    },
+    {
+      "week": 29,
+      "day": "fri",
+      "kind": "run",
+      "title": "Optional easy run",
+      "run": {
+        "type": "easy",
+        "minutes": 25,
+        "pace": "{pace:+120}"
+      },
+      "steps": "- Easy 25m {range:+90..+150}",
+      "notes": "Optional fourth run. Skip it if your legs are heavy."
     },
     {
       "week": 29,
@@ -1491,37 +1477,11 @@
       "title": "Long run",
       "run": {
         "type": "long",
-        "distance_miles": 7.5,
-        "pace": "10:20"
+        "minutes": 70,
+        "pace": "{pace:+130}"
       },
-      "notes": "Slow and relaxed. Time on feet matters more than pace.",
-      "steps": "- Long run 7.5mi 11:20/mi-9:50/mi Pace"
-    },
-    {
-      "week": 29,
-      "day": "fri",
-      "kind": "run",
-      "title": "Optional easy run",
-      "run": {
-        "type": "easy",
-        "distance_miles": 3.5,
-        "pace": "10:20"
-      },
-      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
-      "steps": "- Easy 3.5mi 11:20/mi-9:50/mi Pace"
-    },
-    {
-      "week": 30,
-      "day": "wed",
-      "kind": "run",
-      "title": "5K-pace intervals",
-      "run": {
-        "type": "interval",
-        "distance_miles": 5.5,
-        "pace": "8:00"
-      },
-      "notes": "1 mile easy warm-up, then 5 × 1 km at 8:00/mi pace, 2 minutes jog between, then easy to finish. 8:03/mi is sub-25 pace.",
-      "steps": "- Warmup 1mi 11:20/mi-9:50/mi Pace\n\n5x\n- Rep 1km 8:05/mi-7:55/mi Pace\n- Recover 2m 11:20/mi-9:50/mi Pace\n\n- Cooldown 2mi 11:20/mi-9:50/mi Pace"
+      "steps": "- Long run 70m {range:+100..+165}",
+      "notes": "Slow and relaxed. Walk breaks are fine."
     },
     {
       "week": 30,
@@ -1530,24 +1490,24 @@
       "title": "Easy run",
       "run": {
         "type": "easy",
-        "distance_miles": 4,
-        "pace": "10:20"
+        "minutes": 38,
+        "pace": "{pace:+120}"
       },
-      "notes": "Conversational pace.",
-      "steps": "- Easy 4mi 11:20/mi-9:50/mi Pace"
+      "steps": "- Easy 38m {range:+90..+150}",
+      "notes": "Conversational pace. Walk breaks are fine."
     },
     {
       "week": 30,
-      "day": "sun",
+      "day": "wed",
       "kind": "run",
-      "title": "Long run",
+      "title": "5K-pace reps",
       "run": {
-        "type": "long",
-        "distance_miles": 8,
-        "pace": "10:20"
+        "type": "interval",
+        "minutes": 34,
+        "pace": "{pace:+0}"
       },
-      "notes": "Slow and relaxed. Time on feet matters more than pace.",
-      "steps": "- Long run 8mi 11:20/mi-9:50/mi Pace"
+      "steps": "4x\n- 5K pace 4m {range:-10..+10}\n- Easy 2m {range:+90..+150}\n\n- Easy 10m {range:+90..+150}",
+      "notes": "4 × 4 minutes at your current 5K pace with 2 minutes easy between, then 10 minutes easy. Jog a few minutes before the first rep."
     },
     {
       "week": 30,
@@ -1556,24 +1516,24 @@
       "title": "Optional easy run",
       "run": {
         "type": "easy",
-        "distance_miles": 3.5,
-        "pace": "10:20"
+        "minutes": 25,
+        "pace": "{pace:+120}"
       },
-      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
-      "steps": "- Easy 3.5mi 11:20/mi-9:50/mi Pace"
+      "steps": "- Easy 25m {range:+90..+150}",
+      "notes": "Optional fourth run. Skip it if your legs are heavy."
     },
     {
-      "week": 31,
-      "day": "wed",
+      "week": 30,
+      "day": "sun",
       "kind": "run",
-      "title": "5K-pace intervals",
+      "title": "Long run",
       "run": {
-        "type": "interval",
-        "distance_miles": 6,
-        "pace": "8:00"
+        "type": "long",
+        "minutes": 70,
+        "pace": "{pace:+130}"
       },
-      "notes": "1 mile easy warm-up, then 3 × 1 mile at 8:05/mi, 3 minutes jog between, then easy to finish. 8:03/mi is sub-25 pace.",
-      "steps": "- Warmup 1mi 11:20/mi-9:50/mi Pace\n\n3x\n- Rep 1mi 8:10/mi-8:00/mi Pace\n- Recover 3m 11:20/mi-9:50/mi Pace\n\n- Cooldown 3.5mi 11:20/mi-9:50/mi Pace"
+      "steps": "- Long run 70m {range:+100..+165}",
+      "notes": "Slow and relaxed. Walk breaks are fine."
     },
     {
       "week": 31,
@@ -1582,24 +1542,24 @@
       "title": "Easy run",
       "run": {
         "type": "easy",
-        "distance_miles": 4.5,
-        "pace": "10:20"
+        "minutes": 38,
+        "pace": "{pace:+120}"
       },
-      "notes": "Conversational pace.",
-      "steps": "- Easy 4.5mi 11:20/mi-9:50/mi Pace"
+      "steps": "- Easy 38m {range:+90..+150}",
+      "notes": "Conversational pace. Walk breaks are fine."
     },
     {
       "week": 31,
-      "day": "sun",
+      "day": "wed",
       "kind": "run",
-      "title": "Long run",
+      "title": "5K-pace reps",
       "run": {
-        "type": "long",
-        "distance_miles": 8,
-        "pace": "10:20"
+        "type": "interval",
+        "minutes": 40,
+        "pace": "{pace:+0}"
       },
-      "notes": "Slow and relaxed. Time on feet matters more than pace.",
-      "steps": "- Long run 8mi 11:20/mi-9:50/mi Pace"
+      "steps": "5x\n- 5K pace 4m {range:-10..+10}\n- Easy 2m {range:+90..+150}\n\n- Easy 10m {range:+90..+150}",
+      "notes": "5 × 4 minutes at your current 5K pace with 2 minutes easy between, then 10 minutes easy. Jog a few minutes before the first rep."
     },
     {
       "week": 31,
@@ -1608,24 +1568,24 @@
       "title": "Optional easy run",
       "run": {
         "type": "easy",
-        "distance_miles": 3.5,
-        "pace": "10:20"
+        "minutes": 25,
+        "pace": "{pace:+120}"
       },
-      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
-      "steps": "- Easy 3.5mi 11:20/mi-9:50/mi Pace"
+      "steps": "- Easy 25m {range:+90..+150}",
+      "notes": "Optional fourth run. Skip it if your legs are heavy."
     },
     {
-      "week": 32,
-      "day": "wed",
+      "week": 31,
+      "day": "sun",
       "kind": "run",
-      "title": "5K-pace intervals",
+      "title": "Long run",
       "run": {
-        "type": "interval",
-        "distance_miles": 5,
-        "pace": "8:00"
+        "type": "long",
+        "minutes": 70,
+        "pace": "{pace:+130}"
       },
-      "notes": "1 mile easy warm-up, then 4 × 400 m at 7:45/mi pace, full recovery, then easy to finish. 8:03/mi is sub-25 pace.",
-      "steps": "- Warmup 1mi 11:20/mi-9:50/mi Pace\n\n4x\n- Rep 400mtr 7:50/mi-7:40/mi Pace\n- Recover 2m 11:20/mi-9:50/mi Pace\n\n- Cooldown 2mi 11:20/mi-9:50/mi Pace"
+      "steps": "- Long run 70m {range:+100..+165}",
+      "notes": "Slow and relaxed. Walk breaks are fine."
     },
     {
       "week": 32,
@@ -1634,11 +1594,37 @@
       "title": "Easy run",
       "run": {
         "type": "easy",
-        "distance_miles": 3.5,
-        "pace": "10:20"
+        "minutes": 29,
+        "pace": "{pace:+120}"
       },
-      "notes": "Conversational pace.",
-      "steps": "- Easy 3.5mi 11:20/mi-9:50/mi Pace"
+      "steps": "- Easy 29m {range:+90..+150}",
+      "notes": "Conversational pace. Walk breaks are fine."
+    },
+    {
+      "week": 32,
+      "day": "wed",
+      "kind": "run",
+      "title": "5K-pace reps",
+      "run": {
+        "type": "interval",
+        "minutes": 26,
+        "pace": "{pace:+0}"
+      },
+      "steps": "4x\n- 5K pace 2m {range:-10..+10}\n- Easy 2m {range:+90..+150}\n\n- Easy 10m {range:+90..+150}",
+      "notes": "4 × 2 minutes at your current 5K pace with 2 minutes easy between, then 10 minutes easy. Jog a few minutes before the first rep."
+    },
+    {
+      "week": 32,
+      "day": "fri",
+      "kind": "run",
+      "title": "Optional easy run",
+      "run": {
+        "type": "easy",
+        "minutes": 19,
+        "pace": "{pace:+120}"
+      },
+      "steps": "- Easy 19m {range:+90..+150}",
+      "notes": "Optional fourth run. Skip it if your legs are heavy."
     },
     {
       "week": 32,
@@ -1647,37 +1633,11 @@
       "title": "Long run (lighter week)",
       "run": {
         "type": "long",
-        "distance_miles": 6,
-        "pace": "10:20"
+        "minutes": 53,
+        "pace": "{pace:+130}"
       },
-      "notes": "Slow and relaxed. Time on feet matters more than pace.",
-      "steps": "- Long run 6mi 11:20/mi-9:50/mi Pace"
-    },
-    {
-      "week": 32,
-      "day": "fri",
-      "kind": "run",
-      "title": "Optional easy run",
-      "run": {
-        "type": "easy",
-        "distance_miles": 3.5,
-        "pace": "10:20"
-      },
-      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
-      "steps": "- Easy 3.5mi 11:20/mi-9:50/mi Pace"
-    },
-    {
-      "week": 33,
-      "day": "wed",
-      "kind": "run",
-      "title": "5K-pace intervals",
-      "run": {
-        "type": "interval",
-        "distance_miles": 6,
-        "pace": "8:00"
-      },
-      "notes": "1 mile easy warm-up, then 6 × 800 m at 7:55/mi pace, 400 m jog between, then easy to finish. 8:03/mi is sub-25 pace.",
-      "steps": "- Warmup 1mi 11:20/mi-9:50/mi Pace\n\n6x\n- Rep 800mtr 8:00/mi-7:50/mi Pace\n- Recover 400mtr 11:20/mi-9:50/mi Pace\n\n- Cooldown 2mi 11:20/mi-9:50/mi Pace"
+      "steps": "- Long run 53m {range:+100..+165}",
+      "notes": "Slow and relaxed. Walk breaks are fine."
     },
     {
       "week": 33,
@@ -1686,336 +1646,348 @@
       "title": "Easy run",
       "run": {
         "type": "easy",
-        "distance_miles": 4.5,
-        "pace": "10:20"
+        "minutes": 38,
+        "pace": "{pace:+120}"
       },
-      "notes": "Conversational pace.",
-      "steps": "- Easy 4.5mi 11:20/mi-9:50/mi Pace"
+      "steps": "- Easy 38m {range:+90..+150}",
+      "notes": "Conversational pace. Walk breaks are fine."
+    },
+    {
+      "week": 33,
+      "day": "wed",
+      "kind": "run",
+      "title": "5K-pace reps",
+      "run": {
+        "type": "interval",
+        "minutes": 40,
+        "pace": "{pace:+0}"
+      },
+      "steps": "6x\n- 5K pace 3m {range:-10..+10}\n- Easy 2m {range:+90..+150}\n\n- Easy 10m {range:+90..+150}",
+      "notes": "6 × 3 minutes at your current 5K pace with 2 minutes easy between, then 10 minutes easy. Jog a few minutes before the first rep."
+    },
+    {
+      "week": 33,
+      "day": "fri",
+      "kind": "run",
+      "title": "Optional easy run",
+      "run": {
+        "type": "easy",
+        "minutes": 25,
+        "pace": "{pace:+120}"
+      },
+      "steps": "- Easy 25m {range:+90..+150}",
+      "notes": "Optional fourth run. Skip it if your legs are heavy."
     },
     {
       "week": 33,
       "day": "sun",
       "kind": "run",
-      "title": "Long run",
-      "run": {
-        "type": "long",
-        "distance_miles": 8,
-        "pace": "10:20"
-      },
-      "notes": "Slow and relaxed. Time on feet matters more than pace.",
-      "steps": "- Long run 8mi 11:20/mi-9:50/mi Pace"
-    },
-    {
-      "week": 33,
-      "day": "fri",
-      "kind": "run",
-      "title": "Optional easy run",
-      "run": {
-        "type": "easy",
-        "distance_miles": 3.5,
-        "pace": "10:20"
-      },
-      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
-      "steps": "- Easy 3.5mi 11:20/mi-9:50/mi Pace"
-    },
-    {
-      "week": 34,
-      "day": "wed",
-      "kind": "run",
-      "title": "5K-pace intervals",
-      "run": {
-        "type": "interval",
-        "distance_miles": 6,
-        "pace": "8:00"
-      },
-      "notes": "1 mile easy warm-up, then 4 × 1 km at 8:00/mi pace, 2 minutes jog between, then easy to finish. 8:03/mi is sub-25 pace.",
-      "steps": "- Warmup 1mi 11:20/mi-9:50/mi Pace\n\n4x\n- Rep 1km 8:05/mi-7:55/mi Pace\n- Recover 2m 11:20/mi-9:50/mi Pace\n\n- Cooldown 3mi 11:20/mi-9:50/mi Pace"
-    },
-    {
-      "week": 34,
-      "day": "mon",
-      "kind": "run",
-      "title": "Easy run",
-      "run": {
-        "type": "easy",
-        "distance_miles": 4.5,
-        "pace": "10:20"
-      },
-      "notes": "Conversational pace.",
-      "steps": "- Easy 4.5mi 11:20/mi-9:50/mi Pace"
-    },
-    {
-      "week": 34,
-      "day": "sun",
-      "kind": "run",
-      "title": "Long run",
-      "run": {
-        "type": "long",
-        "distance_miles": 8,
-        "pace": "10:20"
-      },
-      "notes": "Slow and relaxed. Time on feet matters more than pace.",
-      "steps": "- Long run 8mi 11:20/mi-9:50/mi Pace"
-    },
-    {
-      "week": 34,
-      "day": "fri",
-      "kind": "run",
-      "title": "Optional easy run",
-      "run": {
-        "type": "easy",
-        "distance_miles": 3.5,
-        "pace": "10:20"
-      },
-      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
-      "steps": "- Easy 3.5mi 11:20/mi-9:50/mi Pace"
-    },
-    {
-      "week": 35,
-      "day": "wed",
-      "kind": "run",
-      "title": "5K-pace intervals",
-      "run": {
-        "type": "interval",
-        "distance_miles": 6,
-        "pace": "8:00"
-      },
-      "notes": "1 mile easy warm-up, then 5 × 1 km at 8:00/mi pace, 2 minutes jog between, then easy to finish. 8:03/mi is sub-25 pace.",
-      "steps": "- Warmup 1mi 11:20/mi-9:50/mi Pace\n\n5x\n- Rep 1km 8:05/mi-7:55/mi Pace\n- Recover 2m 11:20/mi-9:50/mi Pace\n\n- Cooldown 2.5mi 11:20/mi-9:50/mi Pace"
-    },
-    {
-      "week": 35,
-      "day": "mon",
-      "kind": "run",
-      "title": "Easy run",
-      "run": {
-        "type": "easy",
-        "distance_miles": 4.5,
-        "pace": "10:20"
-      },
-      "notes": "Conversational pace.",
-      "steps": "- Easy 4.5mi 11:20/mi-9:50/mi Pace"
-    },
-    {
-      "week": 35,
-      "day": "sun",
-      "kind": "run",
-      "title": "Long run",
-      "run": {
-        "type": "long",
-        "distance_miles": 8,
-        "pace": "10:20"
-      },
-      "notes": "Slow and relaxed. Time on feet matters more than pace.",
-      "steps": "- Long run 8mi 11:20/mi-9:50/mi Pace"
-    },
-    {
-      "week": 35,
-      "day": "fri",
-      "kind": "run",
-      "title": "Optional easy run",
-      "run": {
-        "type": "easy",
-        "distance_miles": 3.5,
-        "pace": "10:20"
-      },
-      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
-      "steps": "- Easy 3.5mi 11:20/mi-9:50/mi Pace"
-    },
-    {
-      "week": 36,
-      "day": "wed",
-      "kind": "run",
-      "title": "5K-pace intervals",
-      "run": {
-        "type": "interval",
-        "distance_miles": 5,
-        "pace": "8:00"
-      },
-      "notes": "1 mile easy warm-up, then 4 × 400 m at 7:45/mi pace, full recovery, then easy to finish. 8:03/mi is sub-25 pace.",
-      "steps": "- Warmup 1mi 11:20/mi-9:50/mi Pace\n\n4x\n- Rep 400mtr 7:50/mi-7:40/mi Pace\n- Recover 2m 11:20/mi-9:50/mi Pace\n\n- Cooldown 2mi 11:20/mi-9:50/mi Pace"
-    },
-    {
-      "week": 36,
-      "day": "mon",
-      "kind": "run",
-      "title": "Easy run",
-      "run": {
-        "type": "easy",
-        "distance_miles": 3.5,
-        "pace": "10:20"
-      },
-      "notes": "Conversational pace.",
-      "steps": "- Easy 3.5mi 11:20/mi-9:50/mi Pace"
-    },
-    {
-      "week": 36,
-      "day": "sun",
-      "kind": "run",
-      "title": "Long run (lighter week)",
-      "run": {
-        "type": "long",
-        "distance_miles": 6,
-        "pace": "10:20"
-      },
-      "notes": "Slow and relaxed. Time on feet matters more than pace.",
-      "steps": "- Long run 6mi 11:20/mi-9:50/mi Pace"
-    },
-    {
-      "week": 36,
-      "day": "fri",
-      "kind": "run",
-      "title": "Optional easy run",
-      "run": {
-        "type": "easy",
-        "distance_miles": 3.5,
-        "pace": "10:20"
-      },
-      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
-      "steps": "- Easy 3.5mi 11:20/mi-9:50/mi Pace"
-    },
-    {
-      "week": 37,
-      "day": "wed",
-      "kind": "run",
-      "title": "5K-pace intervals",
-      "run": {
-        "type": "interval",
-        "distance_miles": 6,
-        "pace": "8:00"
-      },
-      "notes": "1 mile easy warm-up, then 5 × 800 m at 7:55/mi pace, 400 m jog between, then easy to finish. 8:03/mi is sub-25 pace.",
-      "steps": "- Warmup 1mi 11:20/mi-9:50/mi Pace\n\n5x\n- Rep 800mtr 8:00/mi-7:50/mi Pace\n- Recover 400mtr 11:20/mi-9:50/mi Pace\n\n- Cooldown 2.5mi 11:20/mi-9:50/mi Pace"
-    },
-    {
-      "week": 37,
-      "day": "mon",
-      "kind": "run",
-      "title": "Easy run",
-      "run": {
-        "type": "easy",
-        "distance_miles": 4.5,
-        "pace": "10:20"
-      },
-      "notes": "Conversational pace.",
-      "steps": "- Easy 4.5mi 11:20/mi-9:50/mi Pace"
-    },
-    {
-      "week": 37,
-      "day": "sun",
-      "kind": "run",
-      "title": "Long run",
-      "run": {
-        "type": "long",
-        "distance_miles": 8,
-        "pace": "10:20"
-      },
-      "notes": "Slow and relaxed. Time on feet matters more than pace.",
-      "steps": "- Long run 8mi 11:20/mi-9:50/mi Pace"
-    },
-    {
-      "week": 37,
-      "day": "fri",
-      "kind": "run",
-      "title": "Optional easy run",
-      "run": {
-        "type": "easy",
-        "distance_miles": 3.5,
-        "pace": "10:20"
-      },
-      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
-      "steps": "- Easy 3.5mi 11:20/mi-9:50/mi Pace"
-    },
-    {
-      "week": 38,
-      "day": "wed",
-      "kind": "run",
-      "title": "5K-pace intervals",
-      "run": {
-        "type": "interval",
-        "distance_miles": 6,
-        "pace": "8:00"
-      },
-      "notes": "1 mile easy warm-up, then 6 × 800 m at 7:55/mi pace, 400 m jog between, then easy to finish. 8:03/mi is sub-25 pace.",
-      "steps": "- Warmup 1mi 11:20/mi-9:50/mi Pace\n\n6x\n- Rep 800mtr 8:00/mi-7:50/mi Pace\n- Recover 400mtr 11:20/mi-9:50/mi Pace\n\n- Cooldown 2mi 11:20/mi-9:50/mi Pace"
-    },
-    {
-      "week": 38,
-      "day": "mon",
-      "kind": "run",
-      "title": "Easy run",
-      "run": {
-        "type": "easy",
-        "distance_miles": 4.5,
-        "pace": "10:20"
-      },
-      "notes": "Conversational pace.",
-      "steps": "- Easy 4.5mi 11:20/mi-9:50/mi Pace"
-    },
-    {
-      "week": 38,
-      "day": "sun",
-      "kind": "run",
-      "title": "Long run",
-      "run": {
-        "type": "long",
-        "distance_miles": 8,
-        "pace": "10:20"
-      },
-      "notes": "Slow and relaxed. Time on feet matters more than pace.",
-      "steps": "- Long run 8mi 11:20/mi-9:50/mi Pace"
-    },
-    {
-      "week": 38,
-      "day": "fri",
-      "kind": "run",
-      "title": "Optional easy run",
-      "run": {
-        "type": "easy",
-        "distance_miles": 3.5,
-        "pace": "10:20"
-      },
-      "notes": "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
-      "steps": "- Easy 3.5mi 11:20/mi-9:50/mi Pace"
-    },
-    {
-      "week": 39,
-      "day": "wed",
-      "kind": "run",
-      "title": "Easy run with strides",
-      "run": {
-        "type": "easy",
-        "distance_miles": 3.5,
-        "pace": "10:20"
-      },
-      "notes": "Finish with 4 × 20-second relaxed strides. Sunday is a 5K time trial.",
-      "steps": "- Easy 3.5mi 11:20/mi-9:50/mi Pace\n\n4x\n- Stride 20s 8:00/mi-7:00/mi Pace\n- Walk back 60s"
-    },
-    {
-      "week": 39,
-      "day": "mon",
-      "kind": "run",
-      "title": "Easy run",
-      "run": {
-        "type": "easy",
-        "distance_miles": 3.5,
-        "pace": "10:20"
-      },
-      "notes": "Conversational pace.",
-      "steps": "- Easy 3.5mi 11:20/mi-9:50/mi Pace"
-    },
-    {
-      "week": 39,
-      "day": "sun",
-      "kind": "run",
-      "title": "Final 5K: sub-25 attempt",
+      "title": "5K time trial",
       "run": {
         "type": "race",
-        "distance_miles": 3.1,
-        "pace": "8:00"
+        "distance_miles": 3.1
       },
-      "notes": "Goal: under 25:00. Even splits around 8:00/mi, push the last kilometre. Log it as a measured 5K.",
-      "steps": "- Warmup 1mi 11:20/mi-9:50/mi Pace\n- 5K 5km 8:05/mi-7:50/mi Pace\n- Cooldown 0.5mi 11:20/mi-9:50/mi Pace"
+      "steps": "- 5K 5km",
+      "notes": "Run 5K as fast as you can hold evenly; walk if you must. Jog a few minutes first. It saves as a measured 5K and resets every pace in the plan."
+    },
+    {
+      "week": 34,
+      "day": "mon",
+      "kind": "run",
+      "title": "Easy run",
+      "run": {
+        "type": "easy",
+        "minutes": 38,
+        "pace": "{pace:+120}"
+      },
+      "steps": "- Easy 38m {range:+90..+150}",
+      "notes": "Conversational pace. Walk breaks are fine."
+    },
+    {
+      "week": 34,
+      "day": "wed",
+      "kind": "run",
+      "title": "5K-pace reps",
+      "run": {
+        "type": "interval",
+        "minutes": 35,
+        "pace": "{pace:+0}"
+      },
+      "steps": "5x\n- 5K pace 3m {range:-10..+10}\n- Easy 2m {range:+90..+150}\n\n- Easy 10m {range:+90..+150}",
+      "notes": "5 × 3 minutes at your current 5K pace with 2 minutes easy between, then 10 minutes easy. Jog a few minutes before the first rep."
+    },
+    {
+      "week": 34,
+      "day": "fri",
+      "kind": "run",
+      "title": "Optional easy run",
+      "run": {
+        "type": "easy",
+        "minutes": 25,
+        "pace": "{pace:+120}"
+      },
+      "steps": "- Easy 25m {range:+90..+150}",
+      "notes": "Optional fourth run. Skip it if your legs are heavy."
+    },
+    {
+      "week": 34,
+      "day": "sun",
+      "kind": "run",
+      "title": "Long run",
+      "run": {
+        "type": "long",
+        "minutes": 70,
+        "pace": "{pace:+130}"
+      },
+      "steps": "- Long run 70m {range:+100..+165}",
+      "notes": "Slow and relaxed. Walk breaks are fine."
+    },
+    {
+      "week": 35,
+      "day": "mon",
+      "kind": "run",
+      "title": "Easy run",
+      "run": {
+        "type": "easy",
+        "minutes": 38,
+        "pace": "{pace:+120}"
+      },
+      "steps": "- Easy 38m {range:+90..+150}",
+      "notes": "Conversational pace. Walk breaks are fine."
+    },
+    {
+      "week": 35,
+      "day": "wed",
+      "kind": "run",
+      "title": "5K-pace reps",
+      "run": {
+        "type": "interval",
+        "minutes": 34,
+        "pace": "{pace:+0}"
+      },
+      "steps": "4x\n- 5K pace 4m {range:-10..+10}\n- Easy 2m {range:+90..+150}\n\n- Easy 10m {range:+90..+150}",
+      "notes": "4 × 4 minutes at your current 5K pace with 2 minutes easy between, then 10 minutes easy. Jog a few minutes before the first rep."
+    },
+    {
+      "week": 35,
+      "day": "fri",
+      "kind": "run",
+      "title": "Optional easy run",
+      "run": {
+        "type": "easy",
+        "minutes": 25,
+        "pace": "{pace:+120}"
+      },
+      "steps": "- Easy 25m {range:+90..+150}",
+      "notes": "Optional fourth run. Skip it if your legs are heavy."
+    },
+    {
+      "week": 35,
+      "day": "sun",
+      "kind": "run",
+      "title": "Long run",
+      "run": {
+        "type": "long",
+        "minutes": 70,
+        "pace": "{pace:+130}"
+      },
+      "steps": "- Long run 70m {range:+100..+165}",
+      "notes": "Slow and relaxed. Walk breaks are fine."
+    },
+    {
+      "week": 36,
+      "day": "mon",
+      "kind": "run",
+      "title": "Easy run",
+      "run": {
+        "type": "easy",
+        "minutes": 29,
+        "pace": "{pace:+120}"
+      },
+      "steps": "- Easy 29m {range:+90..+150}",
+      "notes": "Conversational pace. Walk breaks are fine."
+    },
+    {
+      "week": 36,
+      "day": "wed",
+      "kind": "run",
+      "title": "5K-pace reps",
+      "run": {
+        "type": "interval",
+        "minutes": 26,
+        "pace": "{pace:+0}"
+      },
+      "steps": "4x\n- 5K pace 2m {range:-10..+10}\n- Easy 2m {range:+90..+150}\n\n- Easy 10m {range:+90..+150}",
+      "notes": "4 × 2 minutes at your current 5K pace with 2 minutes easy between, then 10 minutes easy. Jog a few minutes before the first rep."
+    },
+    {
+      "week": 36,
+      "day": "fri",
+      "kind": "run",
+      "title": "Optional easy run",
+      "run": {
+        "type": "easy",
+        "minutes": 19,
+        "pace": "{pace:+120}"
+      },
+      "steps": "- Easy 19m {range:+90..+150}",
+      "notes": "Optional fourth run. Skip it if your legs are heavy."
+    },
+    {
+      "week": 36,
+      "day": "sun",
+      "kind": "run",
+      "title": "Long run (lighter week)",
+      "run": {
+        "type": "long",
+        "minutes": 53,
+        "pace": "{pace:+130}"
+      },
+      "steps": "- Long run 53m {range:+100..+165}",
+      "notes": "Slow and relaxed. Walk breaks are fine."
+    },
+    {
+      "week": 37,
+      "day": "mon",
+      "kind": "run",
+      "title": "Easy run",
+      "run": {
+        "type": "easy",
+        "minutes": 38,
+        "pace": "{pace:+120}"
+      },
+      "steps": "- Easy 38m {range:+90..+150}",
+      "notes": "Conversational pace. Walk breaks are fine."
+    },
+    {
+      "week": 37,
+      "day": "wed",
+      "kind": "run",
+      "title": "5K-pace reps",
+      "run": {
+        "type": "interval",
+        "minutes": 34,
+        "pace": "{pace:+0}"
+      },
+      "steps": "6x\n- 5K pace 2m {range:-10..+10}\n- Easy 2m {range:+90..+150}\n\n- Easy 10m {range:+90..+150}",
+      "notes": "6 × 2 minutes at your current 5K pace with 2 minutes easy between, then 10 minutes easy. Jog a few minutes before the first rep."
+    },
+    {
+      "week": 37,
+      "day": "fri",
+      "kind": "run",
+      "title": "Optional easy run",
+      "run": {
+        "type": "easy",
+        "minutes": 25,
+        "pace": "{pace:+120}"
+      },
+      "steps": "- Easy 25m {range:+90..+150}",
+      "notes": "Optional fourth run. Skip it if your legs are heavy."
+    },
+    {
+      "week": 37,
+      "day": "sun",
+      "kind": "run",
+      "title": "Long run",
+      "run": {
+        "type": "long",
+        "minutes": 70,
+        "pace": "{pace:+130}"
+      },
+      "steps": "- Long run 70m {range:+100..+165}",
+      "notes": "Slow and relaxed. Walk breaks are fine."
+    },
+    {
+      "week": 38,
+      "day": "mon",
+      "kind": "run",
+      "title": "Easy run",
+      "run": {
+        "type": "easy",
+        "minutes": 38,
+        "pace": "{pace:+120}"
+      },
+      "steps": "- Easy 38m {range:+90..+150}",
+      "notes": "Conversational pace. Walk breaks are fine."
+    },
+    {
+      "week": 38,
+      "day": "wed",
+      "kind": "run",
+      "title": "5K-pace reps",
+      "run": {
+        "type": "interval",
+        "minutes": 40,
+        "pace": "{pace:+0}"
+      },
+      "steps": "6x\n- 5K pace 3m {range:-10..+10}\n- Easy 2m {range:+90..+150}\n\n- Easy 10m {range:+90..+150}",
+      "notes": "6 × 3 minutes at your current 5K pace with 2 minutes easy between, then 10 minutes easy. Jog a few minutes before the first rep."
+    },
+    {
+      "week": 38,
+      "day": "fri",
+      "kind": "run",
+      "title": "Optional easy run",
+      "run": {
+        "type": "easy",
+        "minutes": 25,
+        "pace": "{pace:+120}"
+      },
+      "steps": "- Easy 25m {range:+90..+150}",
+      "notes": "Optional fourth run. Skip it if your legs are heavy."
+    },
+    {
+      "week": 38,
+      "day": "sun",
+      "kind": "run",
+      "title": "Long run",
+      "run": {
+        "type": "long",
+        "minutes": 70,
+        "pace": "{pace:+130}"
+      },
+      "steps": "- Long run 70m {range:+100..+165}",
+      "notes": "Slow and relaxed. Walk breaks are fine."
+    },
+    {
+      "week": 39,
+      "day": "mon",
+      "kind": "run",
+      "title": "Easy run",
+      "run": {
+        "type": "easy",
+        "minutes": 38,
+        "pace": "{pace:+120}"
+      },
+      "steps": "- Easy 38m {range:+90..+150}",
+      "notes": "Conversational pace. Walk breaks are fine."
+    },
+    {
+      "week": 39,
+      "day": "wed",
+      "kind": "run",
+      "title": "5K-pace reps",
+      "run": {
+        "type": "interval",
+        "minutes": 22,
+        "pace": "{pace:+0}"
+      },
+      "steps": "3x\n- 5K pace 2m {range:-10..+10}\n- Easy 2m {range:+90..+150}\n\n- Easy 10m {range:+90..+150}",
+      "notes": "3 × 2 minutes at your current 5K pace with 2 minutes easy between, then 10 minutes easy. Jog a few minutes before the first rep."
+    },
+    {
+      "week": 39,
+      "day": "sun",
+      "kind": "run",
+      "title": "Final 5K",
+      "run": {
+        "type": "race",
+        "distance_miles": 3.1
+      },
+      "steps": "- 5K 5km",
+      "notes": "The campaign 5K. Run it hard and even; sub-25 is the stretch goal. It saves as a measured 5K automatically."
     }
-  ]
+  ],
+  "baseline_5k": "30:00"
 }

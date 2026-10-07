@@ -28,6 +28,8 @@ export type ResolveContext = {
   maxes: Record<string, number>;
   trainingMaxes?: Record<string, number>;
   assistance?: Record<string, LiftTarget[]>;
+  // Seconds per mile at the current 5K, for {pace:...} tokens in runs.
+  fiveKPerMile?: number | null;
 };
 export const PROGRAM_LIFTS = ["bench", "ohp", "squat", "deadlift"];
 export type RunTarget = {
@@ -343,8 +345,12 @@ export function parseProgram(
           errors.push(`${where}: "minutes" must be between 0 and 1440.`);
         if (distance == null && minutes == null)
           errors.push(`${where}: a run needs "distance_miles" or "minutes".`);
-        if (pace && !/^\d{1,2}:[0-5]\d$/.test(pace))
-          errors.push(`${where}: "pace" must look like 10:30.`);
+        if (
+          pace &&
+          !/^\d{1,2}:[0-5]\d$/.test(pace) &&
+          !PACE_TOKEN_ONLY.test(pace)
+        )
+          errors.push(`${where}: "pace" must look like 10:30 or {pace:+90}.`);
         const stepsRaw = raw.steps ?? raw.garmin_steps;
         const steps = stepsRaw == null ? null : text(stepsRaw);
         if (
@@ -436,12 +442,17 @@ export function livePrescription(
     ? (workout.targets as LiftTarget[])
     : [];
   const all = workoutTargets(workout, ctx);
-  if (!all.length) return workout.prescription;
+  const runs = (text: string) =>
+    resolvePaceTokens(text, ctx.fiveKPerMile ?? null);
+  if (!all.length) return runs(workout.prescription);
   if (!own.length)
-    return [describeLift(all), workout.prescription].filter(Boolean).join(". ");
+    return runs(
+      [describeLift(all), workout.prescription].filter(Boolean).join(". "),
+    );
   const original = describeLift(own);
-  if (!workout.prescription.startsWith(original)) return workout.prescription;
-  return describeLift(all) + workout.prescription.slice(original.length);
+  if (!workout.prescription.startsWith(original))
+    return runs(workout.prescription);
+  return runs(describeLift(all) + workout.prescription.slice(original.length));
 }
 
 // Assistance is edited as text, one exercise per line:
@@ -546,4 +557,41 @@ export function prescriptionNotes(workout: {
   return workout.prescription.startsWith(original)
     ? workout.prescription.slice(original.length).replace(/^\.\s*/, "")
     : "";
+}
+
+// Paces relative to the runner's current 5K pace (seconds per mile), so the
+// plan speeds up as the 5K improves:
+//   {pace:+120}         one pace, 5K pace + 2:00/mi        -> "11:39"
+//   {range:+90..+150}   an Intervals.icu step target, slow to fast
+//                       -> "12:09/mi-11:09/mi Pace"
+const PACE_TOKEN = /\{pace:([+-]?\d+)\}/g;
+const RANGE_TOKEN = /\{range:([+-]?\d+)\.\.([+-]?\d+)\}/g;
+const PACE_TOKEN_ONLY = /^\{pace:[+-]?\d+\}$/;
+
+export function clockPace(seconds: number) {
+  const s = Math.max(1, Math.round(seconds));
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+}
+
+export function resolvePaceTokens(text: string, fiveKPerMile: number | null) {
+  if (fiveKPerMile == null) return text;
+  return text
+    .replace(PACE_TOKEN, (_, offset) =>
+      clockPace(fiveKPerMile + Number(offset)),
+    )
+    .replace(RANGE_TOKEN, (_, a, b) => {
+      const fast = fiveKPerMile + Math.min(Number(a), Number(b));
+      const slow = fiveKPerMile + Math.max(Number(a), Number(b));
+      return `${clockPace(slow)}/mi-${clockPace(fast)}/mi Pace`;
+    });
+}
+
+// "30:00" or 1800 -> seconds for 5 km, then seconds per mile.
+export function fiveKPacePerMile(fiveKSeconds: number) {
+  return fiveKSeconds / (5000 / 1609.344);
+}
+export function parseClock(text: unknown) {
+  if (typeof text === "number") return text;
+  const m = /^(\d{1,3}):([0-5]\d)$/.exec(String(text ?? "").trim());
+  return m ? Number(m[1]) * 60 + Number(m[2]) : null;
 }

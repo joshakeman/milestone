@@ -331,3 +331,20 @@ test("5/3/1 sets collapse into one readable row", () => {
     { exercise: "Chin-up", detail: "3 × 6 · bodyweight", note: "" },
   ]);
 });
+
+test("relative paces resolve from the current 5K", async () => {
+  const { resolvePaceTokens, fiveKPacePerMile, parseClock } =
+    await import("../src/lib/program.ts");
+  const perMile = fiveKPacePerMile(parseClock("30:00")!); // 579 s/mi = 9:39
+  assert.equal(Math.round(perMile), 579);
+  assert.equal(
+    resolvePaceTokens("30 min easy @ {pace:+105}/mi", perMile),
+    "30 min easy @ 11:24/mi",
+  );
+  assert.equal(
+    resolvePaceTokens("- Run 3m {range:+90..+150}", perMile),
+    "- Run 3m 12:09/mi-11:09/mi Pace",
+  );
+  assert.equal(resolvePaceTokens("{pace:+60}", null), "{pace:+60}");
+  assert.equal(parseClock("bad"), null);
+});

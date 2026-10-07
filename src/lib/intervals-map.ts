@@ -1,5 +1,5 @@
 // Converts between campaign records and Intervals.icu. Pure for testing.
-import type { RunTarget } from "./program.ts";
+import { resolvePaceTokens, type RunTarget } from "./program.ts";
 
 export const EVENT_PREFIX = "chq-";
 export const LEGACY_EVENT_PREFIX = "campaign-hq-run-"; // from the old push script
@@ -13,26 +13,34 @@ function fallbackSteps(run: RunTarget) {
       ? `${run.distance_miles}mi`
       : `${run.minutes ?? 30}m`;
   if (!run.pace) return `- ${run.type} ${amount}`;
+  if (run.pace.startsWith("{")) return `- ${run.type} ${amount}`;
   const [m, s] = run.pace.split(":").map(Number);
   const pace = m * 60 + s;
   return `- ${run.type} ${amount} ${clock(pace + 60)}/mi-${clock(pace - 30)}/mi Pace`;
 }
 
-export function workoutToEvent(workout: {
-  id: string;
-  local_date: string;
-  title: string;
-  prescription: string;
-  run_target: RunTarget | null;
-}) {
+export function workoutToEvent(
+  workout: {
+    id: string;
+    local_date: string;
+    title: string;
+    prescription: string;
+    run_target: RunTarget | null;
+  },
+  fiveKPerMile: number | null = null,
+) {
   const run = workout.run_target;
-  const steps = run ? (run.steps ?? fallbackSteps(run)) : "";
+  const steps = resolvePaceTokens(
+    run ? (run.steps ?? fallbackSteps(run)) : "",
+    fiveKPerMile,
+  );
+  const prescription = resolvePaceTokens(workout.prescription, fiveKPerMile);
   return {
     category: "WORKOUT",
     type: "Run",
     start_date_local: `${workout.local_date}T00:00:00`,
     name: workout.title,
-    description: [workout.prescription, steps].filter(Boolean).join("\n\n"),
+    description: [prescription, steps].filter(Boolean).join("\n\n"),
     external_id: `${EVENT_PREFIX}${workout.id}`,
   };
 }

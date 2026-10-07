@@ -1,6 +1,7 @@
 import { syncRunsQuietly } from "@/lib/intervals";
 import Link from "next/link";
-import { requireCampaign } from "@/lib/data";
+import { getCurrentFiveK, requireCampaign } from "@/lib/data";
+import { clockPace } from "@/lib/program";
 import { M_PER_MILE, pace, shiftDate, shortDate } from "@/lib/domain";
 import { ObjectiveNav } from "@/components/objective-nav";
 import { RunForm } from "@/components/record-forms";
@@ -12,6 +13,7 @@ export default async function RunningPage({
   searchParams: Promise<{ edit?: string }>;
 }) {
   const { db, campaign, today } = await requireCampaign();
+  const fiveKNow = await getCurrentFiveK(campaign.id, db);
   await syncRunsQuietly(db, campaign);
   const params = await searchParams;
   const [result, edited] = await Promise.all([
@@ -59,6 +61,15 @@ export default async function RunningPage({
       <p className="eyebrow">Objectives / running</p>
       <h1>RUNNING REPORT</h1>
       <ObjectiveNav />
+      {fiveKNow && (
+        <div className="callout">
+          <strong>Training paces</strong> follow your 5K of{" "}
+          {clockPace(fiveKNow.fiveKSeconds)} ({clockPace(fiveKNow.perMile)}/mi,{" "}
+          {fiveKNow.source}): easy about {clockPace(fiveKNow.perMile + 120)}/mi,
+          tempo about {clockPace(fiveKNow.perMile + 30)}/mi. Log a faster 5K and
+          every upcoming run, on HQ and your watch, speeds up to match.
+        </div>
+      )}
       <div className="grid three">
         <div className="panel panel-dark">
           <p className="eyebrow">Campaign mileage</p>

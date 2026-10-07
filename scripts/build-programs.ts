@@ -5,7 +5,6 @@ import { parseProgram } from "../src/lib/program.ts";
 
 const START = "2026-01-05"; // Monday, campaign day one
 const WEEKS = 39; // through Sunday October 4, 2026
-const TEST_WEEKS = [13, 26, 39]; // running 5K time trials
 
 type Exercise = {
   name: string;
@@ -192,236 +191,292 @@ function liftingSession(k: number): Workout {
 
 // ---------- Running: Mon easy, Wed quality, Sun long, optional Fri ----------
 
-const round = (n: number) => Math.round(n * 2) / 2;
+// Paces are relative to the runner's current 5K pace per mile, written as
+// {pace:+120} or {range:+90..+150}; the app fills them in from the latest
+// measured 5K, so the plan speeds up as the 5K improves. Steps are
+// Intervals.icu workout text and have no warm-up or cool-down by request.
+const EASY = "{range:+90..+150}";
+const LONG = "{range:+100..+165}";
+const TEMPO = "{range:+20..+45}";
+const FIVE_K = "{range:-10..+10}";
+const TIME_TRIALS = [6, 13, 20, 26, 33];
+const FINAL_WEEK = 39;
+const deloadWeek = (w: number) => w % 4 === 0 && !TIME_TRIALS.includes(w);
+const scale = (minutes: number, w: number) =>
+  Math.round(minutes * (deloadWeek(w) ? 0.75 : 1));
 
-function easyPace(week: number) {
-  return week <= 12 ? "11:00" : week <= 26 ? "10:40" : "10:20";
+function run(
+  week: number,
+  day: string,
+  title: string,
+  minutes: number,
+  type: string,
+  pace: string,
+  steps: string,
+  notes: string,
+): Workout {
+  return {
+    week,
+    day,
+    kind: "run",
+    title,
+    run: { type, minutes, pace },
+    steps,
+    notes,
+  };
 }
 
-// Intervals.icu workout text. The app pushes it to Intervals.icu, which sends
-// it to Garmin as a structured workout.
-const sec = (pace: string) => {
-  const [m, s2] = pace.split(":").map(Number);
-  return m * 60 + s2;
-};
-const clock = (total: number) =>
-  `${Math.floor(total / 60)}:${String(total % 60).padStart(2, "0")}`;
-const paceRange = (pace: string, slower: number, faster: number) =>
-  `${clock(sec(pace) + slower)}/mi-${clock(sec(pace) - faster)}/mi Pace`;
-const easyTarget = (pace: string) => paceRange(pace, 60, 30);
-const block = (...lines: string[]) => lines.join("\n");
+// Weeks 1–6 alternate running and walking; the run segment grows each week.
+function runWalk(week: number, total: number, rate: string) {
+  const segment = [2, 3, 4, 3, 5, 4][week - 1];
+  const reps = Math.max(1, Math.round(total / (segment + 1)));
+  return {
+    minutes: reps * (segment + 1),
+    label: `run ${segment} / walk 1`,
+    steps: `${reps}x\n- Run ${segment}m ${rate}\n- Walk 1m`,
+  };
+}
 
-type Rep = { count: number; work: string; pace: string; recover: string };
+function timeTrial(week: number): Workout {
+  const final = week === FINAL_WEEK;
+  return {
+    week,
+    day: "sun",
+    kind: "run",
+    title: final ? "Final 5K" : "5K time trial",
+    run: { type: "race", distance_miles: 3.1 },
+    steps: "- 5K 5km",
+    notes: final
+      ? "The campaign 5K. Run it hard and even; sub-25 is the stretch goal. It saves as a measured 5K automatically."
+      : "Run 5K as fast as you can hold evenly; walk if you must. Jog a few minutes first. It saves as a measured 5K and resets every pace in the plan.",
+  };
+}
 
 function runningWeek(week: number): Workout[] {
-  const deload = week % 4 === 0 || TEST_WEEKS.includes(week);
-  const factor = deload ? 0.75 : 1;
-  const easy = round(Math.min(4.5, 2.5 + (week - 1) * 0.06) * factor);
-  const long = round(Math.min(8, 3.5 + (week - 1) * 0.15) * factor);
-  const optional = round(Math.min(3.5, 2 + (week - 1) * 0.05));
-  const pace = easyPace(week);
-  const easySteps = (miles: number) => `- Easy ${miles}mi ${easyTarget(pace)}`;
-  const withStrides = (miles: number, count: number) =>
-    block(
-      easySteps(miles),
-      "",
-      `${count}x`,
-      `- Stride 20s ${paceRange("7:30", 30, 30)}`,
-      `- Walk back 60s`,
-    );
-  const reps = (r: Rep, total: number) =>
-    block(
-      `- Warmup 1mi ${easyTarget(pace)}`,
-      "",
-      `${r.count}x`,
-      `- Rep ${r.work} ${paceRange(r.pace, 5, 5)}`,
-      `- Recover ${r.recover} ${easyTarget(pace)}`,
-      "",
-      `- Cooldown ${Math.max(0.5, round(total - 1 - 0.5 * r.count))}mi ${easyTarget(pace)}`,
-    );
-  const workouts: Workout[] = [];
-
-  // Wednesday: the week's quality run (the baseline 5K in week 1).
-  if (week === 1) {
-    workouts.push({
-      week,
-      day: "wed",
-      kind: "run",
-      title: "Baseline 5K",
-      run: { type: "race", distance_miles: 3.1 },
-      notes:
-        "Steady, honest effort to see where you start. Log it on Running as a measured 5K.",
-      steps: block(
-        `- Warmup 10m ${easyTarget(pace)}`,
-        "- 5K effort 5km 10:30/mi-8:00/mi Pace",
-        `- Cooldown 5m ${easyTarget(pace)}`,
-      ),
-    });
-  } else if (TEST_WEEKS.includes(week)) {
-    workouts.push({
-      week,
-      day: "wed",
-      kind: "run",
-      title: "Easy run with strides",
-      run: { type: "easy", distance_miles: easy, pace },
-      notes:
-        "Finish with 4 × 20-second relaxed strides. Sunday is a 5K time trial.",
-      steps: withStrides(easy, 4),
-    });
-  } else if (week <= 12) {
-    const count = week < 7 ? 4 : 6;
-    workouts.push({
-      week,
-      day: "wed",
-      kind: "run",
-      title: "Easy run with strides",
-      run: { type: "easy", distance_miles: easy, pace },
-      notes: `Finish with ${count} × 20-second strides, walking back between.`,
-      steps: withStrides(easy, count),
-    });
-  } else if (week <= 26) {
-    const count = deload ? 2 : Math.min(4, 2 + Math.floor((week - 13) / 4));
-    const tempo = week <= 19 ? "9:10" : "8:50";
-    const total = round(easy + 1);
-    workouts.push({
-      week,
-      day: "wed",
-      kind: "run",
-      title: "Tempo intervals",
-      run: { type: "tempo", distance_miles: total, pace: tempo },
-      notes: `1 mile easy, then ${count} × 8 minutes at ${tempo}/mi with 2 minutes easy jog between, then easy to finish. Comfortably hard, not racing.`,
-      steps: block(
-        `- Warmup 1mi ${easyTarget(pace)}`,
-        "",
-        `${count}x`,
-        `- Tempo 8m ${paceRange(tempo, 10, 10)}`,
-        `- Recover 2m ${easyTarget(pace)}`,
-        "",
-        `- Cooldown ${Math.max(0.5, round(total - 1 - count))}mi ${easyTarget(pace)}`,
-      ),
-    });
-  } else {
-    const plans: Array<Rep & { text: string }> = [
-      {
-        count: 5,
-        work: "800mtr",
-        pace: "7:55",
-        recover: "400mtr",
-        text: "5 × 800 m at 7:55/mi pace, 400 m jog between",
-      },
-      {
-        count: 6,
-        work: "800mtr",
-        pace: "7:55",
-        recover: "400mtr",
-        text: "6 × 800 m at 7:55/mi pace, 400 m jog between",
-      },
-      {
-        count: 4,
-        work: "1km",
-        pace: "8:00",
-        recover: "2m",
-        text: "4 × 1 km at 8:00/mi pace, 2 minutes jog between",
-      },
-      {
-        count: 5,
-        work: "1km",
-        pace: "8:00",
-        recover: "2m",
-        text: "5 × 1 km at 8:00/mi pace, 2 minutes jog between",
-      },
-      {
-        count: 3,
-        work: "1mi",
-        pace: "8:05",
-        recover: "3m",
-        text: "3 × 1 mile at 8:05/mi, 3 minutes jog between",
-      },
-    ];
-    const plan = deload
-      ? {
-          count: 4,
-          work: "400mtr",
-          pace: "7:45",
-          recover: "2m",
-          text: "4 × 400 m at 7:45/mi pace, full recovery",
-        }
-      : plans[(week - 27) % plans.length];
-    const total = round(easy + 1.5);
-    workouts.push({
-      week,
-      day: "wed",
-      kind: "run",
-      title: "5K-pace intervals",
-      run: { type: "interval", distance_miles: total, pace: "8:00" },
-      notes: `1 mile easy warm-up, then ${plan.text}, then easy to finish. 8:03/mi is sub-25 pace.`,
-      steps: reps(plan, total),
-    });
-  }
+  const out: Workout[] = [];
+  const phase =
+    week <= 6
+      ? "runwalk"
+      : week <= 12
+        ? "base"
+        : week <= 26
+          ? "tempo"
+          : "sharpen";
+  const tt = TIME_TRIALS.includes(week) || week === FINAL_WEEK;
 
   // Monday: easy.
-  workouts.push({
+  const easyMin = scale(
+    phase === "runwalk"
+      ? 24 + (week - 1)
+      : phase === "base"
+        ? 20 + (week - 7) * 2
+        : phase === "tempo"
+          ? 30 + Math.floor((week - 13) / 2)
+          : 38,
     week,
-    day: "mon",
-    kind: "run",
-    title: "Easy run",
-    run: { type: "easy", distance_miles: easy, pace },
-    notes:
-      week === 1
-        ? "Conversational pace. Walk breaks are fine."
-        : "Conversational pace.",
-    steps: easySteps(easy),
-  });
-
-  // Sunday: long run, or a 5K time trial in test weeks (October 4 is the goal race).
-  if (TEST_WEEKS.includes(week)) {
-    const final = week === 39;
-    workouts.push({
-      week,
-      day: "sun",
-      kind: "run",
-      title: final ? "Final 5K: sub-25 attempt" : "5K time trial",
-      run: {
-        type: "race",
-        distance_miles: 3.1,
-        pace: final ? "8:00" : undefined,
-      },
-      notes: final
-        ? "Goal: under 25:00. Even splits around 8:00/mi, push the last kilometre. Log it as a measured 5K."
-        : "Warm up a mile, then run 5K hard and even. Log it on Running as a measured 5K.",
-      steps: block(
-        `- Warmup 1mi ${easyTarget(pace)}`,
-        final
-          ? `- 5K 5km ${paceRange("8:00", 5, 10)}`
-          : `- 5K time trial 5km ${paceRange("8:30", 60, 40)}`,
-        `- Cooldown 0.5mi ${easyTarget(pace)}`,
+  );
+  if (phase === "runwalk") {
+    const rw = runWalk(week, easyMin, EASY);
+    out.push(
+      run(
+        week,
+        "mon",
+        "Easy run/walk",
+        rw.minutes,
+        "easy",
+        "{pace:+120}",
+        rw.steps,
+        `${rw.label}, ${rw.minutes} minutes. Conversational; slow down whenever you need to.`,
       ),
-    });
+    );
   } else {
-    workouts.push({
-      week,
-      day: "sun",
-      kind: "run",
-      title: deload ? "Long run (lighter week)" : "Long run",
-      run: { type: "long", distance_miles: long, pace },
-      notes: "Slow and relaxed. Time on feet matters more than pace.",
-      steps: `- Long run ${long}mi ${easyTarget(pace)}`,
-    });
+    out.push(
+      run(
+        week,
+        "mon",
+        "Easy run",
+        easyMin,
+        "easy",
+        "{pace:+120}",
+        `- Easy ${easyMin}m ${EASY}`,
+        "Conversational pace. Walk breaks are fine.",
+      ),
+    );
   }
 
-  // Friday: optional easy miles toward the 500.
-  if (week !== 39)
-    workouts.push({
+  // Wednesday: the week's quality session.
+  if (phase === "runwalk" || (phase === "base" && week <= 8)) {
+    const total = scale(phase === "runwalk" ? 24 + (week - 1) : 26, week);
+    if (phase === "runwalk") {
+      const rw = runWalk(week, total, EASY);
+      out.push(
+        run(
+          week,
+          "wed",
+          "Easy run/walk",
+          rw.minutes,
+          "easy",
+          "{pace:+120}",
+          rw.steps,
+          `${rw.label}, ${rw.minutes} minutes.`,
+        ),
+      );
+    } else {
+      out.push(
+        run(
+          week,
+          "wed",
+          "Easy run",
+          total,
+          "easy",
+          "{pace:+120}",
+          `- Easy ${total}m ${EASY}`,
+          "Conversational pace.",
+        ),
+      );
+    }
+  } else if (phase === "base") {
+    const easy = scale(22 + (week - 9), week);
+    out.push(
+      run(
+        week,
+        "wed",
+        "Easy run with strides",
+        easy + 5,
+        "easy",
+        "{pace:+120}",
+        `- Easy ${easy}m ${EASY}\n\n4x\n- Stride 20s\n- Walk 60s`,
+        "Finish with 4 relaxed 20-second strides: quick and smooth, not a sprint.",
+      ),
+    );
+  } else if (phase === "tempo") {
+    const reps = deloadWeek(week)
+      ? 2
+      : Math.min(4, 2 + Math.floor((week - 13) / 4));
+    const work = week <= 19 ? 5 : 6;
+    const after = scale(10, week);
+    const total = reps * (work + 2) + after;
+    out.push(
+      run(
+        week,
+        "wed",
+        "Tempo intervals",
+        total,
+        "tempo",
+        "{pace:+30}",
+        `${reps}x\n- Tempo ${work}m ${TEMPO}\n- Easy 2m ${EASY}\n\n- Easy ${after}m ${EASY}`,
+        `${reps} × ${work} minutes comfortably hard with 2 minutes easy between, then ${after} minutes easy. Jog a few minutes before the first rep.`,
+      ),
+    );
+  } else {
+    const plans = [
+      { reps: 6, work: 2 },
+      { reps: 6, work: 3 },
+      { reps: 5, work: 3 },
+      { reps: 4, work: 4 },
+      { reps: 5, work: 4 },
+    ];
+    const plan =
+      week === FINAL_WEEK
+        ? { reps: 3, work: 2 } // race week: stay sharp, stay fresh
+        : deloadWeek(week)
+          ? { reps: 4, work: 2 }
+          : plans[(week - 27) % plans.length];
+    const after = 10;
+    const total = plan.reps * (plan.work + 2) + after;
+    out.push(
+      run(
+        week,
+        "wed",
+        "5K-pace reps",
+        total,
+        "interval",
+        "{pace:+0}",
+        `${plan.reps}x\n- 5K pace ${plan.work}m ${FIVE_K}\n- Easy 2m ${EASY}\n\n- Easy ${after}m ${EASY}`,
+        `${plan.reps} × ${plan.work} minutes at your current 5K pace with 2 minutes easy between, then ${after} minutes easy. Jog a few minutes before the first rep.`,
+      ),
+    );
+  }
+
+  // Friday: optional easy.
+  if (week !== FINAL_WEEK) {
+    const opt = scale(
+      phase === "runwalk" ? 20 : phase === "base" ? 20 : 25,
       week,
-      day: "fri",
-      kind: "run",
-      title: "Optional easy run",
-      run: { type: "easy", distance_miles: optional, pace },
-      notes:
-        "Optional fourth run. Skip it if legs are heavy; take it when you feel good.",
-      steps: easySteps(optional),
-    });
-  return workouts;
+    );
+    if (phase === "runwalk") {
+      const rw = runWalk(week, opt, EASY);
+      out.push(
+        run(
+          week,
+          "fri",
+          "Optional easy run/walk",
+          rw.minutes,
+          "easy",
+          "{pace:+120}",
+          rw.steps,
+          `Optional. ${rw.label}. Skip it if your legs are heavy.`,
+        ),
+      );
+    } else {
+      out.push(
+        run(
+          week,
+          "fri",
+          "Optional easy run",
+          opt,
+          "easy",
+          "{pace:+120}",
+          `- Easy ${opt}m ${EASY}`,
+          "Optional fourth run. Skip it if your legs are heavy.",
+        ),
+      );
+    }
+  }
+
+  // Sunday: long run, or a 5K time trial.
+  if (tt) out.push(timeTrial(week));
+  else {
+    const longMin = scale(
+      phase === "runwalk"
+        ? 30 + (week - 1) * 2
+        : phase === "base"
+          ? 35 + (week - 7) * 3
+          : phase === "tempo"
+            ? Math.min(70, 50 + (week - 13) * 2)
+            : 70,
+      week,
+    );
+    if (phase === "runwalk") {
+      const rw = runWalk(week, longMin, LONG);
+      out.push(
+        run(
+          week,
+          "sun",
+          "Long run/walk",
+          rw.minutes,
+          "long",
+          "{pace:+130}",
+          rw.steps,
+          `${rw.label}, ${rw.minutes} minutes. Time on your feet is the point.`,
+        ),
+      );
+    } else {
+      out.push(
+        run(
+          week,
+          "sun",
+          deloadWeek(week) ? "Long run (lighter week)" : "Long run",
+          longMin,
+          "long",
+          "{pace:+130}",
+          `- Long run ${longMin}m ${LONG}`,
+          "Slow and relaxed. Walk breaks are fine.",
+        ),
+      );
+    }
+  }
+  return out;
 }
 
 // ---------- Write and check ----------
@@ -447,11 +502,18 @@ const lifting = {
   training_maxes: TRAINING_MAXES,
   assistance: ASSISTANCE,
 };
-const running = build(
-  "Campaign running: sub-25 5K and 500 miles",
-  "Mon easy, Wed quality, Sun long, optional Fri easy. Weeks 1–12 build an aerobic base with strides; 13–26 add tempo work; 27–39 sharpen with 5K-pace intervals. Every fourth week is lighter. Baseline 5K on Wednesday of week 1, time trials in weeks 13 and 26, and the goal attempt on Sunday October 4, 2026.",
-  weeks.flatMap(runningWeek),
-);
+const running = {
+  ...build(
+    "Campaign running: 5K build",
+    "Mon easy, Wed quality, Sun long, optional Fri easy, all by time. Weeks 1–6 run/walk; 7–12 continuous easy running with strides; 13–26 tempo intervals; 27–39 5K-pace reps. Paces follow your latest measured 5K (starting from the 30:00 baseline on Jan 7) and reset after each time trial (weeks 6, 13, 20, 26, 33). Every fourth week is lighter. Final 5K on Sunday October 4, 2026.",
+    // Monday's and Wednesday's runs of week 1 already happened under the
+    // previous plan (Wednesday was the baseline 5K).
+    weeks
+      .flatMap(runningWeek)
+      .filter((w) => !(w.week === 1 && (w.day === "mon" || w.day === "wed"))),
+  ),
+  baseline_5k: "30:00",
+};
 
 mkdirSync("programs", { recursive: true });
 for (const [file, program] of [
@@ -470,18 +532,30 @@ for (const [file, program] of [
     result.warnings,
   );
 }
+// Rough mileage: time at an average pace that improves from about 12:00/mi
+// in week 1 to about 10:00/mi by week 39 (an assumption, not a promise).
+const paceAt = (week: number) => 720 - ((720 - 600) * (week - 1)) / 38;
 const miles = (optional: boolean) =>
   running.workouts
     .filter((w) => optional || w.day !== "fri")
-    .reduce((sum, w) => sum + (w.run?.distance_miles ?? 0), 0);
+    .reduce(
+      (sum, w) =>
+        sum +
+        (w.run?.distance_miles ??
+          ((w.run?.minutes ?? 0) * 60) / paceAt(w.week)),
+      0,
+    );
 console.log(
-  `Running: ${miles(false).toFixed(1)} mi required, ${miles(true).toFixed(1)} mi with optional Fridays`,
+  `Running: ~${miles(false).toFixed(0)} mi required, ~${miles(true).toFixed(0)} mi with optional Fridays`,
 );
-for (const w of [1, 4, 12, 20, 30, 39])
+for (const w of [1, 2, 6, 7, 13, 20, 27, 39])
   console.log(
     `  week ${w}:`,
     running.workouts
       .filter((x) => x.week === w)
-      .map((x) => `${x.day} ${x.run?.distance_miles}`)
-      .join(", "),
+      .map(
+        (x) =>
+          `${x.day} ${x.title} ${x.run?.minutes ?? x.run?.distance_miles + "mi"}`,
+      )
+      .join(" | "),
   );
