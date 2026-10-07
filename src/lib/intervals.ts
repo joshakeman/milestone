@@ -106,32 +106,62 @@ export async function pushPlannedRuns(db: Db, campaign: Campaign) {
   const events = (planned.data ?? []).map((w) =>
     workoutToEvent({ ...w, run_target: w.run_target as RunTarget | null }),
   );
-  if (events.length)
-    await call(connection.api_key, "/events/bulk?upsert=true", {
-      method: "POST",
-      body: JSON.stringify(events),
-    });
-  const wanted = new Set(events.map((e) => e.external_id));
+  // Intervals.icu only re-sends a workout to Garmin when the event is
+  // recreated, so changed workouts are deleted and created again rather than
+  // updated in place. Unchanged ones are left alone.
   const existing = (await call(
     connection.api_key,
     `/events?oldest=${today}&newest=${shiftDate(today, 400)}&category=WORKOUT`,
-  )) as Array<{ id: number; external_id?: string | null }>;
-  const stale = existing.filter(
+  )) as Array<{
+    id: number;
+    external_id?: string | null;
+    name?: string;
+    description?: string;
+    start_date_local?: string;
+  }>;
+  const ours = existing.filter(
     (e) =>
-      (e.external_id?.startsWith(EVENT_PREFIX) ||
-        e.external_id?.startsWith(LEGACY_EVENT_PREFIX)) &&
-      !wanted.has(e.external_id),
+      e.external_id?.startsWith(EVENT_PREFIX) ||
+      e.external_id?.startsWith(LEGACY_EVENT_PREFIX),
   );
-  if (stale.length)
+  const byId = new Map(ours.map((e) => [e.external_id!, e]));
+  const unchanged = new Set(
+    events
+      .filter((e) => {
+        const current = byId.get(e.external_id);
+        return (
+          current &&
+          current.name === e.name &&
+          (current.description ?? "") === e.description &&
+          current.start_date_local?.slice(0, 10) ===
+            e.start_date_local.slice(0, 10)
+        );
+      })
+      .map((e) => e.external_id),
+  );
+  const toDelete = ours.filter((e) => !unchanged.has(e.external_id!));
+  const toCreate = events.filter((e) => !unchanged.has(e.external_id));
+  if (toDelete.length)
     await call(connection.api_key, "/events/bulk-delete", {
       method: "PUT",
-      body: JSON.stringify(stale.map((e) => ({ id: e.id }))),
+      body: JSON.stringify(toDelete.map((e) => ({ id: e.id }))),
     });
+  if (toCreate.length)
+    await call(connection.api_key, "/events/bulk", {
+      method: "POST",
+      body: JSON.stringify(toCreate),
+    });
+  const wanted = new Set(events.map((e) => e.external_id));
+  const stale = toDelete.filter((e) => !wanted.has(e.external_id!));
   await db
     .from("intervals_connections")
     .update({ last_pushed_at: new Date().toISOString() })
     .eq("campaign_id", campaign.id);
-  return { pushed: events.length, removed: stale.length };
+  return {
+    pushed: events.length,
+    resent: toCreate.length,
+    removed: stale.length,
+  };
 }
 
 // Imports completed runs since the last pull (3-day overlap) and marks the
