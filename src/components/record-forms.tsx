@@ -15,14 +15,18 @@ function Hidden({
   date,
   current,
   newId,
+  withDate = true,
 }: {
   date: string;
   current: Existing;
   newId: string;
+  withDate?: boolean;
 }) {
   return (
     <>
-      <input type="hidden" name="date" value={current?.local_date ?? date} />
+      {withDate && (
+        <input type="hidden" name="date" value={current?.local_date ?? date} />
+      )}
       <input type="hidden" name="id" value={current?.id ?? ""} />
       <input type="hidden" name="revision" value={current?.revision ?? 0} />
       <input type="hidden" name="new_id" defaultValue={newId} />
@@ -209,6 +213,7 @@ export function SessionForm({
   template,
   exercises = [],
   workout = null,
+  today,
 }: {
   date: string;
   current?: Existing;
@@ -219,6 +224,7 @@ export function SessionForm({
     prescription: string;
   } | null;
   exercises?: Exercise[];
+  today?: string;
   workout?: {
     id: string;
     kind: string;
@@ -233,7 +239,7 @@ export function SessionForm({
   const [rows, setRows] = useState<Exercise[]>(exercises);
   return (
     <form ref={form} action={action} className="panel panel-gold">
-      <Hidden date={date} current={current} newId={newId} />
+      <Hidden date={date} current={current} newId={newId} withDate={false} />
       <input
         type="hidden"
         name="source_plan_id"
@@ -244,6 +250,21 @@ export function SessionForm({
         name="planned_workout_id"
         value={current?.planned_workout_id ?? workout?.id ?? ""}
       />
+      <label className="field">
+        <span>Date done</span>
+        <input
+          type="date"
+          name="date"
+          required
+          defaultValue={String(current?.local_date ?? date)}
+          max={today}
+        />
+        {plan && !current && (
+          <small>
+            Planned for this date. Change it if you did it on another day.
+          </small>
+        )}
+      </label>
       <div className="field-grid">
         <label className="field">
           <span>Session</span>

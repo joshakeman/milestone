@@ -89,6 +89,33 @@ export default async function Home() {
   const currentMaxes = maxesByLift(maxes);
   for (const result of [checkins, runs, lifts, sessions, weekly, programmed])
     if (result.error) throw new Error(result.error.message);
+  // Planned workouts from the last three days that haven't been recorded.
+  const recentPlanned = await db
+    .from("planned_workouts")
+    .select("id,local_date,title,kind")
+    .eq("campaign_id", campaign.id)
+    .gte("local_date", shiftDate(today, -3))
+    .lt("local_date", today)
+    .in("kind", ["lift", "run"])
+    .order("local_date");
+  const recentIds = (recentPlanned.data ?? []).map((w) => w.id);
+  const doneIds = new Set(
+    recentIds.length
+      ? (
+          (
+            await db
+              .from("training_sessions")
+              .select("planned_workout_id")
+              .eq("campaign_id", campaign.id)
+              .in("planned_workout_id", recentIds)
+          ).data ?? []
+        ).map((s) => s.planned_workout_id)
+      : [],
+  );
+  // Optional runs aren't worth nagging about.
+  const missed = (recentPlanned.data ?? []).filter(
+    (w) => !doneIds.has(w.id) && !/^optional/i.test(w.title),
+  );
   const todayCheckin =
     checkins.data?.find((c) => c.local_date === today) ?? null;
   const orders = evaluateOrders(
@@ -157,6 +184,36 @@ export default async function Home() {
             <h2>TODAY&apos;S TRAINING</h2>
             <Link href="/training">Open schedule →</Link>
           </div>
+          {missed.length > 0 && (
+            <div className="catch-up">
+              <p className="eyebrow">Not recorded yet</p>
+              <ul>
+                {missed.map((w) => (
+                  <li key={w.id}>
+                    <span>
+                      {new Date(`${w.local_date}T12:00:00Z`).toLocaleDateString(
+                        "en-US",
+                        {
+                          weekday: "short",
+                          timeZone: "UTC",
+                        },
+                      )}
+                      : {w.title}
+                    </span>
+                    <Link
+                      className="mini-link"
+                      href={`/training?date=${w.local_date}&workout=${w.id}#session-form`}
+                    >
+                      Record →
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <p className="subtle">
+                Did it late? Record it and set the date you actually did it.
+              </p>
+            </div>
+          )}
           <div className="panel">
             {sessions.data?.length ||
             plannedToday.length ||

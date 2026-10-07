@@ -212,7 +212,8 @@ export default async function TrainingPage({
               );
             })}
             {workouts.map((w) => {
-              const matching = recorded.find(
+              // Done on another day still counts for the planned workout.
+              const matching = sessions.find(
                 (s) => s.planned_workout_id === w.id,
               );
               return (
@@ -358,6 +359,7 @@ export default async function TrainingPage({
             date={pickedWorkout?.local_date ?? date}
             current={edited.data}
             template={pickedPlan}
+            today={today}
             workout={
               pickedWorkout && {
                 ...pickedWorkout,
