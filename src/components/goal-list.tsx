@@ -14,10 +14,12 @@ export function GoalList({
   orders,
   isToday,
   showStatus = false,
+  streaks = {},
 }: {
   orders: Evaluated[];
   isToday: boolean;
   showStatus?: boolean;
+  streaks?: Record<string, number>;
 }) {
   return (
     <ul className="orders">
@@ -36,6 +38,7 @@ export function GoalList({
             </span>
             <span className="order-label">
               {order.label}
+              <StreakBadge days={streaks[order.key]} />
               {(showStatus || state === "pending") && (
                 <small style={{ display: "block", opacity: 0.7 }}>
                   {state === "pending" ? "on track so far" : order.status}
@@ -57,5 +60,19 @@ export function GoalList({
         );
       })}
     </ul>
+  );
+}
+
+// Consecutive days a yes/no goal has been met, shown beside its name.
+export function StreakBadge({ days }: { days?: number }) {
+  if (!days) return null;
+  return (
+    <span
+      className="order-streak"
+      title={`Met ${days} day${days === 1 ? "" : "s"} in a row`}
+    >
+      {" "}
+      🔥 {days}
+    </span>
   );
 }

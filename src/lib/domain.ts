@@ -600,6 +600,38 @@ export function goalHistory(
   });
 }
 
+// Current run of consecutive met days for each yes/no goal in force on
+// `date`, counting back from it. An unanswered `date` doesn't break the run
+// (the day isn't over); any earlier day that isn't met ends it.
+export function checkStreaks(
+  start: string,
+  date: string,
+  checkins: Checkin[],
+  versions: Parameters<typeof ordersForDate>[0],
+  goals: Goal[],
+) {
+  const byDate = new Map(checkins.map((c) => [c.local_date, c]));
+  const streaks: Record<string, number> = {};
+  const open = new Set(
+    ordersForDate(versions, date, false, goals)
+      .filter((o) => o.kind === "check")
+      .map((o) => o.key),
+  );
+  for (const key of open) streaks[key] = 0;
+  for (let d = date; d >= start && open.size; d = shiftDate(d, -1)) {
+    const evaluated = evaluateOrders(
+      byDate.get(d) ?? null,
+      ordersForDate(versions, d, false, goals),
+    );
+    for (const key of [...open]) {
+      const status = evaluated.find((o) => o.key === key)?.status;
+      if (status === "met") streaks[key]++;
+      else if (!(d === date && status === "unrecorded")) open.delete(key);
+    }
+  }
+  return streaks;
+}
+
 // Daily well-being scores with a trailing 7-day mean over the days that
 // have a score.
 export function wellbeingSeries(

@@ -3,11 +3,13 @@ import { GoalList } from "@/components/goal-list";
 import { CheckInForm } from "@/components/check-in-form";
 import { requireCampaign, getGoals, getOrders } from "@/lib/data";
 import {
+  checkStreaks,
   customGoalsForDate,
   evaluateOrders,
   goalToOrder,
   ordersForDate,
   shortDate,
+  type Checkin,
 } from "@/lib/domain";
 
 export default async function CheckinPage({
@@ -20,18 +22,28 @@ export default async function CheckinPage({
   const date = /^\d{4}-\d{2}-\d{2}$/.test(params.date ?? "")
     ? params.date!
     : today;
-  const [checkinResult, versions, goals] = await Promise.all([
+  const [history, versions, goals] = await Promise.all([
     db
       .from("daily_check_ins")
       .select("*")
       .eq("campaign_id", campaign.id)
-      .eq("local_date", date)
-      .maybeSingle(),
+      .gte("local_date", campaign.start_date)
+      .lte("local_date", date)
+      .order("local_date", { ascending: false })
+      .limit(400),
     getOrders(campaign.id, db),
     getGoals(campaign.id, db),
   ]);
-  if (checkinResult.error) throw new Error(checkinResult.error.message);
-  const current = checkinResult.data;
+  if (history.error) throw new Error(history.error.message);
+  const checkins = (history.data ?? []) as Checkin[];
+  const current = checkins.find((c) => c.local_date === date) ?? null;
+  const streaks = checkStreaks(
+    campaign.start_date,
+    date,
+    checkins,
+    versions,
+    goals,
+  );
   const dayOrders = ordersForDate(versions, date, false, goals);
   const orders = evaluateOrders(current, dayOrders);
   return (
@@ -79,6 +91,7 @@ export default async function CheckinPage({
             dropped={ordersForDate(versions, date, true)
               .filter((o) => !o.active)
               .map((o) => o.key)}
+            streaks={streaks}
           />
         </div>
         <aside className="panel panel-dark">
@@ -87,7 +100,12 @@ export default async function CheckinPage({
             {orders.filter((o) => o.status === "met").length} / {orders.length}{" "}
             complete
           </h2>
-          <GoalList orders={orders} isToday={date === today} showStatus />
+          <GoalList
+            orders={orders}
+            isToday={date === today}
+            showStatus
+            streaks={streaks}
+          />
           <div className="rule" />
           <p className="subtle">
             Orders are calculated from your entries. One missed order does not

@@ -3,6 +3,7 @@ import { useActionState, useEffect, useRef } from "react";
 import { saveCheckin } from "@/app/actions";
 import { initialActionState } from "@/lib/action-state";
 import { FormStatus } from "@/components/form-status";
+import { StreakBadge } from "@/components/goal-list";
 import type { Checkin, Order } from "@/lib/domain";
 
 function Choice({
@@ -34,11 +35,13 @@ export function CheckInForm({
   current,
   goals = [],
   dropped = [],
+  streaks = {},
 }: {
   date: string;
   current: Checkin | null;
   goals?: Order[];
   dropped?: string[];
+  streaks?: Record<string, number>;
 }) {
   // Weight and training stay: the weight trend and training log use them.
   const show = (key: string) => !dropped.includes(key);
@@ -180,7 +183,10 @@ export function CheckInForm({
         <h2>Conduct</h2>
         <div className="grid two">
           <fieldset className="field" hidden={!show("sweets")}>
-            <legend>Sweets consumed?</legend>
+            <legend>
+              Sweets consumed?
+              <StreakBadge days={streaks.sweets} />
+            </legend>
             <div className="choice-row">
               <Choice
                 name="sweets"
@@ -203,7 +209,10 @@ export function CheckInForm({
             </div>
           </fieldset>
           <fieldset className="field" hidden={!show("soda")}>
-            <legend>Soda consumed?</legend>
+            <legend>
+              Soda consumed?
+              <StreakBadge days={streaks.soda} />
+            </legend>
             <div className="choice-row">
               <Choice
                 name="soda"
@@ -226,7 +235,10 @@ export function CheckInForm({
             </div>
           </fieldset>
           <fieldset className="field" hidden={!show("reading")}>
-            <legend>Reading done?</legend>
+            <legend>
+              Reading done?
+              <StreakBadge days={streaks.reading} />
+            </legend>
             <div className="choice-row">
               <Choice
                 name="reading"
@@ -274,7 +286,10 @@ export function CheckInForm({
                 const answer = current?.custom?.[goal.key];
                 return goal.kind === "check" ? (
                   <fieldset className="field" key={goal.key}>
-                    <legend>{goal.label}</legend>
+                    <legend>
+                      {goal.label}
+                      <StreakBadge days={streaks[goal.key]} />
+                    </legend>
                     <div className="choice-row">
                       {[
                         ["", "Unrecorded"],

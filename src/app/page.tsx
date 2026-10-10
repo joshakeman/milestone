@@ -23,6 +23,7 @@ import {
   weightSituation,
   outcomeStamp,
   campaignDays,
+  checkStreaks,
   streakStats,
   wellbeingSeries,
 } from "@/lib/domain";
@@ -131,6 +132,13 @@ export default async function Home() {
     goals,
   );
   const streak = streakStats(days, today);
+  const goalStreaks = checkStreaks(
+    campaign.start_date,
+    today,
+    checkins.data ?? [],
+    versions,
+    goals,
+  );
   const feeling =
     wellbeingSeries(checkins.data ?? [], shiftDate(today, -6), today).at(-1)
       ?.average ?? null;
@@ -332,7 +340,7 @@ export default async function Home() {
               {orders.filter((o) => o.status === "unrecorded").length}{" "}
               unrecorded
             </p>
-            <GoalList orders={orders} isToday />
+            <GoalList orders={orders} isToday streaks={goalStreaks} />
           </div>
         </section>
       </div>

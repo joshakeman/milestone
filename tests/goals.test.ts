@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
+  checkStreaks,
   dayScore,
   evaluateOrders,
   goalHistory,
@@ -180,4 +181,36 @@ test("ratings count only when they have a target", () => {
     );
   assert.deepEqual(status(7), ["met"]);
   assert.deepEqual(status(6), ["missed"]);
+});
+
+test("yes/no goal streaks count back and let today stay open", () => {
+  const checkins: Checkin[] = [
+    { ...base, local_date: "2026-01-10", soda: true, sweets: false },
+    { ...base, local_date: "2026-01-11", soda: false, sweets: false },
+    {
+      ...base,
+      local_date: "2026-01-12",
+      soda: false,
+      sweets: false,
+      custom: { s: true },
+    },
+  ];
+  // Jan 13 (today) not answered yet: streaks run through yesterday.
+  const streaks = checkStreaks("2026-01-05", "2026-01-13", checkins, [], [
+    stretch,
+    water,
+  ]);
+  assert.equal(streaks.sweets, 3);
+  assert.equal(streaks.soda, 2);
+  assert.equal(streaks.s, 1);
+  assert.equal(streaks.reading, 0);
+  assert.equal(streaks.w, undefined);
+  const broken = checkStreaks(
+    "2026-01-05",
+    "2026-01-12",
+    [...checkins.slice(0, 2), { ...checkins[2], sweets: true }],
+    [],
+    [],
+  );
+  assert.equal(broken.sweets, 0);
 });
