@@ -6,6 +6,7 @@ import {
   getMaxes,
   getCurrentFiveK,
   getGoals,
+  getLongTermGoals,
   getOrders,
   maxesByLift,
   workoutContext,
@@ -26,6 +27,7 @@ import {
   checkStreaks,
   streakStats,
   wellbeingSeries,
+  longTermProgress,
 } from "@/lib/domain";
 import { CampaignGrid } from "@/components/campaign-grid";
 
@@ -43,6 +45,7 @@ export default async function Home() {
     maxes,
     goals,
     fiveK,
+    longTerm,
   ] = await Promise.all([
     db
       .from("daily_check_ins")
@@ -86,6 +89,7 @@ export default async function Home() {
     getMaxes(campaign.id, db),
     getGoals(campaign.id, db),
     getCurrentFiveK(campaign.id, db),
+    getLongTermGoals(campaign.id, db),
   ]);
   const currentMaxes = maxesByLift(maxes);
   for (const result of [checkins, runs, lifts, sessions, weekly, programmed])
@@ -446,6 +450,38 @@ export default async function Home() {
           </Link>
         </section>
       </div>
+      {longTerm.length > 0 && (
+        <div className="grid three" style={{ marginTop: 24 }}>
+          {longTerm.map((goal) => {
+            const p = longTermProgress(goal, goal.done, today);
+            return (
+              <section key={goal.id} className="panel panel-gold">
+                <p className="eyebrow">
+                  {goal.name} / {Number(goal.target).toLocaleString("en-US")}{" "}
+                  {goal.unit}
+                </p>
+                <div>
+                  <span className="stat-number">
+                    {Number(p.done.toFixed(1)).toLocaleString("en-US")}
+                  </span>
+                  <span className="stat-unit">{goal.unit}</span>
+                </div>
+                <div className="progress">
+                  <span style={{ width: `${p.percent}%` }} />
+                </div>
+                <p className="subtle">
+                  {p.met
+                    ? "Goal met."
+                    : `${Math.abs(p.ahead).toFixed(1)} ${p.ahead >= 0 ? "ahead of" : "behind"} pace${p.perWeekNeeded != null ? ` · ${p.perWeekNeeded.toFixed(1)} a week to finish` : ""}`}
+                </p>
+                <Link href="/objectives/long-term" className="mini-link">
+                  Long-term goals →
+                </Link>
+              </section>
+            );
+          })}
+        </div>
+      )}
       <div className="callout">
         <strong>Campaign objective:</strong> 180 lb · 500 miles · sub-25 5K ·
         lift targets by October 4, 2026.

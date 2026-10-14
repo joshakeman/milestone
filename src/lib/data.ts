@@ -5,6 +5,7 @@ import {
   DEFAULT_ORDERS,
   LIFTS,
   type Goal,
+  type LongTermGoal,
   START,
   TARGET,
   ZONE,
@@ -182,4 +183,52 @@ export async function getCurrentFiveK(
       };
   }
   return null;
+}
+
+// Active long-term goals with the total logged between each goal's start
+// and target dates.
+export async function getLongTermGoals(
+  campaignId: string,
+  db: Awaited<ReturnType<typeof createClient>>,
+) {
+  const goals = await db
+    .from("long_term_goals")
+    .select("id,goal_key,name,unit,target,start_date,target_date,revision")
+    .eq("campaign_id", campaignId)
+    .eq("active", true)
+    .order("created_at");
+  // Before the long-term migration is applied, show nothing instead of failing.
+  if (goals.error?.code === "PGRST205" || goals.error?.code === "42P01")
+    return [];
+  if (goals.error) throw new Error(goals.error.message);
+  // Timer sessions add up to thousands of rows, past Supabase's 1,000-row
+  // page, so read every page.
+  const entries: Array<{
+    goal_id: string;
+    local_date: string;
+    amount: number;
+  }> = [];
+  for (let from = 0; ; from += 1000) {
+    const page = await db
+      .from("long_term_entries")
+      .select("goal_id,local_date,amount")
+      .eq("campaign_id", campaignId)
+      .order("id")
+      .range(from, from + 999);
+    if (page.error) throw new Error(page.error.message);
+    entries.push(...(page.data ?? []));
+    if ((page.data ?? []).length < 1000) break;
+  }
+  return (goals.data ?? []).map((goal) => ({
+    ...(goal as LongTermGoal & { revision: number }),
+    target: Number(goal.target),
+    done: entries
+      .filter(
+        (e) =>
+          e.goal_id === goal.id &&
+          e.local_date >= goal.start_date &&
+          e.local_date <= goal.target_date,
+      )
+      .reduce((sum, e) => sum + Number(e.amount), 0),
+  }));
 }

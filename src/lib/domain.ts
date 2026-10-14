@@ -674,3 +674,61 @@ export function ratingSeries(
   }
   return points;
 }
+
+export type LongTermGoal = {
+  id: string;
+  goal_key: string;
+  name: string;
+  unit: string;
+  target: number;
+  start_date: string;
+  target_date: string;
+};
+
+// Where a cumulative goal stands against a straight-line pace from its start
+// date to its target date. Days count inclusively, so on the start date one
+// day's share is already expected.
+export function longTermProgress(
+  goal: Pick<LongTermGoal, "target" | "start_date" | "target_date">,
+  done: number,
+  today: string,
+) {
+  const target = Number(goal.target);
+  const totalDays = daysBetween(goal.start_date, goal.target_date) + 1;
+  const clamped =
+    today < goal.start_date
+      ? goal.start_date
+      : today > goal.target_date
+        ? goal.target_date
+        : today;
+  const elapsed =
+    today < goal.start_date ? 0 : daysBetween(goal.start_date, clamped) + 1;
+  const daysLeft = today > goal.target_date ? 0 : totalDays - elapsed + 1;
+  const expected = (target * elapsed) / totalDays;
+  const remaining = Math.max(0, target - done);
+  const perDay = daysLeft > 0 ? remaining / daysLeft : null;
+  return {
+    done,
+    target,
+    percent: Math.min(100, (done / target) * 100),
+    expected,
+    ahead: done - expected,
+    remaining,
+    daysLeft,
+    perDayNeeded: perDay,
+    perWeekNeeded: perDay == null ? null : perDay * 7,
+    projected: elapsed > 0 ? (done / elapsed) * totalDays : null,
+    met: done >= target,
+  };
+}
+
+// "1h 25m" for hour goals, "12.5 pages" otherwise.
+export function amountText(amount: number, unit: string) {
+  if (unit === "hours") {
+    const minutes = Math.round(amount * 60);
+    const h = Math.floor(minutes / 60);
+    const m = minutes % 60;
+    return h ? (m ? `${h}h ${m}m` : `${h}h`) : `${m}m`;
+  }
+  return `${Number(amount.toFixed(2)).toLocaleString("en-US")} ${unit}`;
+}

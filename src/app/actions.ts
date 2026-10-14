@@ -75,6 +75,7 @@ function refresh() {
     "/objectives/weight",
     "/objectives/running",
     "/objectives/strength",
+    "/objectives/long-term",
     "/training",
     "/log",
     "/settings",
@@ -562,6 +563,7 @@ export async function deleteEntry(form: FormData) {
       "strength_entries",
       "training_sessions",
       "journal_entries",
+      "long_term_entries",
     ].includes(table) ||
     !/^[0-9a-f-]{36}$/i.test(id)
   )
@@ -1157,4 +1159,122 @@ export async function revokeHealthKey() {
     .eq("campaign_id", campaign.id);
   if (result.error) throw new Error(result.error.message);
   revalidatePath("/settings");
+}
+
+// Long-term cumulative goals (e.g. 500 hours worked by October 4).
+export async function saveLongTermGoal(
+  _state: ActionResult,
+  form: FormData,
+): Promise<ActionResult> {
+  try {
+    const { db, campaign } = await requireCampaign();
+    const name = limited(form, "name", 80);
+    const unit = limited(form, "unit", 20).toLowerCase();
+    if (!name) throw new Error("Name the goal.");
+    if (!unit) throw new Error("Give the unit, like hours or pages.");
+    const target = requiredNumber(form, "target", 0.01, 99999);
+    const start = date(form, "start_date");
+    const end = date(form, "target_date");
+    if (end <= start)
+      throw new Error("The target date must be after the start date.");
+    const record = {
+      name,
+      unit,
+      target,
+      start_date: start,
+      target_date: end,
+    };
+    const id = String(form.get("id") ?? "");
+    const revision = Number(form.get("revision") ?? 0);
+    if (id) {
+      const result = await db
+        .from("long_term_goals")
+        .update({ ...record, revision: revision + 1 })
+        .eq("id", id)
+        .eq("campaign_id", campaign.id)
+        .eq("revision", revision)
+        .select("id");
+      if (result.error) throw new Error(result.error.message);
+      if (!result.data?.length)
+        throw new Error(
+          "This goal changed on another device. Reload before saving.",
+        );
+    } else {
+      // The Shortcut names a goal by this key, so keep it short and stable.
+      const base =
+        name
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/^-+|-+$/g, "")
+          .slice(0, 32) || "goal";
+      const taken = await db
+        .from("long_term_goals")
+        .select("goal_key")
+        .eq("campaign_id", campaign.id);
+      if (taken.error) throw new Error(taken.error.message);
+      const keys = new Set((taken.data ?? []).map((g) => g.goal_key));
+      let key = base;
+      for (let n = 2; keys.has(key); n++) key = `${base}-${n}`;
+      const result = await db
+        .from("long_term_goals")
+        .insert({ campaign_id: campaign.id, goal_key: key, ...record });
+      if (result.error) throw new Error(result.error.message);
+    }
+    refresh();
+    return { ok: true, message: "Goal saved." };
+  } catch (error) {
+    return withError(error);
+  }
+}
+
+export async function retireLongTermGoal(form: FormData) {
+  const { db, campaign } = await requireCampaign();
+  const result = await db
+    .from("long_term_goals")
+    .update({ active: false })
+    .eq("id", String(form.get("id") ?? ""))
+    .eq("campaign_id", campaign.id);
+  if (result.error) throw new Error(result.error.message);
+  refresh();
+}
+
+export async function saveLongTermEntry(
+  _state: ActionResult,
+  form: FormData,
+): Promise<ActionResult> {
+  try {
+    const { db, campaign } = await requireCampaign();
+    const goalId = String(form.get("goal_id") ?? "");
+    const goal = await db
+      .from("long_term_goals")
+      .select("unit,start_date,target_date")
+      .eq("id", goalId)
+      .eq("campaign_id", campaign.id)
+      .maybeSingle();
+    if (goal.error) throw new Error(goal.error.message);
+    if (!goal.data) throw new Error("That goal no longer exists.");
+    const day = date(form);
+    if (day < goal.data.start_date || day > goal.data.target_date)
+      throw new Error("Choose a date between the goal's start and target.");
+    // Hour goals take hours and minutes, either of which may be blank.
+    const amount =
+      goal.data.unit === "hours"
+        ? (optionalNumber(form, "amount", 0, 99999) ?? 0) +
+          (optionalNumber(form, "minutes", 0, 999) ?? 0) / 60
+        : requiredNumber(form, "amount", 0.001, 99999);
+    if (!(amount > 0)) throw new Error("Enter how much to add.");
+    const result = await db.from("long_term_entries").insert({
+      id: String(form.get("new_id")),
+      campaign_id: campaign.id,
+      goal_id: goalId,
+      local_date: day,
+      amount: Math.round(amount * 1000) / 1000,
+      note: limited(form, "note", 500),
+    });
+    if (result.error) throw new Error(result.error.message);
+    refresh();
+    return { ok: true, message: "Added." };
+  } catch (error) {
+    return withError(error);
+  }
 }

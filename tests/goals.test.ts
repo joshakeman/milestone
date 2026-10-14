@@ -196,10 +196,13 @@ test("yes/no goal streaks count back and let today stay open", () => {
     },
   ];
   // Jan 13 (today) not answered yet: streaks run through yesterday.
-  const streaks = checkStreaks("2026-01-05", "2026-01-13", checkins, [], [
-    stretch,
-    water,
-  ]);
+  const streaks = checkStreaks(
+    "2026-01-05",
+    "2026-01-13",
+    checkins,
+    [],
+    [stretch, water],
+  );
   assert.equal(streaks.sweets, 3);
   assert.equal(streaks.soda, 2);
   assert.equal(streaks.s, 1);
@@ -213,4 +216,31 @@ test("yes/no goal streaks count back and let today stay open", () => {
     [],
   );
   assert.equal(broken.sweets, 0);
+});
+
+test("long-term goal pace", async () => {
+  const { longTermProgress } = await import("../src/lib/domain.ts");
+  const goal = {
+    target: 100,
+    start_date: "2026-01-01",
+    target_date: "2026-01-10",
+  };
+  const first = longTermProgress(goal, 0, "2026-01-01");
+  assert.equal(first.expected, 10);
+  assert.equal(first.daysLeft, 10);
+  assert.equal(first.perDayNeeded, 10);
+  const mid = longTermProgress(goal, 60, "2026-01-05");
+  assert.equal(mid.expected, 50);
+  assert.equal(mid.ahead, 10);
+  assert.equal(mid.daysLeft, 6);
+  assert.ok(Math.abs(mid.perDayNeeded! - 40 / 6) < 1e-9);
+  assert.equal(mid.projected, 120);
+  const before = longTermProgress(goal, 0, "2025-12-21");
+  assert.equal(before.expected, 0);
+  assert.equal(before.projected, null);
+  const after = longTermProgress(goal, 120, "2026-02-01");
+  assert.equal(after.daysLeft, 0);
+  assert.equal(after.perDayNeeded, null);
+  assert.equal(after.met, true);
+  assert.equal(after.percent, 100);
 });
