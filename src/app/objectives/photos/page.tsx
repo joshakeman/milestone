@@ -59,13 +59,13 @@ export default async function PhotosPage({
 
   return (
     <>
-      <p className="eyebrow">Objective / visual record</p>
+      <p className="eyebrow">Progress / photos</p>
       <h1>PROGRESS PHOTOS</h1>
       <ObjectiveNav />
 
       <div className="grid two" style={{ alignItems: "start" }}>
         <section className="panel panel-dark goal-photo">
-          <p className="eyebrow">The objective</p>
+          <p className="eyebrow">The goal</p>
           <h2>GOAL</h2>
           {goal && url(goal) ? (
             <img src={url(goal)} alt="Goal" />

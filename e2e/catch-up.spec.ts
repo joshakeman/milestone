@@ -7,7 +7,7 @@ const zoneDate = (offsetDays: number) => {
   }).format(d);
 };
 
-test("a missed workout shows on HQ and can be recorded on the day it was done", async ({
+test("a missed workout shows on Today and can be recorded on the day it was done", async ({
   page,
 }) => {
   page.on("dialog", (dialog) => dialog.accept());

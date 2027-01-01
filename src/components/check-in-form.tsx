@@ -180,7 +180,7 @@ export function CheckInForm({
         </p>
       )}
       <div className="form-section">
-        <h2>Conduct</h2>
+        <h2>Habits</h2>
         <div className="grid two">
           <fieldset className="field" hidden={!show("sweets")}>
             <legend>
@@ -196,14 +196,14 @@ export function CheckInForm({
               />
               <Choice
                 name="sweets"
-                value="no"
-                label="No"
+                value="yes"
+                label="Yes"
                 current={tri(current?.sweets)}
               />
               <Choice
                 name="sweets"
-                value="yes"
-                label="Yes"
+                value="no"
+                label="No"
                 current={tri(current?.sweets)}
               />
             </div>
@@ -222,14 +222,14 @@ export function CheckInForm({
               />
               <Choice
                 name="soda"
-                value="no"
-                label="No"
+                value="yes"
+                label="Yes"
                 current={tri(current?.soda)}
               />
               <Choice
                 name="soda"
-                value="yes"
-                label="Yes"
+                value="no"
+                label="No"
                 current={tri(current?.soda)}
               />
             </div>
@@ -326,7 +326,7 @@ export function CheckInForm({
       )}
       <div className="form-section">
         <label className="field">
-          <span>Field notes / optional</span>
+          <span>Notes / optional</span>
           <textarea
             name="notes"
             maxLength={3000}

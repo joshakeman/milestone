@@ -38,6 +38,11 @@ export function CampaignGrid({
     });
     if (months.at(-1)?.label !== label) months.push({ week: w, label });
   }
+  // A label needs about three columns. When a month gets fewer (a campaign
+  // starting late in the month), leave it unlabelled so names don't overlap.
+  const labels = months.filter(
+    (m, i) => i === months.length - 1 || months[i + 1].week - m.week >= 3,
+  );
 
   return (
     <div className="campaign-grid">
@@ -46,7 +51,7 @@ export function CampaignGrid({
           className="grid-months"
           style={{ gridTemplateColumns: `repeat(${weeks}, var(--cell))` }}
         >
-          {months.map((m) => (
+          {labels.map((m) => (
             <span key={m.week} style={{ gridColumn: m.week + 1 }}>
               {m.label}
             </span>

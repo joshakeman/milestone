@@ -74,11 +74,11 @@ export function WeeklyPlanForm({ plan }: { plan?: WeeklyPlan }) {
       </div>
       <FormStatus
         state={state}
-        label={plan ? "Save weekly order" : "Add weekly order"}
+        label={plan ? "Save weekly workout" : "Add weekly workout"}
       />
       {plan && (
         <p className="subtle">
-          <a href="/training#weekly-orders">Cancel editing</a>
+          <a href="/training?tab=schedule">Cancel editing</a>
         </p>
       )}
     </form>

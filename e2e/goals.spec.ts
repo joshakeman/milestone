@@ -79,9 +79,7 @@ test("built-in goals can be renamed, re-targeted, dropped and restored", async (
   ).toBeVisible();
   await page.goto("/check-in");
   await expect(page.getByText("Soda consumed?")).toBeHidden();
-  await expect(page.locator(".orders li", { hasText: "soda" })).toHaveCount(
-    0,
-  );
+  await expect(page.locator(".orders li", { hasText: "soda" })).toHaveCount(0);
 
   // Put both back the way they were.
   await page.goto("/settings#goals");
@@ -89,9 +87,7 @@ test("built-in goals can be renamed, re-targeted, dropped and restored", async (
     .locator(".goal-dropped", { hasText: "No soda" })
     .getByRole("button", { name: "Restore" })
     .click();
-  await expect(
-    page.locator(".goal-row", { hasText: "No soda" }),
-  ).toBeVisible();
+  await expect(page.locator(".goal-row", { hasText: "No soda" })).toBeVisible();
   // Matches before and after the name changes back.
   const renamed = page.locator(".goal-row", { hasText: /Protein/ });
   await renamed.locator("summary").click();

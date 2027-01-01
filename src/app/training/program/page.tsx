@@ -9,6 +9,7 @@ import {
   type LiftTarget,
 } from "@/lib/program";
 import { shortDate } from "@/lib/domain";
+import { WriteButton } from "@/components/demo-lock";
 
 export default async function ProgramPage() {
   const { db, campaign, today } = await requireCampaign();
@@ -54,11 +55,11 @@ export default async function ProgramPage() {
   const ended = (programs.data ?? []).filter((p) => p.archived_at);
   return (
     <>
-      <p className="eyebrow">Operational schedule / programs</p>
+      <p className="eyebrow">Training / programs</p>
       <h1>TRAINING PROGRAMS</h1>
       <p className="deck">
-        Import a full program once. Each day&apos;s workout then appears on HQ
-        and in the training schedule, ready to record.
+        Import a full program once. Each day&apos;s workout then appears on
+        Today and in the training schedule, ready to record.
       </p>
       <p>
         <Link href="/training">← Back to training</Link>
@@ -104,9 +105,9 @@ export default async function ProgramPage() {
                 </div>
                 <form action={endProgram}>
                   <input type="hidden" name="id" value={p.id} />
-                  <button className="button button-secondary">
+                  <WriteButton className="button button-secondary">
                     End program
-                  </button>
+                  </WriteButton>
                 </form>
               </li>
             );

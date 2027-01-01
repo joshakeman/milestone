@@ -131,7 +131,7 @@ test("a program previews, imports, shows today's workout, records and ends", asy
   await expect(
     page.locator(".todays-workout", { hasText: `${name} lift` }),
   ).toHaveCount(0);
-  await page.goto("/training");
+  await page.goto("/training?tab=history");
   await expect(
     page.locator(".log-list li", { hasText: `${name} lift` }),
   ).toBeVisible();

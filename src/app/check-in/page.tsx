@@ -19,9 +19,13 @@ export default async function CheckinPage({
 }) {
   const { db, campaign, today } = await requireCampaign();
   const params = await searchParams;
-  const date = /^\d{4}-\d{2}-\d{2}$/.test(params.date ?? "")
-    ? params.date!
-    : today;
+  // Only the campaign's days so far can be checked in.
+  const date =
+    /^\d{4}-\d{2}-\d{2}$/.test(params.date ?? "") &&
+    params.date! >= campaign.start_date &&
+    params.date! <= today
+      ? params.date!
+      : today;
   const [history, versions, goals] = await Promise.all([
     db
       .from("daily_check_ins")
@@ -50,14 +54,14 @@ export default async function CheckinPage({
     <>
       <div className="hero">
         <div>
-          <p className="eyebrow">Daily goals / field entry</p>
+          <p className="eyebrow">Daily goals</p>
           <h1>DAILY CHECK-IN</h1>
           <p className="deck">
             Record what happened. Blank answers stay unrecorded.
           </p>
         </div>
         <div className="hero-target">
-          <span className="eyebrow">For the record</span>
+          <span className="eyebrow">Date</span>
           <strong>{shortDate(date)}</strong>
         </div>
       </div>
@@ -108,11 +112,11 @@ export default async function CheckinPage({
           />
           <div className="rule" />
           <p className="subtle">
-            Orders are calculated from your entries. One missed order does not
+            Goals are scored from your entries. One missed goal doesn&apos;t
             erase the day.
           </p>
           <Link className="mini-link" href="/settings">
-            Adjust standing orders →
+            Edit daily goals →
           </Link>
         </aside>
       </div>

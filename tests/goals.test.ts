@@ -108,8 +108,19 @@ test("streaks count good days and let today stay open", () => {
   assert.equal(stats.best, 3);
   assert.equal(stats.perfect, 2);
   assert.equal(stats.reported, 6);
-  const broken = streakStats(
+  // A partly done today neither breaks the streak nor adds to it yet.
+  const partial = streakStats(
     [...days.slice(0, -1), { date: today, score: 0.2 }],
+    today,
+  );
+  assert.equal(partial.current, 3);
+  const good = streakStats(
+    [...days.slice(0, -1), { date: today, score: 0.8 }],
+    today,
+  );
+  assert.equal(good.current, 4);
+  const broken = streakStats(
+    [...days.slice(0, -2), { date: shiftDate(today, -1), score: 0.2 }],
     today,
   );
   assert.equal(broken.current, 0);

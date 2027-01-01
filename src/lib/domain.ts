@@ -504,7 +504,9 @@ export function streakStats(
   let current = 0;
   for (let i = past.length - 1; i >= 0; i--) {
     const d = past[i];
-    if (d.date === today && d.score == null) continue;
+    // Today is still in progress: it adds to the streak once it's good
+    // enough, but can't break it before the day is over.
+    if (d.date === today && (d.score == null || d.score < GOOD_DAY)) continue;
     if (d.score != null && d.score >= GOOD_DAY) current++;
     else break;
   }

@@ -37,7 +37,7 @@ export default async function LongTermPage() {
   const endpoint = `${host.startsWith("localhost") ? "http" : "https"}://${host}/api/progress`;
   return (
     <>
-      <p className="eyebrow">Objectives / long-term</p>
+      <p className="eyebrow">Progress / long-term</p>
       <h1>LONG-TERM GOALS</h1>
       <ObjectiveNav />
       {goals.map((goal) => {

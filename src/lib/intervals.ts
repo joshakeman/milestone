@@ -34,6 +34,8 @@ async function call(
       "Content-Type": "application/json",
     },
     cache: "no-store",
+  }).catch(() => {
+    throw new Error("Couldn't reach Intervals.icu. Try again in a minute.");
   });
   if (response.status === 429 && attempt < 3) {
     const wait = Math.min(5, Number(response.headers.get("retry-after")) || 1);

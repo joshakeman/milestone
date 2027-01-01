@@ -56,7 +56,7 @@ export default async function LogPage() {
       date: c.local_date,
       created_at: c.created_at,
       type: "CHECK-IN",
-      title: "Daily report",
+      title: "Check-in",
       description: [c.weight_lb != null ? `${c.weight_lb} lb` : "", c.notes]
         .filter(Boolean)
         .join(" · "),
@@ -98,7 +98,7 @@ export default async function LogPage() {
       date: j.local_date,
       created_at: j.created_at,
       type: j.kind.toUpperCase(),
-      title: j.kind === "milestone" ? "Milestone" : "Field note",
+      title: j.kind === "milestone" ? "Milestone" : "Note",
       description: j.body,
       table: "journal_entries",
     })),
@@ -111,19 +111,19 @@ export default async function LogPage() {
     .slice(0, 150);
   return (
     <>
-      <p className="eyebrow">Campaign archive</p>
-      <h1>CAMPAIGN LOG</h1>
+      <p className="eyebrow">History</p>
+      <h1>LOG</h1>
       <p className="deck">
         The record of check-ins, training, benchmarks, runs, milestones, and
         observations.
       </p>
       <div className="grid two" style={{ alignItems: "start" }}>
         <div>
-          <h2>ADD A FIELD NOTE</h2>
+          <h2>ADD A NOTE</h2>
           <JournalForm date={today} />
         </div>
         <section>
-          <h2>CHRONOLOGICAL RECORD</h2>
+          <h2>NEWEST FIRST</h2>
           {items.length ? (
             <ul className="log-list">
               {items.map((item) => (
@@ -151,9 +151,7 @@ export default async function LogPage() {
               ))}
             </ul>
           ) : (
-            <div className="empty">
-              The campaign log is waiting for its first entry.
-            </div>
+            <div className="empty">The log is waiting for its first entry.</div>
           )}
         </section>
       </div>

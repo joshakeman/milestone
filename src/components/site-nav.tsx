@@ -3,10 +3,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const NAV = [
-  ["/", "HQ"],
+  ["/", "Today"],
   ["/check-in", "Check-In"],
   ["/training", "Training"],
-  ["/objectives/weight", "Objectives"],
+  ["/objectives/weight", "Progress"],
   ["/log", "Log"],
 ] as const;
 const SIGNED_OUT = ["/login", "/setup"];

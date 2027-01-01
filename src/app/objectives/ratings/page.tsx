@@ -49,7 +49,7 @@ export default async function RatingsPage() {
   const end = [today, shiftDate(campaign.start_date, 13)].sort().at(-1)!;
   return (
     <>
-      <p className="eyebrow">Objective / how the days feel</p>
+      <p className="eyebrow">Progress / how the days feel</p>
       <h1>RATINGS</h1>
       <ObjectiveNav />
       <p className="deck">
@@ -96,7 +96,7 @@ export default async function RatingsPage() {
               </div>
               <div>
                 <strong>{overall == null ? "–" : overall.toFixed(1)}</strong>
-                <span>Campaign average</span>
+                <span>Average so far</span>
               </div>
               <div>
                 <strong>{scored.length}</strong>

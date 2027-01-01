@@ -13,6 +13,7 @@ import { HealthPanel } from "@/components/health-panel";
 import { headers } from "next/headers";
 import { StravaSyncForm } from "@/components/strava-sync-form";
 import { getConnection, stravaConfigured } from "@/lib/strava";
+import { isDemoSession } from "@/lib/demo";
 import { requireCampaign, getGoals, getOrders } from "@/lib/data";
 import {
   customGoalsForDate,
@@ -40,6 +41,7 @@ export default async function SettingsPage({
 }) {
   const { db, campaign, today, user } = await requireCampaign();
   const { strava: stravaStatus } = await searchParams;
+  const demo = await isDemoSession();
   const [strava, intervals, healthKey] = await Promise.all([
     getConnection(db, campaign.id),
     getIntervals(db, campaign.id),
@@ -88,8 +90,8 @@ export default async function SettingsPage({
   ];
   return (
     <>
-      <p className="eyebrow">Standing instructions</p>
-      <h1>CAMPAIGN SETTINGS</h1>
+      <p className="eyebrow">Settings</p>
+      <h1>SETTINGS</h1>
       <div className="grid two" style={{ alignItems: "start" }}>
         <section>
           <h2 id="goals">DAILY GOALS</h2>
@@ -98,93 +100,109 @@ export default async function SettingsPage({
             dropped={all.filter((g) => !g.active)}
           />
         </section>
-        <HealthPanel
-          connected={Boolean(healthKey.data)}
-          lastUsed={
-            healthKey.data?.last_used_at
-              ? when(healthKey.data.last_used_at)
-              : null
-          }
-          endpoint={endpoint}
-        />
-        <section className="panel" id="intervals">
-          <p className="eyebrow">Garmin via Intervals.icu</p>
-          <h2>INTERVALS.ICU</h2>
-          <p>
-            Your planned runs go to Intervals.icu, which puts them on your
-            Garmin calendar and watch. Runs your watch records come back into
-            the Running log and mark that day&apos;s planned run done.
-          </p>
-          {intervals ? (
-            <>
-              <p>
-                Connected
-                {intervals.athlete_name ? ` as ${intervals.athlete_name}` : ""}.
-                Plan last sent {when(intervals.last_pushed_at)}; runs last
-                checked {when(intervals.last_pulled_at)}. Runs are checked
-                automatically when you open HQ or Running.
-              </p>
-              <IntervalsSyncForm />
-              <details>
-                <summary>Replace key or disconnect</summary>
-                <IntervalsKeyForm replacing />
-                <form action={disconnectIntervalsAction}>
-                  <button className="button button-secondary">
-                    Disconnect Intervals.icu
-                  </button>
-                </form>
-              </details>
-            </>
-          ) : (
-            <IntervalsKeyForm replacing={false} />
-          )}
-        </section>
-        <section className="panel" id="strava">
-          <p className="eyebrow">Optional</p>
-          <h2>STRAVA</h2>
-          {stravaStatus && STRAVA_MESSAGES[stravaStatus] && (
-            <p role="status">{STRAVA_MESSAGES[stravaStatus]}</p>
-          )}
-          {strava ? (
-            <>
-              <p>
-                Connected
-                {strava.athlete_name ? ` as ${strava.athlete_name}` : ""}. Runs
-                sync automatically when you open HQ or Running.
-                {strava.last_synced_at &&
-                  ` Last synced ${new Date(strava.last_synced_at).toLocaleString("en-US", { timeZone: campaign.timezone, dateStyle: "medium", timeStyle: "short" })}.`}
-              </p>
-              <StravaSyncForm />
-              <form action={disconnectStravaAction}>
-                <button className="button button-secondary">
-                  Disconnect Strava
-                </button>
-              </form>
-            </>
-          ) : stravaConfigured() ? (
-            <>
-              <p>
-                Not needed when Intervals.icu is connected. Strava runs are
-                imported into the Running log; the same run arriving from both
-                is only counted once.
-              </p>
-              <Link
-                className="button button-gold"
-                href="/strava/connect"
-                prefetch={false}
-              >
-                Connect Strava
-              </Link>
-            </>
-          ) : (
-            <p className="subtle">
-              Add STRAVA_CLIENT_ID and STRAVA_CLIENT_SECRET to the server
-              environment to enable Strava.
+        {demo ? (
+          <section className="panel">
+            <p className="eyebrow">Connections</p>
+            <h2>INTEGRATIONS</h2>
+            <p>
+              Milestone can take nutrition and weight from an iPhone Shortcut,
+              send planned runs to a Garmin watch through Intervals.icu, and
+              import runs from Strava. They&apos;re turned off in the demo.
             </p>
-          )}
-        </section>
+          </section>
+        ) : (
+          <>
+            <HealthPanel
+              connected={Boolean(healthKey.data)}
+              lastUsed={
+                healthKey.data?.last_used_at
+                  ? when(healthKey.data.last_used_at)
+                  : null
+              }
+              endpoint={endpoint}
+            />
+            <section className="panel" id="intervals">
+              <p className="eyebrow">Garmin via Intervals.icu</p>
+              <h2>INTERVALS.ICU</h2>
+              <p>
+                Your planned runs go to Intervals.icu, which puts them on your
+                Garmin calendar and watch. Runs your watch records come back
+                into the Running log and mark that day&apos;s planned run done.
+              </p>
+              {intervals ? (
+                <>
+                  <p>
+                    Connected
+                    {intervals.athlete_name
+                      ? ` as ${intervals.athlete_name}`
+                      : ""}
+                    . Plan last sent {when(intervals.last_pushed_at)}; runs last
+                    checked {when(intervals.last_pulled_at)}. Runs are checked
+                    automatically when you open Today or Running.
+                  </p>
+                  <IntervalsSyncForm />
+                  <details>
+                    <summary>Replace key or disconnect</summary>
+                    <IntervalsKeyForm replacing />
+                    <form action={disconnectIntervalsAction}>
+                      <button className="button button-secondary">
+                        Disconnect Intervals.icu
+                      </button>
+                    </form>
+                  </details>
+                </>
+              ) : (
+                <IntervalsKeyForm replacing={false} />
+              )}
+            </section>
+            <section className="panel" id="strava">
+              <p className="eyebrow">Optional</p>
+              <h2>STRAVA</h2>
+              {stravaStatus && STRAVA_MESSAGES[stravaStatus] && (
+                <p role="status">{STRAVA_MESSAGES[stravaStatus]}</p>
+              )}
+              {strava ? (
+                <>
+                  <p>
+                    Connected
+                    {strava.athlete_name ? ` as ${strava.athlete_name}` : ""}.
+                    Runs sync automatically when you open Today or Running.
+                    {strava.last_synced_at &&
+                      ` Last synced ${new Date(strava.last_synced_at).toLocaleString("en-US", { timeZone: campaign.timezone, dateStyle: "medium", timeStyle: "short" })}.`}
+                  </p>
+                  <StravaSyncForm />
+                  <form action={disconnectStravaAction}>
+                    <button className="button button-secondary">
+                      Disconnect Strava
+                    </button>
+                  </form>
+                </>
+              ) : stravaConfigured() ? (
+                <>
+                  <p>
+                    Not needed when Intervals.icu is connected. Strava runs are
+                    imported into the Running log; the same run arriving from
+                    both is only counted once.
+                  </p>
+                  <Link
+                    className="button button-gold"
+                    href="/strava/connect"
+                    prefetch={false}
+                  >
+                    Connect Strava
+                  </Link>
+                </>
+              ) : (
+                <p className="subtle">
+                  Add STRAVA_CLIENT_ID and STRAVA_CLIENT_SECRET to the server
+                  environment to enable Strava.
+                </p>
+              )}
+            </section>
+          </>
+        )}
         <aside className="panel panel-dark">
-          <p className="eyebrow">Campaign file</p>
+          <p className="eyebrow">Your campaign</p>
           <h2>{campaign.name}</h2>
           <p>
             Start: {shortDate(campaign.start_date)}

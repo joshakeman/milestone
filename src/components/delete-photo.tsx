@@ -1,5 +1,6 @@
 "use client";
 import { deletePhoto } from "@/app/actions";
+import { WriteButton } from "@/components/demo-lock";
 
 export function DeletePhoto({ id }: { id: string }) {
   return (
@@ -11,9 +12,9 @@ export function DeletePhoto({ id }: { id: string }) {
       }}
     >
       <input type="hidden" name="id" value={id} />
-      <button className="mini-link link-button" aria-label="Delete photo">
+      <WriteButton className="mini-link link-button" aria-label="Delete photo">
         Delete
-      </button>
+      </WriteButton>
     </form>
   );
 }

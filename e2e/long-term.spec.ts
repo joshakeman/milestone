@@ -6,12 +6,23 @@ function isoToday() {
   }).format(new Date());
 }
 
-test("hours worked: manual entries and Session's Shortcut add up once", async ({
+test("hours: manual entries and Session's Shortcut add up once", async ({
   page,
 }) => {
   const today = isoToday();
+  // A goal of this run's own, so the test needs nothing set up beforehand.
+  const name = `E2E hours ${Date.now().toString().slice(-6)}`;
+  const goalKey = name.toLowerCase().replace(/ /g, "-");
   await page.goto("/objectives/long-term");
-  const goal = page.getByRole("region", { name: "Hours worked" });
+  await page.getByText("Add a long-term goal").click();
+  const form = page
+    .locator("details", { hasText: "Add a long-term goal" })
+    .locator("form");
+  await form.getByLabel("Goal").fill(name);
+  await form.getByLabel("Unit").fill("hours");
+  await form.getByLabel("Target", { exact: true }).fill("10");
+  await form.getByRole("button", { name: "Add goal" }).click();
+  const goal = page.getByRole("region", { name });
   await expect(goal).toBeVisible();
   const total = async () =>
     parseFloat(
@@ -44,7 +55,7 @@ test("hours worked: manual entries and Session's Shortcut add up once", async ({
       data: body,
     });
   const session = {
-    goal: "hours",
+    goal: goalKey,
     seconds: 1500,
     date: `${today}T10:25:00-04:00`,
     id: `e2e-${Date.now()}`,
@@ -62,9 +73,9 @@ test("hours worked: manual entries and Session's Shortcut add up once", async ({
   await expect.poll(total).toBeCloseTo(before + 1.5 + 25 / 60, 1);
   await expect(goal.getByText("e2e session")).toHaveCount(1);
 
-  // HQ shows the goal.
+  // Today shows the goal.
   await page.goto("/");
-  await expect(page.getByText("Hours worked / 500 hours")).toBeVisible();
+  await expect(page.getByText(`${name} / 10 hours`)).toBeVisible();
 
   // Clean up this run's entries.
   await page.goto("/objectives/long-term");
@@ -77,6 +88,9 @@ test("hours worked: manual entries and Session's Shortcut add up once", async ({
     await expect(goal.getByText(text)).toHaveCount(0);
   }
   await expect.poll(total).toBeCloseTo(before, 1);
+  await goal.getByText("Edit goal").click();
+  await goal.getByRole("button", { name: "Remove goal" }).click();
+  await expect(page.getByRole("region", { name })).toHaveCount(0);
 
   await page.goto("/settings#health");
   await page

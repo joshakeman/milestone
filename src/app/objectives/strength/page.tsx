@@ -34,8 +34,8 @@ export default async function StrengthPage({
   const entries = result.data ?? [];
   return (
     <>
-      <p className="eyebrow">Objectives / strength</p>
-      <h1>STRENGTH REPORT</h1>
+      <p className="eyebrow">Progress / strength</p>
+      <h1>STRENGTH</h1>
       <ObjectiveNav />
       <div className="grid four">
         {LIFTS.map((lift) => {
