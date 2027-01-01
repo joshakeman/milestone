@@ -7,6 +7,7 @@ import {
 } from "@/app/actions";
 import { initialActionState } from "@/lib/action-state";
 import { FormStatus } from "@/components/form-status";
+import { WriteButton } from "@/components/demo-lock";
 
 export function LongTermEntryForm({
   goalId,
@@ -162,7 +163,7 @@ export function RetireLongTermGoal({ id, name }: { id: string; name: string }) {
       }}
     >
       <input type="hidden" name="id" value={id} />
-      <button className="button button-secondary">Remove goal</button>
+      <WriteButton className="button button-secondary">Remove goal</WriteButton>
     </form>
   );
 }

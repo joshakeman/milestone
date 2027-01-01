@@ -3,6 +3,7 @@ import Link from "next/link";
 import "./globals.css";
 import { SiteNav } from "@/components/site-nav";
 import { isDemoSession } from "@/lib/demo";
+import { DemoProvider } from "@/components/demo-lock";
 
 export const metadata: Metadata = {
   title: "Milestone",
@@ -34,7 +35,9 @@ export default async function RootLayout({
             </p>
           )}
           <SiteNav variant="top" />
-          <main id="main">{children}</main>
+          <main id="main">
+            <DemoProvider demo={demo}>{children}</DemoProvider>
+          </main>
           <footer className="footer">
             <span>MILESTONE</span>
             <span>ONE DAY AT A TIME</span>

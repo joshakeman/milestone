@@ -23,7 +23,7 @@ export function LoginForm() {
           />
         </label>
       </div>
-      <FormStatus state={state} label="Sign in" />
+      <FormStatus state={state} label="Sign in" allowInDemo />
     </form>
   );
 }
@@ -37,7 +37,7 @@ export function DemoForm() {
         Look around ten weeks of made-up check-ins, workouts and runs. The demo
         is read-only, so nothing you try is saved.
       </p>
-      <FormStatus state={state} label="Open the demo" />
+      <FormStatus state={state} label="Open the demo" allowInDemo />
     </form>
   );
 }

@@ -1,5 +1,6 @@
 "use client";
 import { deleteEntry } from "@/app/actions";
+import { WriteButton } from "@/components/demo-lock";
 export function DeleteEntry({
   table,
   id,
@@ -19,12 +20,12 @@ export function DeleteEntry({
     >
       <input name="table" type="hidden" value={table} />
       <input name="id" type="hidden" value={id} />
-      <button
+      <WriteButton
         className="button button-secondary"
         aria-label={`Delete ${label}`}
       >
         Delete
-      </button>
+      </WriteButton>
     </form>
   );
 }

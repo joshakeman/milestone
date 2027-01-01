@@ -17,6 +17,7 @@ import {
   workoutTargets,
 } from "@/lib/program";
 import { WorkoutTargets } from "@/components/workout-targets";
+import { WriteButton } from "@/components/demo-lock";
 
 type PlannedRow = {
   targets: unknown;
@@ -319,7 +320,9 @@ export default async function TrainingPage({
                     </Link>
                     <form action={retireWeeklyPlan}>
                       <input type="hidden" name="id" value={p.id} />
-                      <button className="button button-secondary">Remove</button>
+                      <WriteButton className="button button-secondary">
+                        Remove
+                      </WriteButton>
                     </form>
                   </div>
                 </li>

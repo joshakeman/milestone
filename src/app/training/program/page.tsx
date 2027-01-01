@@ -9,6 +9,7 @@ import {
   type LiftTarget,
 } from "@/lib/program";
 import { shortDate } from "@/lib/domain";
+import { WriteButton } from "@/components/demo-lock";
 
 export default async function ProgramPage() {
   const { db, campaign, today } = await requireCampaign();
@@ -104,9 +105,9 @@ export default async function ProgramPage() {
                 </div>
                 <form action={endProgram}>
                   <input type="hidden" name="id" value={p.id} />
-                  <button className="button button-secondary">
+                  <WriteButton className="button button-secondary">
                     End program
-                  </button>
+                  </WriteButton>
                 </form>
               </li>
             );

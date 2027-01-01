@@ -10,6 +10,7 @@ import {
 import { initialActionState } from "@/lib/action-state";
 import { FormStatus } from "@/components/form-status";
 import type { GoalKind } from "@/lib/domain";
+import { WriteButton } from "@/components/demo-lock";
 
 export type EditableGoal = {
   key: string;
@@ -133,12 +134,16 @@ function GoalRow({ goal }: { goal: EditableGoal }) {
         <form action={setBuiltinGoalActive} onSubmit={confirmDrop}>
           <input type="hidden" name="key" value={goal.key} />
           <input type="hidden" name="active" value="false" />
-          <button className="button button-secondary">Drop goal</button>
+          <WriteButton className="button button-secondary">
+            Drop goal
+          </WriteButton>
         </form>
       ) : (
         <form action={retireGoal} onSubmit={confirmDrop}>
           <input type="hidden" name="goal_key" value={goal.key} />
-          <button className="button button-secondary">Drop goal</button>
+          <WriteButton className="button button-secondary">
+            Drop goal
+          </WriteButton>
         </form>
       )}
     </details>
@@ -175,7 +180,9 @@ export function GoalsEditor({
               <input type="hidden" name="key" value={goal.key} />
               <input type="hidden" name="active" value="true" />
               <span>{goal.label}</span>
-              <button className="button button-secondary">Restore</button>
+              <WriteButton className="button button-secondary">
+                Restore
+              </WriteButton>
             </form>
           ))}
         </div>

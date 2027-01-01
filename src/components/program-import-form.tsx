@@ -4,6 +4,7 @@ import { useFormStatus } from "react-dom";
 import { useRouter } from "next/navigation";
 import { importProgram, type ProgramState } from "@/app/actions";
 import { shortDate } from "@/lib/domain";
+import { WriteButton } from "@/components/demo-lock";
 
 const initial: ProgramState = { ok: false, message: "" };
 
@@ -20,14 +21,14 @@ function Buttons({ canImport }: { canImport: boolean }) {
         {pending ? "Checking…" : "Preview"}
       </button>
       {canImport && (
-        <button
+        <WriteButton
           className="button button-gold"
           name="intent"
           value="import"
           disabled={pending}
         >
           {pending ? "Importing…" : "Import program"}
-        </button>
+        </WriteButton>
       )}
     </div>
   );
