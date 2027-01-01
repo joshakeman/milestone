@@ -1205,6 +1205,10 @@ fieldset.field {
     border-right: 0;
     background: var(--paper);
   }
+  /* Training has four: one row. */
+  .tabs.tabs-four {
+    grid-template-columns: repeat(4, 1fr);
+  }
 }
 
 .key-box {

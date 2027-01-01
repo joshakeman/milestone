@@ -210,7 +210,7 @@ export default async function Home() {
                     </span>
                     <Link
                       className="mini-link"
-                      href={`/training?date=${w.local_date}&workout=${w.id}#session-form`}
+                      href={`/training?date=${w.local_date}&workout=${w.id}`}
                     >
                       Record →
                     </Link>
@@ -267,7 +267,7 @@ export default async function Home() {
                       ) : (
                         <Link
                           className="button button-gold"
-                          href={`/training?date=${today}&workout=${w.id}#session-form`}
+                          href={`/training?date=${today}&workout=${w.id}`}
                         >
                           Record
                         </Link>

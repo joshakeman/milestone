@@ -78,7 +78,7 @@ export function WeeklyPlanForm({ plan }: { plan?: WeeklyPlan }) {
       />
       {plan && (
         <p className="subtle">
-          <a href="/training#weekly-orders">Cancel editing</a>
+          <a href="/training?tab=schedule">Cancel editing</a>
         </p>
       )}
     </form>

@@ -68,7 +68,7 @@ test("a stale second device can't overwrite a newer check-in", async ({
 
 test("a weekly workout can be added, edited and removed", async ({ page }) => {
   const title = `E2E order ${stamp}`;
-  await page.goto("/training");
+  await page.goto("/training?tab=schedule");
   const form = page.locator("#weekly-orders + div form").first();
   await form.getByLabel("Session title").fill(title);
   await form.getByLabel("Planned work").fill("Bench 3 × 5");
