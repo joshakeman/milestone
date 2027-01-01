@@ -447,6 +447,10 @@ main {
   background: #fffdf7;
   padding: 10px 14px;
   min-width: 80px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   text-align: center;
   cursor: pointer;
 }
@@ -1162,6 +1166,16 @@ fieldset.field {
 .choice-row.scale-row label {
   padding: 10px 0;
   min-width: 0;
+}
+/* On a phone, eleven buttons in a row are too small to tap: use two rows. */
+@media (max-width: 600px) {
+  .scale-row {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+  }
+  .choice-row.scale-row label {
+    min-height: 48px;
+  }
 }
 .wellbeing-chart {
   width: 100%;
