@@ -169,8 +169,12 @@ export async function saveCheckin(
   form: FormData,
 ): Promise<ActionResult> {
   try {
-    const { db, campaign } = await requireCampaign();
+    const { db, campaign, today } = await requireCampaign();
     const local_date = date(form);
+    // The check-in page only shows the campaign's days so far; a check-in
+    // saved outside them would be stored but never seen again.
+    if (local_date < campaign.start_date || local_date > today)
+      throw new Error("Choose a date between the campaign start and today.");
     const training_status = String(form.get("training_status") ?? "") || null;
     if (
       training_status &&

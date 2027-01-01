@@ -19,9 +19,13 @@ export default async function CheckinPage({
 }) {
   const { db, campaign, today } = await requireCampaign();
   const params = await searchParams;
-  const date = /^\d{4}-\d{2}-\d{2}$/.test(params.date ?? "")
-    ? params.date!
-    : today;
+  // Only the campaign's days so far can be checked in.
+  const date =
+    /^\d{4}-\d{2}-\d{2}$/.test(params.date ?? "") &&
+    params.date! >= campaign.start_date &&
+    params.date! <= today
+      ? params.date!
+      : today;
   const [history, versions, goals] = await Promise.all([
     db
       .from("daily_check_ins")
