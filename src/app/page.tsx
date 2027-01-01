@@ -169,24 +169,20 @@ export default async function Home() {
     <>
       <div className="hero">
         <div>
-          <p className="eyebrow">Situation report / {shortDate(today)}</p>
-          <h1>
-            THE CAMPAIGN
-            <br />
-            CONTINUES.
-          </h1>
+          <p className="eyebrow">Today / {shortDate(today)}</p>
+          <h1>{campaign.name.toUpperCase()}</h1>
           <p className="deck">
             One day at a time. Keep the larger objective in view.
           </p>
           <Link className="button button-gold hero-action" href="/check-in">
             {todayCheckin
               ? "Update today's check-in"
-              : "Report today's check-in"}
+              : "Start today's check-in"}
           </Link>
         </div>
         <div className="hero-target">
           <span className="eyebrow">Target date</span>
-          <strong>04 OCT 2026</strong>
+          <strong>{shortDate(campaign.target_date).toUpperCase()}</strong>
           <span className="stamp stamp-neutral">{remaining} DAYS REMAIN</span>
         </div>
       </div>
@@ -483,8 +479,8 @@ export default async function Home() {
         </div>
       )}
       <div className="callout">
-        <strong>Campaign objective:</strong> 180 lb · 500 miles · sub-25 5K ·
-        lift targets by October 4, 2026.
+        <strong>Objective:</strong> 180 lb · 500 miles · sub-25 5K · lift
+        targets by {shortDate(campaign.target_date)}.
       </div>
     </>
   );

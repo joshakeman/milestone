@@ -6,8 +6,7 @@ import {
   LIFTS,
   type Goal,
   type LongTermGoal,
-  START,
-  TARGET,
+  shiftDate,
   ZONE,
   todayInZone,
 } from "@/lib/domain";
@@ -30,13 +29,15 @@ export async function requireCampaign() {
   if (campaignLookup.error) throw new Error(campaignLookup.error.message);
   let campaign = campaignLookup.data;
   if (!campaign) {
+    // A new account's campaign starts today and runs 39 weeks.
+    const start = todayInZone(ZONE);
     const created = await db
       .from("campaigns")
       .insert({
         owner_id: user.id,
-        name: "The Campaign",
-        start_date: START,
-        target_date: TARGET,
+        name: "My campaign",
+        start_date: start,
+        target_date: shiftDate(start, 273),
         timezone: ZONE,
       })
       .select("*")
@@ -55,7 +56,7 @@ export async function requireCampaign() {
         DEFAULT_ORDERS.map((o) => ({
           campaign_id: campaign!.id,
           order_key: o.key,
-          effective_from: START,
+          effective_from: campaign!.start_date,
           threshold: o.threshold,
           active: true,
         })),
