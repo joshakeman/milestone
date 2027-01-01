@@ -26,16 +26,14 @@ test("a check-in saves, survives reload, and edits", async ({ page }) => {
   await page.goto(`/check-in?date=${date}`);
   const weight = page.getByLabel("Weight / lb");
   await weight.fill("201.5");
-  await page.getByLabel("Field notes / optional").fill(`e2e ${stamp}`);
+  await page.getByLabel("Notes / optional").fill(`e2e ${stamp}`);
   await page.getByRole("button", { name: /check-in/i }).click();
   await expect(page.getByRole("status")).toContainText("saved");
   // The confirmation clears itself after a few seconds.
   await expect(page.getByRole("status")).toHaveText("", { timeout: 9000 });
   await page.reload();
   await expect(weight).toHaveValue("201.5");
-  await expect(page.getByLabel("Field notes / optional")).toHaveValue(
-    `e2e ${stamp}`,
-  );
+  await expect(page.getByLabel("Notes / optional")).toHaveValue(`e2e ${stamp}`);
   await weight.fill("200.5");
   await page.getByRole("button", { name: "Update check-in" }).click();
   await expect(page.getByRole("status")).toContainText("saved");
@@ -68,32 +66,32 @@ test("a stale second device can't overwrite a newer check-in", async ({
   await expect(other.getByLabel("Weight / lb")).toHaveValue("204");
 });
 
-test("a weekly order can be added, edited and ended", async ({ page }) => {
+test("a weekly workout can be added, edited and removed", async ({ page }) => {
   const title = `E2E order ${stamp}`;
   await page.goto("/training");
   const form = page.locator("#weekly-orders + div form").first();
   await form.getByLabel("Session title").fill(title);
   await form.getByLabel("Planned work").fill("Bench 3 × 5");
-  await form.getByRole("button", { name: "Add weekly order" }).click();
+  await form.getByRole("button", { name: "Add weekly workout" }).click();
   const row = page.locator("li", { hasText: title });
   await expect(row).toBeVisible();
 
   await row.getByRole("link", { name: "Edit" }).click();
   await page.waitForURL(/editPlan=/);
   await expect(
-    page.getByRole("button", { name: "Save weekly order" }),
+    page.getByRole("button", { name: "Save weekly workout" }),
   ).toBeVisible();
   const editForm = page.locator("#weekly-orders + div form").first();
   await expect(editForm.getByLabel("Session title")).toHaveValue(title);
   await editForm.getByLabel("Planned work").fill("Bench 4 × 5");
-  await editForm.getByRole("button", { name: "Save weekly order" }).click();
+  await editForm.getByRole("button", { name: "Save weekly workout" }).click();
   await expect(page.locator("li", { hasText: title })).toContainText(
     "Bench 4 × 5",
   );
 
   await page
     .locator("li", { hasText: title })
-    .getByRole("button", { name: "End order" })
+    .getByRole("button", { name: "Remove" })
     .click();
   await expect(page.locator("li", { hasText: title })).toHaveCount(0);
 });

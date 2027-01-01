@@ -155,7 +155,7 @@ export function RetireLongTermGoal({ id, name }: { id: string; name: string }) {
       onSubmit={(event) => {
         if (
           !window.confirm(
-            `Remove "${name}"? It disappears from HQ; its entries are kept.`,
+            `Remove "${name}"? It disappears from Today; its entries are kept.`,
           )
         )
           event.preventDefault();

@@ -303,7 +303,7 @@ export default async function Home() {
                       <strong>{p.title}</strong>
                       <p>
                         {p.kind.toUpperCase()} ·{" "}
-                        {p.prescription || "Standing weekly order"}
+                        {p.prescription || "From your weekly schedule"}
                       </p>
                     </div>
                     <Link
@@ -389,7 +389,7 @@ export default async function Home() {
       </section>
       <div className="grid three" style={{ marginTop: 32 }}>
         <section className="panel panel-dark">
-          <p className="eyebrow">Current position / weight</p>
+          <p className="eyebrow">Weight</p>
           <div>
             <span className="stat-number">
               {weight.latest ? (
@@ -408,11 +408,11 @@ export default async function Home() {
               : "Actual weigh-ins will establish your trend."}
           </p>
           <Link href="/objectives/weight" className="mini-link">
-            Weight intelligence →
+            Weight details →
           </Link>
         </section>
         <section className="panel panel-gold">
-          <p className="eyebrow">Running / 500-mile objective</p>
+          <p className="eyebrow">Running / 500-mile goal</p>
           <div>
             <span className="stat-number">{miles.toFixed(1)}</span>
             <span className="stat-unit">miles</span>
@@ -422,11 +422,11 @@ export default async function Home() {
           </div>
           <p className="subtle">{recent.toFixed(1)} miles in the last 7 days</p>
           <Link href="/objectives/running" className="mini-link">
-            Running report →
+            Running details →
           </Link>
         </section>
         <section className="panel panel-gold">
-          <p className="eyebrow">Strength / four objectives</p>
+          <p className="eyebrow">Strength / four lifts</p>
           <div className="stat-number">
             {
               LIFTS.filter((lift) =>
@@ -442,7 +442,7 @@ export default async function Home() {
           <div className="rule" />
           <p className="subtle">Bench · overhead press · squat · deadlift</p>
           <Link href="/objectives/strength" className="mini-link">
-            Strength report →
+            Strength details →
           </Link>
         </section>
       </div>
@@ -479,8 +479,8 @@ export default async function Home() {
         </div>
       )}
       <div className="callout">
-        <strong>Objective:</strong> 180 lb · 500 miles · sub-25 5K · lift
-        targets by {shortDate(campaign.target_date)}.
+        <strong>Goals:</strong> 180 lb · 500 miles · sub-25 5K · lift targets by{" "}
+        {shortDate(campaign.target_date)}.
       </div>
     </>
   );

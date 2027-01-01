@@ -44,7 +44,7 @@ export default async function StreaksPage() {
   );
   return (
     <>
-      <p className="eyebrow">Objective / consistency</p>
+      <p className="eyebrow">Progress / consistency</p>
       <h1>GOAL STREAKS</h1>
       <ObjectiveNav />
       <p className="deck">

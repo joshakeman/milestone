@@ -90,8 +90,8 @@ export default async function SettingsPage({
   ];
   return (
     <>
-      <p className="eyebrow">Standing instructions</p>
-      <h1>CAMPAIGN SETTINGS</h1>
+      <p className="eyebrow">Settings</p>
+      <h1>SETTINGS</h1>
       <div className="grid two" style={{ alignItems: "start" }}>
         <section>
           <h2 id="goals">DAILY GOALS</h2>
@@ -138,7 +138,7 @@ export default async function SettingsPage({
                       : ""}
                     . Plan last sent {when(intervals.last_pushed_at)}; runs last
                     checked {when(intervals.last_pulled_at)}. Runs are checked
-                    automatically when you open HQ or Running.
+                    automatically when you open Today or Running.
                   </p>
                   <IntervalsSyncForm />
                   <details>
@@ -166,7 +166,7 @@ export default async function SettingsPage({
                   <p>
                     Connected
                     {strava.athlete_name ? ` as ${strava.athlete_name}` : ""}.
-                    Runs sync automatically when you open HQ or Running.
+                    Runs sync automatically when you open Today or Running.
                     {strava.last_synced_at &&
                       ` Last synced ${new Date(strava.last_synced_at).toLocaleString("en-US", { timeZone: campaign.timezone, dateStyle: "medium", timeStyle: "short" })}.`}
                   </p>
@@ -202,7 +202,7 @@ export default async function SettingsPage({
           </>
         )}
         <aside className="panel panel-dark">
-          <p className="eyebrow">Campaign file</p>
+          <p className="eyebrow">Your campaign</p>
           <h2>{campaign.name}</h2>
           <p>
             Start: {shortDate(campaign.start_date)}

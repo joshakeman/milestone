@@ -180,7 +180,7 @@ export function CheckInForm({
         </p>
       )}
       <div className="form-section">
-        <h2>Conduct</h2>
+        <h2>Habits</h2>
         <div className="grid two">
           <fieldset className="field" hidden={!show("sweets")}>
             <legend>
@@ -326,7 +326,7 @@ export function CheckInForm({
       )}
       <div className="form-section">
         <label className="field">
-          <span>Field notes / optional</span>
+          <span>Notes / optional</span>
           <textarea
             name="notes"
             maxLength={3000}

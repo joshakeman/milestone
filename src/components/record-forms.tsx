@@ -419,7 +419,7 @@ export function JournalForm({ date }: { date: string }) {
         <label className="field">
           <span>Entry type</span>
           <select name="kind">
-            <option value="note">Field note</option>
+            <option value="note">Note</option>
             <option value="milestone">Milestone</option>
           </select>
         </label>
@@ -435,7 +435,7 @@ export function JournalForm({ date }: { date: string }) {
           />
         </label>
       </div>
-      <FormStatus state={state} label="Add to campaign log" />
+      <FormStatus state={state} label="Add to log" />
     </form>
   );
 }

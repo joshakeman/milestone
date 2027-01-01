@@ -58,8 +58,8 @@ export default async function RunningPage({
     `${Math.floor(seconds / 60)}:${String(Math.round(seconds % 60)).padStart(2, "0")}`;
   return (
     <>
-      <p className="eyebrow">Objectives / running</p>
-      <h1>RUNNING REPORT</h1>
+      <p className="eyebrow">Progress / running</p>
+      <h1>RUNNING</h1>
       <ObjectiveNav />
       {fiveKNow && (
         <div className="callout">
@@ -67,12 +67,12 @@ export default async function RunningPage({
           {clockPace(fiveKNow.fiveKSeconds)} ({clockPace(fiveKNow.perMile)}/mi,{" "}
           {fiveKNow.source}): easy about {clockPace(fiveKNow.perMile + 120)}/mi,
           tempo about {clockPace(fiveKNow.perMile + 30)}/mi. Log a faster 5K and
-          every upcoming run, on HQ and your watch, speeds up to match.
+          every upcoming run, on Today and your watch, speeds up to match.
         </div>
       )}
       <div className="grid three">
         <div className="panel panel-dark">
-          <p className="eyebrow">Campaign mileage</p>
+          <p className="eyebrow">Total miles</p>
           <div className="stat-number">
             {miles.toFixed(1)}
             <span className="stat-unit">/ 500 mi</span>
@@ -83,7 +83,7 @@ export default async function RunningPage({
           <p className="subtle">{recent.toFixed(1)} miles in the last 7 days</p>
         </div>
         <div className="panel">
-          <p className="eyebrow">5K objective</p>
+          <p className="eyebrow">5K goal</p>
           <div className="stat-number">
             {fastest5k ? (
               `${Math.floor(fastest5k.duration_seconds / 60)}:${String(fastest5k.duration_seconds % 60).padStart(2, "0")}`

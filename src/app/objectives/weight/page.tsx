@@ -25,12 +25,12 @@ export default async function WeightPage() {
   const signed = (n: number) => `${n > 0 ? "+" : ""}${n.toFixed(1)}`;
   return (
     <>
-      <p className="eyebrow">Objective / current position</p>
-      <h1>WEIGHT REPORT</h1>
+      <p className="eyebrow">Progress / weight</p>
+      <h1>WEIGHT</h1>
       <ObjectiveNav />
       <div className="grid three">
         <div className="panel panel-dark">
-          <p className="eyebrow">Latest observation</p>
+          <p className="eyebrow">Latest weigh-in</p>
           <div className="stat-number">
             {situation.latest ? (
               Number(situation.latest.weight_lb).toFixed(1)
@@ -54,11 +54,11 @@ export default async function WeightPage() {
             <span className="stat-unit">lb</span>
           </div>
           <p className="subtle">
-            {situation.count} observations in the last 7 days
+            {situation.count} weigh-ins in the last 7 days
           </p>
         </div>
         <div className="panel panel-gold">
-          <p className="eyebrow">Target / October 4</p>
+          <p className="eyebrow">Target / {shortDate(campaign.target_date)}</p>
           <div className="stat-number">
             180<span className="stat-unit">lb</span>
           </div>
@@ -81,7 +81,9 @@ export default async function WeightPage() {
             </p>
           </div>
           <div className="panel">
-            <p className="eyebrow">At this pace on October 4</p>
+            <p className="eyebrow">
+              At this pace on {shortDate(campaign.target_date)}
+            </p>
             <div className="stat-number">
               {projection.atTarget.toFixed(1)}
               <span className="stat-unit">lb</span>
@@ -115,8 +117,8 @@ export default async function WeightPage() {
         </p>
       )}
       <div className="callout">
-        The course label compares your seven-day mean with the matching dates on
-        a 200-to-180 lb reference line. It needs at least three recent weigh-ins
+        The status compares your seven-day mean with the matching dates on a
+        200-to-180 lb reference line. It needs at least three recent weigh-ins
         and allows a two-pound band. Daily fluctuations are normal.
       </div>
       <div className="section-head">

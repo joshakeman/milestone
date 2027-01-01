@@ -62,7 +62,7 @@ test("hours worked: manual entries and Session's Shortcut add up once", async ({
   await expect.poll(total).toBeCloseTo(before + 1.5 + 25 / 60, 1);
   await expect(goal.getByText("e2e session")).toHaveCount(1);
 
-  // HQ shows the goal.
+  // Today shows the goal.
   await page.goto("/");
   await expect(page.getByText("Hours worked / 500 hours")).toBeVisible();
 

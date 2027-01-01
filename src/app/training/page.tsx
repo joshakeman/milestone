@@ -126,8 +126,8 @@ export default async function TrainingPage({
   });
   return (
     <>
-      <p className="eyebrow">Operational schedule</p>
-      <h1>TRAINING ORDERS</h1>
+      <p className="eyebrow">Schedule</p>
+      <h1>TRAINING</h1>
       <p className="deck">See the week, then record the work.</p>
       <details className="date-switcher">
         <summary>Week starting {shortDate(date)} · Change date</summary>
@@ -148,14 +148,14 @@ export default async function TrainingPage({
         <div className="callout">
           Nothing scheduled this week.{" "}
           <Link href="/training/program">Import a training program →</Link> or{" "}
-          <a href="#weekly-orders">add a weekly order</a>.
+          <a href="#weekly-orders">add a weekly workout</a>.
         </div>
       )}
       <div className="section-head">
         <h2>NEXT SEVEN DAYS</h2>
         <span>
           <Link href="/training/program">Programs</Link> ·{" "}
-          <a href="#weekly-orders">Standing week</a>
+          <a href="#weekly-orders">Weekly schedule</a>
         </span>
       </div>
       <div className="training-week">
@@ -196,7 +196,7 @@ export default async function TrainingPage({
                   </span>
                   <p>
                     {p.kind.toUpperCase()} ·{" "}
-                    {p.prescription || "Standing weekly order"}
+                    {p.prescription || "From your weekly schedule"}
                   </p>
                   <Link
                     className="mini-link"
@@ -282,7 +282,7 @@ export default async function TrainingPage({
         ))}
       </div>
       <div className="section-head" id="weekly-orders">
-        <h2>STANDING WEEKLY ORDERS</h2>
+        <h2>WEEKLY SCHEDULE</h2>
       </div>
       <div className="grid two" style={{ alignItems: "start" }}>
         <WeeklyPlanForm key={editedPlan?.id ?? "new"} plan={editedPlan} />
@@ -319,9 +319,7 @@ export default async function TrainingPage({
                     </Link>
                     <form action={retireWeeklyPlan}>
                       <input type="hidden" name="id" value={p.id} />
-                      <button className="button button-secondary">
-                        End order
-                      </button>
+                      <button className="button button-secondary">Remove</button>
                     </form>
                   </div>
                 </li>
@@ -347,8 +345,7 @@ export default async function TrainingPage({
         <div>
           <p className="subtle">
             Planned work is the intention. Outcome and performed exercises
-            record what happened. Log run distance and time in the running
-            report.
+            record what happened. Log run distance and time on the Running page.
           </p>
           <SessionForm
             key={
@@ -379,7 +376,7 @@ export default async function TrainingPage({
           />
         </div>
         <div className="panel">
-          <p className="eyebrow">Other field reports</p>
+          <p className="eyebrow">Other records</p>
           <p className="subtle">
             A session records the plan and outcome. A run record counts toward
             mileage; a strength mark updates its benchmark.

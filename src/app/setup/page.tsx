@@ -2,7 +2,7 @@ export default function SetupPage() {
   return (
     <>
       <p className="eyebrow">System setup</p>
-      <h1>CONNECT THE ARCHIVE</h1>
+      <h1>CONNECT SUPABASE</h1>
       <div className="panel panel-gold">
         <h2>Database connection required</h2>
         <p>
