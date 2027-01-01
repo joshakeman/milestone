@@ -20,7 +20,7 @@ test("a missed workout shows on HQ and can be recorded on the day it was done", 
   await page.goto("/training/program");
   await page.getByLabel("Or paste the program JSON").fill(
     JSON.stringify({
-      format: "campaign-hq-program",
+      format: "milestone-program",
       version: 1,
       name,
       start_date: yesterday,

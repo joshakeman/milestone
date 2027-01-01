@@ -2,7 +2,7 @@
 // into dated workouts. Pure so it can be unit tested and run on the server.
 import { shiftDate } from "./domain.ts";
 
-export const PROGRAM_FORMAT = "campaign-hq-program";
+export const PROGRAM_FORMAT = "milestone-program";
 export const MAX_WORKOUTS = 1500;
 
 const DAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"] as const;

@@ -13,7 +13,7 @@ import {
 
 const options = { defaultStart: "2026-01-05", campaignEnd: "2026-10-04" };
 const base = {
-  format: "campaign-hq-program",
+  format: "milestone-program",
   version: 1,
   name: "Base block",
   start_date: "2026-01-12",

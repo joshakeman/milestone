@@ -15,7 +15,7 @@ test("a program previews, imports, shows today's workout, records and ends", asy
   ];
   const name = `E2E program ${Date.now().toString().slice(-6)}`;
   const program = {
-    format: "campaign-hq-program",
+    format: "milestone-program",
     version: 1,
     name,
     start_date: today,
@@ -55,7 +55,7 @@ test("a program previews, imports, shows today's workout, records and ends", asy
 
   await page.goto("/training/program");
   const source = page.getByLabel("Or paste the program JSON");
-  await source.fill('{"format":"campaign-hq-program","version":1}');
+  await source.fill('{"format":"milestone-program","version":1}');
   await page.getByRole("button", { name: "Preview" }).click();
   await expect(page.locator("form .callout[role=alert]")).toContainText(
     '"name" is required',

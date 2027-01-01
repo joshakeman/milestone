@@ -1,6 +1,6 @@
 # Training program format
 
-CAMPAIGN HQ imports a whole training program from one JSON file on **Training → Programs**. Each workout is placed on a date from its week number and weekday, then appears on HQ and in the training schedule with its targets prefilled when recorded.
+Milestone imports a whole training program from one JSON file on **Training → Programs**. Each workout is placed on a date from its week number and weekday, then appears on HQ and in the training schedule with its targets prefilled when recorded.
 
 This document is written so any AI assistant can produce a valid file. Give it this page and describe the program you want.
 
@@ -8,7 +8,7 @@ This document is written so any AI assistant can produce a valid file. Give it t
 
 ```json
 {
-  "format": "campaign-hq-program",
+  "format": "milestone-program",
   "version": 1,
   "name": "Strength base, Oct–Dec",
   "description": "Optional overview shown on the Programs page.",
@@ -47,7 +47,7 @@ A full example is served at `/program-example.json`.
 
 | Field            | Required | Rules                                                                                                                                                                                                                              |
 | ---------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `format`         | yes      | Always `"campaign-hq-program"`.                                                                                                                                                                                                    |
+| `format`         | yes      | Always `"milestone-program"`.                                                                                                                                                                                                    |
 | `version`        | yes      | Always `1`.                                                                                                                                                                                                                        |
 | `name`           | yes      | Up to 200 characters.                                                                                                                                                                                                              |
 | `description`    | no       | Up to 5,000 characters.                                                                                                                                                                                                            |

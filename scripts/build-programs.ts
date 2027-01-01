@@ -483,7 +483,7 @@ function runningWeek(week: number): Workout[] {
 
 function build(name: string, description: string, workouts: Workout[]) {
   return {
-    format: "campaign-hq-program",
+    format: "milestone-program",
     version: 1,
     name,
     description,

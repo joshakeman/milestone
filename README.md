@@ -1,4 +1,4 @@
-# CAMPAIGN HQ
+# Milestone
 
 A private, mobile-first command center for the campaign ending October 4, 2026. The app records daily check-ins, weekly training orders, performed workouts, runs, strength benchmarks, and campaign notes. It uses Next.js and Supabase Postgres/Auth.
 

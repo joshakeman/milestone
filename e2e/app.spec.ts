@@ -103,7 +103,7 @@ test("the data export downloads this campaign", async ({ page }) => {
   expect(response.status()).toBe(200);
   expect(response.headers()["content-disposition"]).toContain("attachment");
   const body = await response.json();
-  expect(body.format).toBe("campaign-hq-export");
+  expect(body.format).toBe("milestone-export");
   expect(
     body.tables.daily_check_ins.some(
       (row: { local_date: string }) => row.local_date === "2026-03-03",

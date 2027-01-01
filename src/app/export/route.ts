@@ -27,7 +27,7 @@ export async function GET() {
   if (failed?.error)
     return Response.json({ error: failed.error.message }, { status: 500 });
   const body = {
-    format: "campaign-hq-export",
+    format: "milestone-export",
     version: 1,
     exported_at: new Date().toISOString(),
     campaign,
@@ -38,7 +38,7 @@ export async function GET() {
   return new Response(JSON.stringify(body, null, 2), {
     headers: {
       "Content-Type": "application/json; charset=utf-8",
-      "Content-Disposition": `attachment; filename="campaign-hq-${today}.json"`,
+      "Content-Disposition": `attachment; filename="milestone-${today}.json"`,
       "Cache-Control": "no-store",
     },
   });

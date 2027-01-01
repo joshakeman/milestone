@@ -74,7 +74,7 @@ export function ProgramImportForm() {
             onChange={(event) => setSource(event.target.value)}
             rows={8}
             spellCheck={false}
-            placeholder='{ "format": "campaign-hq-program", "version": 1, ... }'
+            placeholder='{ "format": "milestone-program", "version": 1, ... }'
           />
         </label>
       </div>

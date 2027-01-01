@@ -4,7 +4,7 @@ import "./globals.css";
 import { SiteNav } from "@/components/site-nav";
 
 export const metadata: Metadata = {
-  title: "CAMPAIGN HQ",
+  title: "Milestone",
   description: "A personal campaign command center.",
 };
 export default function RootLayout({
@@ -18,7 +18,7 @@ export default function RootLayout({
             <Link href="/" className="brand">
               <span className="brand-star">✦</span>
               <span>
-                CAMPAIGN <b>HQ</b>
+                <b>MILESTONE</b>
                 <small>PERSONAL COMMAND CENTER</small>
               </span>
             </Link>
@@ -30,7 +30,7 @@ export default function RootLayout({
           <SiteNav variant="top" />
           <main id="main">{children}</main>
           <footer className="footer">
-            <span>CAMPAIGN HQ / PRIVATE FIELD RECORD</span>
+            <span>MILESTONE / PRIVATE FIELD RECORD</span>
             <span>THE CAMPAIGN CONTINUES</span>
           </footer>
           <SiteNav variant="mobile" />
