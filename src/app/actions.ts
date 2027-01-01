@@ -11,6 +11,7 @@ import {
   ordersForDate,
 } from "@/lib/domain";
 import { createClient } from "@/lib/supabase/server";
+import { demoCredentials, forgetReadOnly, rememberReadOnly } from "@/lib/demo";
 import { disconnectStrava, syncStrava } from "@/lib/strava";
 import {
   connectIntervals,
@@ -92,6 +93,21 @@ export async function signIn(
     const password = String(form.get("password") ?? "");
     const { error } = await db.auth.signInWithPassword({ email, password });
     if (error) return { ok: false, message: error.message };
+    await rememberReadOnly(db);
+  } catch (error) {
+    return withError(error);
+  }
+  redirect("/");
+}
+
+export async function signInDemo(): Promise<ActionResult> {
+  try {
+    const credentials = demoCredentials();
+    if (!credentials) return { ok: false, message: "The demo isn't set up." };
+    const db = await createClient();
+    const { error } = await db.auth.signInWithPassword(credentials);
+    if (error) return { ok: false, message: error.message };
+    await rememberReadOnly(db);
   } catch (error) {
     return withError(error);
   }
@@ -100,7 +116,9 @@ export async function signIn(
 
 export async function signOut() {
   const db = await createClient();
-  await db.auth.signOut();
+  // Only this browser: the demo login is shared.
+  await db.auth.signOut({ scope: "local" });
+  await forgetReadOnly();
   redirect("/login");
 }
 

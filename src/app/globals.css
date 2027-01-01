@@ -113,6 +113,18 @@ h3 {
   color: var(--gold);
   font-size: 2.3rem;
 }
+.demo-banner {
+  margin: 0;
+  padding: 9px clamp(18px, 4vw, 54px);
+  background: var(--gold);
+  color: var(--ink);
+  font-size: 0.9rem;
+}
+.demo-banner b {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-right: 10px;
+}
 .masthead-meta {
   font:
     700 0.73rem Arial,
