@@ -74,7 +74,8 @@ test("the iPhone Shortcut endpoint fills nutrition without overwriting typed num
   await send({ date: today, weight: 190, protein: 125 });
   await page.reload();
   await expect(page.getByLabel("Weight / lb")).toHaveValue("184.4");
-  await expect(page.getByLabel("Protein / g")).toHaveValue("155");
+  // Protein is still automatic, so this send refreshes it too.
+  await expect(page.getByLabel("Protein / g")).toHaveValue("125");
   await page.getByLabel("Weight / lb").fill("");
   await page.getByRole("button", { name: "Update check-in" }).click();
   await expect(page.getByRole("status").first()).toContainText("saved");

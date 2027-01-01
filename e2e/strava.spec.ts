@@ -5,12 +5,25 @@ test("Connect Strava sends you to Strava's sign-in with this site's callback", a
   baseURL,
 }) => {
   await page.goto("/settings");
-  const connect = page.getByRole("link", { name: "Connect Strava" });
-  await expect(connect).toBeVisible();
   const response = await page.request.get("/strava/connect", {
     maxRedirects: 0,
   });
   expect(response.status()).toBe(307);
+  // Strava is optional: without its keys the page says how to add them and
+  // the connect link is not offered.
+  if (!process.env.STRAVA_CLIENT_ID || !process.env.STRAVA_CLIENT_SECRET) {
+    await expect(page.locator("#strava")).toContainText("STRAVA_CLIENT_ID");
+    await expect(
+      page.getByRole("link", { name: "Connect Strava" }),
+    ).toHaveCount(0);
+    expect(response.headers()["location"]).toContain(
+      "/settings?strava=unconfigured",
+    );
+    return;
+  }
+  await expect(
+    page.getByRole("link", { name: "Connect Strava" }),
+  ).toBeVisible();
   const location = new URL(response.headers()["location"]);
   expect(location.origin).toBe("https://www.strava.com");
   expect(location.pathname).toBe("/oauth/authorize");

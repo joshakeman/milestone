@@ -3,6 +3,14 @@ import { createClient } from "@supabase/supabase-js";
 
 const stamp = Date.now().toString().slice(-6);
 
+// Today in the campaign's timezone: the one date every test account's
+// campaign is sure to include, however new it is.
+function isoToday() {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/New_York",
+  }).format(new Date());
+}
+
 test("every main screen renders signed in", async ({ page }) => {
   for (const path of [
     "/",
@@ -22,7 +30,7 @@ test("every main screen renders signed in", async ({ page }) => {
 });
 
 test("a check-in saves, survives reload, and edits", async ({ page }) => {
-  const date = "2026-03-03";
+  const date = isoToday();
   await page.goto(`/check-in?date=${date}`);
   const weight = page.getByLabel("Weight / lb");
   await weight.fill("201.5");
@@ -45,7 +53,7 @@ test("a stale second device can't overwrite a newer check-in", async ({
   page,
   context,
 }) => {
-  const date = "2026-03-04";
+  const date = isoToday();
   await page.goto(`/check-in?date=${date}`);
   await page.getByLabel("Weight / lb").fill("205");
   await page.getByRole("button", { name: /check-in/i }).click();
@@ -64,6 +72,29 @@ test("a stale second device can't overwrite a newer check-in", async ({
   await expect(other.getByRole("status")).toContainText("another device");
   await other.reload();
   await expect(other.getByLabel("Weight / lb")).toHaveValue("204");
+});
+
+test("a check-in outside the campaign is refused, not lost", async ({
+  page,
+}) => {
+  // The page only opens the campaign's days so far.
+  await page.goto("/check-in?date=2000-01-01");
+  await expect(page.locator(".hero-target strong")).not.toHaveText(
+    "Jan 1, 2000",
+  );
+  // A save for such a date is refused rather than stored out of sight.
+  // (Wait for the form to hydrate, or React would put the date back.)
+  await page.waitForLoadState("networkidle");
+  await page.evaluate(() => {
+    const input = document.querySelector<HTMLInputElement>(
+      'input[type="hidden"][name="date"]',
+    )!;
+    input.value = "2000-01-01";
+  });
+  await page.getByRole("button", { name: /check-in/i }).click();
+  await expect(page.getByRole("status").first()).toContainText(
+    "between the campaign start and today",
+  );
 });
 
 test("a weekly workout can be added, edited and removed", async ({ page }) => {
@@ -104,7 +135,7 @@ test("the data export downloads this campaign", async ({ page }) => {
   expect(body.format).toBe("milestone-export");
   expect(
     body.tables.daily_check_ins.some(
-      (row: { local_date: string }) => row.local_date === "2026-03-03",
+      (row: { local_date: string }) => row.local_date === isoToday(),
     ),
   ).toBe(true);
 });
